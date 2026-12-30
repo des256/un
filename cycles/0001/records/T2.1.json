@@ -1,0 +1,42 @@
+{
+  "task": "T2",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/log/tests/macros.rs"
+    ],
+    "tests": [
+      {
+        "statement": "log.1",
+        "test": "five_levels_reach_global_backend_as_distinct_levels"
+      },
+      {
+        "statement": "log.2",
+        "test": "macros_format_message_and_send_it_to_global_backend_at_their_level"
+      },
+      {
+        "statement": "log.3",
+        "test": "macros_pass_file_line_and_column_of_their_invocation"
+      }
+    ],
+    "untestable": [],
+    "acceptance": "cargo test -p log --test macros: 3 passed, 0 failed (exit 0)"
+  },
+  "stdout_tail": "I wrote `crates/log/tests/macros.rs` with three tests, one per statement. The acceptance command passes, and I checked that the tests can fail.\n\n- **The skeleton is already implemented.** `lib.rs` has working bodies, so the tests pass now rather than failing as the task expected. To check they catch bugs, I ran seven mutations in a scratch copy outside the repo (column off by one, wrong level dispatch, unformatted message, line off by one, wrong file, `debug!` not reaching the backend, `log()` ignoring `set_log`). Each one failed the test for the statement it breaks. A different correct implementation (a `Mutex`-based global, inlined formatting) still passes. I removed the scratch copies and did not touch `lib.rs`.\n- **Interpretations I chose:**\n  - `line` and `column` are 1-based, as `line!()` and `column!()` report them. The invocations sit at a 4-space indent, so the expected column is 5.\n  - `filename` must equal the exact `file!()` string of the test file.\n  - `message` must be the exact formatted text.\n- **Global state:** the global backend is process-wide, so every test takes a static `Mutex` before installing the capture backend and holds it until it finishes.\n- **Debug profile:** the `debug!` assertions need the debug profile, as the task specified. Under `--release` the `log.2` and `log.3` tests will fail.\n- **Partial coverage of `log.1`:** at runtime the test can only show the five trait methods exist and reach the global backend as distinct levels. Nothing can show there are no others.\n- **`fatal!`:** it is never invoked. `log.2` imports it only to check that it exists.\n- **Formatting and lint:** `rustfmt --check` and `cargo clippy -p log --tests` are clean. `cargo test --workspace` passes.\n\n```json\n{\"status\": \"DONE\", \"files\": [\"crates/log/tests/macros.rs\"], \"tests\": [{\"statement\": \"log.1\", \"test\": \"five_levels_reach_global_backend_as_distinct_levels\"}, {\"statement\": \"log.2\", \"test\": \"macros_format_message_and_send_it_to_global_backend_at_their_level\"}, {\"statement\": \"log.3\", \"test\": \"macros_pass_file_line_and_column_of_their_invocation\"}], \"untestable\": [], \"acceptance\": \"cargo test -p log --test macros: 3 passed, 0 failed (exit 0)\"}\n```\n",
+  "stderr_tail": "SessionEnd hook [node \"${CLAUDE_PLUGIN_ROOT}/scripts/session-lifecycle-hook.mjs\" SessionEnd] failed: /bin/sh: 1: node: not found\n\n",
+  "changed_files": [
+    "crates/log/tests/macros.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p log --test macros --no-run",
+      "exit": 0,
+      "output": "    Finished `test` profile [unoptimized + partial debuginfo] target(s) in 0.03s\n  Executable tests/macros.rs (target/debug/build/log/b711d7efa450e654/out/macros-b711d7efa450e654)\n"
+    }
+  ]
+}

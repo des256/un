@@ -1,0 +1,151 @@
+{
+  "tasks": [
+    {
+      "id": "T1",
+      "kind": "skeleton",
+      "class": "add",
+      "statements": [],
+      "depends_on": [],
+      "context": "A new crate `log` is being added to the workspace. The public API is fixed by a human-written skeleton file; copy it into the implementation unchanged. The implementation crate lives at `crates/log/` with the library source at `crates/log/src/lib.rs`.\n\nMake `crates/log/Cargo.toml` contain:\n\n[package]\nname = \"log\"\nversion = \"0.0.0\"\nedition.workspace = true\nrust-version.workspace = true\n\n(the default `src/lib.rs` lib path is fine). Ensure the workspace root `Cargo.toml` includes `crates/log` among its members (it uses `members = [\"crates/*\"]`, resolver \"3\", workspace.package edition = \"2024\", rust-version = \"1.100\").\n\nMake `crates/log/src/lib.rs` exactly this code:\n\nuse std::sync::RwLock;\n\npub trait Log: Sync {\n    fn debug(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn info(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn warn(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn error(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn fatal(&self, filename: &str, line: u32, column: u32, message: &str);\n}\n\npub struct StdoutLog;\n\nimpl Log for StdoutLog {\n    fn debug(&self, filename: &str, line: u32, column: u32, message: &str) {\n        println!(\"DEBUG: {}:{}:{}: {}\", filename, line, column, message);\n    }\n\n    fn info(&self, filename: &str, line: u32, column: u32, message: &str) {\n        println!(\"INFO: {}:{}:{}: {}\", filename, line, column, message);\n    }\n\n    fn warn(&self, filename: &str, line: u32, column: u32, message: &str) {\n        println!(\"WARN: {}:{}:{}: {}\", filename, line, column, message);\n    }\n\n    fn error(&self, filename: &str, line: u32, column: u32, message: &str) {\n        println!(\"ERROR: {}:{}:{}: {}\", filename, line, column, message);\n    }\n\n    fn fatal(&self, filename: &str, line: u32, column: u32, message: &str) {\n        println!(\"FATAL: {}:{}:{}: {}\", filename, line, column, message);\n    }\n}\n\nstatic GLOBAL_LOG: RwLock<&dyn Log> = RwLock::new(&StdoutLog);\n\npub fn set_log(log: &'static dyn Log) {\n    *GLOBAL_LOG.write().unwrap() = log;\n}\n\npub fn log() -> &'static dyn Log {\n    *GLOBAL_LOG.read().unwrap()\n}\n\n#[cfg(debug_assertions)]\n#[macro_export]\nmacro_rules! debug {\n    ($($arg:tt)*) => {{\n        let message = ::std::format!($($arg)*);\n        $crate::log().debug(file!(), line!(), column!(), &message);\n    }};\n}\n\n#[cfg(not(debug_assertions))]\n#[macro_export]\nmacro_rules! debug {\n    ($($arg:tt)*) => {{\n        let _ = ::std::format!($($arg)*);\n    }};\n}\n\n#[macro_export]\nmacro_rules! info {\n    ($($arg:tt)*) => {{\n        let message = ::std::format!($($arg)*);\n        $crate::log().info(file!(), line!(), column!(), &message);\n    }};\n}\n\n#[macro_export]\nmacro_rules! warn {\n    ($($arg:tt)*) => {{\n        let message = ::std::format!($($arg)*);\n        $crate::log().warn(file!(), line!(), column!(), &message);\n    }};\n}\n\n#[macro_export]\nmacro_rules! error {\n    ($($arg:tt)*) => {{\n        let message = ::std::format!($($arg)*);\n        $crate::log().error(file!(), line!(), column!(), &message);\n    }};\n}\n\n#[macro_export]\nmacro_rules! fatal {\n    ($($arg:tt)*) => {{\n        let message = ::std::format!($($arg)*);\n        $crate::log().fatal(file!(), line!(), column!(), &message);\n        panic!(\"{}\", message);\n    }};\n}\n\nAdd no behavior beyond what is in this code. Project constraints: rust 1.100.0 edition 2024, no outside dependencies, default rustfmt style.",
+      "write": ["crates/log/src/lib.rs", "crates/log/Cargo.toml", "Cargo.toml"],
+      "read": [],
+      "acceptance": [
+        "cargo build -p log",
+        "cargo build -p log --release",
+        "cargo fmt -p log --check"
+      ],
+      "predicted": {"files": 3, "lines": 110}
+    },
+    {
+      "id": "T2",
+      "kind": "test",
+      "class": "add",
+      "statements": ["log.1", "log.2", "log.3"],
+      "depends_on": ["T1"],
+      "context": "Write integration tests for the `log` crate in a new file `crates/log/tests/macros.rs`. Do not modify `crates/log/src/lib.rs`.\n\nTerms (from the log crate specification):\n- **backend**: An implementation of `Log` that log messages are sent to. The **global backend** is the one backend that the logging macros send to.\n- **level**: The severity of a log message: one of `debug`, `info`, `warn`, `error` and `fatal`.\n\nStatements under test:\n- [log.1] There are 5 levels of logging: `debug` (debug info), `info` (regular info), `warn` (warnings), `error` (errors) and `fatal` (fatal errors).\n- [log.2] For each level there is a macro with `println!` syntax that formats the message and sends it to the global backend.\n- [log.3] Each macro passes the source file name, line and column of its invocation to the global backend, along with the formatted message.\n\nPublic API of the crate (skeleton):\n\npub trait Log: Sync {\n    fn debug(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn info(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn warn(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn error(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn fatal(&self, filename: &str, line: u32, column: u32, message: &str);\n}\n\npub struct StdoutLog;\nimpl Log for StdoutLog { /* writes to stdout */ }\n\npub fn set_log(log: &'static dyn Log);  // replaces the global backend\npub fn log() -> &'static dyn Log;       // returns the current global backend\n\nThe macros are `log::debug!`, `log::info!`, `log::warn!`, `log::error!`, `log::fatal!`, each with `println!` syntax. `fatal!` panics after sending the message, so test the other four levels here plus `Log::fatal` via the trait; do not invoke `fatal!` in this file.\n\nTesting approach: define a capturing backend in the test file (a struct holding a `std::sync::Mutex<Vec<(String, String, u32, u32, String)>>` of (level, filename, line, column, message), implementing `Log`), store it in a `static`, install it once with `set_log`, then invoke each macro and assert on what the backend received: the correct level method was called, the message is the `format!`-ed text (test with at least one formatting argument, e.g. `log::info!(\"x = {}\", 42)`), `filename` equals `file!()` of the invocation site, and `line`/`column` match the invocation (capture `line!()` on an adjacent line to compute the expected value, or place the macro call at a known position). Because the global backend is process-wide shared state, install the capturing backend once and run all assertions from a single `#[test]` function (or serialize carefully); this file must not assume any other test file's backend.\n\nThese tests must run under the debug profile (`debug!` is active in debug builds). Constraints: standard library only, no network, no wall-clock time, no files outside a temporary directory, default rustfmt style.",
+      "write": ["crates/log/tests/macros.rs"],
+      "read": ["crates/log/src/lib.rs"],
+      "acceptance": ["cargo test -p log --test macros"],
+      "predicted": {"files": 1, "lines": 90}
+    },
+    {
+      "id": "T3",
+      "kind": "test",
+      "class": "add",
+      "statements": ["log::set_log.1", "log::set_log.2", "log::log.1", "log.5", "log.6"],
+      "depends_on": ["T1"],
+      "context": "Write integration tests for the `log` crate in a new file `crates/log/tests/global_backend.rs`. Do not modify `crates/log/src/lib.rs`.\n\nTerms (from the log crate specification):\n- **backend**: An implementation of `Log` that log messages are sent to. The **global backend** is the one backend that the logging macros send to.\n- **level**: The severity of a log message: one of `debug`, `info`, `warn`, `error` and `fatal`.\n\nStatements under test:\n- [log::set_log.1] `set_log()` replaces the global backend.\n- [log::set_log.2] Messages logged after a `set_log()` call go to the new backend.\n- [log::log.1] `log()` returns the current global backend.\n- [log.5] The global backend is global state.\n- [log.6] The global backend may be used and replaced from any thread.\n\nPublic API of the crate (skeleton):\n\npub trait Log: Sync {\n    fn debug(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn info(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn warn(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn error(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn fatal(&self, filename: &str, line: u32, column: u32, message: &str);\n}\n\npub struct StdoutLog;\nimpl Log for StdoutLog { /* writes to stdout */ }\n\npub fn set_log(log: &'static dyn Log);\npub fn log() -> &'static dyn Log;\n\nThere are logging macros `log::info!` etc. with `println!` syntax that send the formatted message plus `file!()`, `line!()`, `column!()` of the invocation to the global backend; you may use them or call methods on `log()` directly.\n\nTesting approach: define two distinct capturing backends in the test file (structs implementing `Log` that record received messages in a `std::sync::Mutex<Vec<String>>`), held in `static`s. Verify: after `set_log(&BACKEND_A)`, a logged message arrives at backend A and not B; after `set_log(&BACKEND_B)`, subsequent messages arrive at B and not A ([log::set_log.1], [log::set_log.2]). Verify `log()` returns the installed backend by calling a trait method through the returned `&'static dyn Log` and observing the capture, or by comparing the data pointer via `std::ptr::eq` on the trait-object data (casting with `as *const _ as *const ()`) ([log::log.1]). Verify global state by installing the backend on one thread (`std::thread::spawn`) and logging from another, and verify thread use by spawning several threads that each log messages and one that calls `set_log`, joining them all without panics and checking every message was received by some backend ([log.5], [log.6]).\n\nBecause the global backend is process-wide shared state, drive all of this from a single `#[test]` function so test-runner parallelism cannot interleave `set_log` calls. Constraints: standard library only, no network, no wall-clock time (no sleeps for synchronization; use `join`/channels), no files outside a temporary directory, default rustfmt style.",
+      "write": ["crates/log/tests/global_backend.rs"],
+      "read": ["crates/log/src/lib.rs"],
+      "acceptance": ["cargo test -p log --test global_backend"],
+      "predicted": {"files": 1, "lines": 100}
+    },
+    {
+      "id": "T4",
+      "kind": "test",
+      "class": "add",
+      "statements": ["log::fatal.1"],
+      "depends_on": ["T1"],
+      "context": "Write integration tests for the `log` crate in a new file `crates/log/tests/fatal.rs`. Do not modify `crates/log/src/lib.rs`.\n\nTerms (from the log crate specification):\n- **backend**: An implementation of `Log` that log messages are sent to. The **global backend** is the one backend that the logging macros send to.\n- **level**: The severity of a log message: one of `debug`, `info`, `warn`, `error` and `fatal`.\n\nStatement under test:\n- [log::fatal.1] `fatal!` sends the message to the global backend and then panics with the formatted message.\n\nPublic API of the crate (skeleton):\n\npub trait Log: Sync {\n    fn debug(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn info(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn warn(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn error(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn fatal(&self, filename: &str, line: u32, column: u32, message: &str);\n}\n\npub fn set_log(log: &'static dyn Log);\npub fn log() -> &'static dyn Log;\n\n`log::fatal!` has `println!` syntax: it formats the message, passes `file!()`, `line!()`, `column!()` and the formatted message to the global backend's `fatal` method, then panics with the formatted message.\n\nTesting approach: define a capturing backend in the test file (a struct implementing `Log` recording received calls in a `std::sync::Mutex<Vec<String>>`, held in a `static`), install it with `set_log`, then invoke `log::fatal!(\"boom {}\", 1)` inside `std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| ...))`. Assert the result is `Err`, that the panic payload (downcast to `&str` or `String`) equals the formatted message `\"boom 1\"`, and that the backend's `fatal` method received `\"boom 1\"` before the panic. You may silence the panic hook with `std::panic::set_hook(Box::new(|_| {}))` to keep test output clean. Because the global backend is process-wide state, do everything in one `#[test]` function.\n\nConstraints: standard library only, no network, no wall-clock time, no files outside a temporary directory, default rustfmt style.",
+      "write": ["crates/log/tests/fatal.rs"],
+      "read": ["crates/log/src/lib.rs"],
+      "acceptance": ["cargo test -p log --test fatal"],
+      "predicted": {"files": 1, "lines": 60}
+    },
+    {
+      "id": "T5",
+      "kind": "test",
+      "class": "add",
+      "statements": ["log.4", "log::StdoutLog.1"],
+      "depends_on": ["T1"],
+      "context": "Write integration tests for the `log` crate in a new file `crates/log/tests/stdout.rs`. Do not modify `crates/log/src/lib.rs`.\n\nTerms (from the log crate specification):\n- **backend**: An implementation of `Log` that log messages are sent to. The **global backend** is the one backend that the logging macros send to.\n- **level**: The severity of a log message: one of `debug`, `info`, `warn`, `error` and `fatal`.\n\nStatements under test:\n- [log.4] The global backend defaults to `StdoutLog`.\n- [log::StdoutLog.1] `StdoutLog` writes each message to stdout as one line formatted as `LEVEL: filename:line:column: message`, with the level in upper case.\n\nPublic API of the crate (skeleton):\n\npub trait Log: Sync {\n    fn debug(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn info(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn warn(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn error(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn fatal(&self, filename: &str, line: u32, column: u32, message: &str);\n}\n\npub struct StdoutLog;\nimpl Log for StdoutLog;\n\npub fn set_log(log: &'static dyn Log);\npub fn log() -> &'static dyn Log;\n\nLogging macros `log::debug!`, `log::info!`, `log::warn!`, `log::error!`, `log::fatal!` have `println!` syntax and pass `file!()`, `line!()`, `column!()` plus the formatted message to the global backend (`fatal!` also panics afterwards).\n\nTesting approach: stdout of the current test process cannot be captured with the standard library, so use the self-spawn pattern. In the test file, add a plain function guarded by an environment variable: when the test binary is run with e.g. `LOG_STDOUT_TEST_CHILD=1`, a designated `#[test]` acts as the child, calls the `Log` trait methods on `StdoutLog` directly with fixed arguments (e.g. `StdoutLog.info(\"src/x.rs\", 3, 7, \"hello world\")` and the other four levels), and for [log.4] also calls a macro such as `log::warn!(\"from default\")` WITHOUT any prior `set_log`, then returns. The parent `#[test]` (when the variable is unset) uses `std::process::Command::new(std::env::current_exe().unwrap())` with args `[\"--exact\", \"<child test name>\", \"--nocapture\"]`, sets the environment variable, captures stdout, and asserts the exact expected lines are present: `INFO: src/x.rs:3:7: hello world`, `DEBUG: ...`, `WARN: ...`, `ERROR: ...`, `FATAL: ...` for the direct calls (upper-case level, single line each), and for the macro call a line matching `WARN: <file of the test>:<line>:<column>: from default`, proving the default global backend is `StdoutLog`. Guard the child test so it does nothing (or only the parent assertions run) in the normal invocation.\n\nConstraints: standard library only, no network, no wall-clock time, no files outside a temporary directory, default rustfmt style.",
+      "write": ["crates/log/tests/stdout.rs"],
+      "read": ["crates/log/src/lib.rs"],
+      "acceptance": ["cargo test -p log --test stdout"],
+      "predicted": {"files": 1, "lines": 90}
+    },
+    {
+      "id": "T6",
+      "kind": "test",
+      "class": "add",
+      "statements": ["log::debug.1", "log::debug.2"],
+      "depends_on": ["T1"],
+      "context": "Write integration tests for the `log` crate in a new file `crates/log/tests/debug_release.rs`. Do not modify `crates/log/src/lib.rs`. These tests are specifically about RELEASE-build behavior and will be run with `cargo test --release`.\n\nTerms (from the log crate specification):\n- **backend**: An implementation of `Log` that log messages are sent to. The **global backend** is the one backend that the logging macros send to.\n- **level**: The severity of a log message: one of `debug`, `info`, `warn`, `error` and `fatal`.\n\nStatements under test:\n- [log::debug.1] In release builds, `debug!` logs nothing.\n- [log::debug.2] In release builds, the arguments of `debug!` are still type-checked.\n\nPublic API of the crate (skeleton):\n\npub trait Log: Sync {\n    fn debug(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn info(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn warn(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn error(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn fatal(&self, filename: &str, line: u32, column: u32, message: &str);\n}\n\npub fn set_log(log: &'static dyn Log);\npub fn log() -> &'static dyn Log;\n\n`log::debug!` has `println!` syntax. In debug builds it formats the message and sends it with `file!()`, `line!()`, `column!()` to the global backend; in release builds it must send nothing to the backend while still formatting/type-checking its arguments.\n\nTesting approach: define a capturing backend in the test file (struct implementing `Log` recording calls in a `std::sync::Mutex<Vec<String>>`, held in a `static`). In a single `#[test]` gated with `#[cfg(not(debug_assertions))]`, install it with `set_log`, invoke `log::debug!(\"value = {}\", some_typed_expression)` where the arguments exercise real types (e.g. a local `let n: u64 = 7;` used as `{}` — the fact that this compiles in release is [log::debug.2]), then assert the backend recorded zero calls ([log::debug.1]). Also invoke `log::info!(\"control\")` afterwards and assert exactly that one message arrived, proving the backend works and `debug!` alone was suppressed. Under `#[cfg(debug_assertions)]` provide a trivial passing test (or nothing) so a debug-profile run of this file does not fail.\n\nConstraints: standard library only, no network, no wall-clock time, no files outside a temporary directory, default rustfmt style.",
+      "write": ["crates/log/tests/debug_release.rs"],
+      "read": ["crates/log/src/lib.rs"],
+      "acceptance": ["cargo test -p log --release --test debug_release"],
+      "predicted": {"files": 1, "lines": 60}
+    },
+    {
+      "id": "T7",
+      "kind": "impl",
+      "class": "add",
+      "statements": ["log.1", "log.2", "log.3"],
+      "depends_on": ["T1", "T2"],
+      "context": "Make the macro tests of the `log` crate pass. The crate lives at `crates/log/` (library `crates/log/src/lib.rs`, tests in `crates/log/tests/macros.rs`). The public API is fixed and must not change; the existing code in `lib.rs` is the authoritative human-written contract, so prefer fixing discrepancies minimally and only where a test exposes a real deviation from the statements below. If all tests already pass, change nothing.\n\nStatements that must hold:\n- [log.1] There are 5 levels of logging: `debug` (debug info), `info` (regular info), `warn` (warnings), `error` (errors) and `fatal` (fatal errors).\n- [log.2] For each level there is a macro with `println!` syntax that formats the message and sends it to the global backend.\n- [log.3] Each macro passes the source file name, line and column of its invocation to the global backend, along with the formatted message.\n\nTerms: the **global backend** is the one `Log` implementation that the logging macros send to; it is returned by `log()` and replaced by `set_log()`.\n\nFixed public API (do not alter signatures):\n\npub trait Log: Sync {\n    fn debug(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn info(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn warn(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn error(&self, filename: &str, line: u32, column: u32, message: &str);\n    fn fatal(&self, filename: &str, line: u32, column: u32, message: &str);\n}\npub struct StdoutLog;\npub fn set_log(log: &'static dyn Log);\npub fn log() -> &'static dyn Log;\n\nMacros `debug!`, `info!`, `warn!`, `error!`, `fatal!` are `#[macro_export]`, use `::std::format!($($arg)*)`, and call the matching method on `$crate::log()` with `file!()`, `line!()`, `column!()` and the formatted message. Do not modify the test file. Constraints: rust 1.100.0 edition 2024, standard library only, default rustfmt style.",
+      "write": ["crates/log/src/lib.rs"],
+      "read": ["crates/log/tests/macros.rs"],
+      "acceptance": ["cargo test -p log --test macros", "cargo fmt -p log --check"],
+      "predicted": {"files": 1, "lines": 10}
+    },
+    {
+      "id": "T8",
+      "kind": "impl",
+      "class": "add",
+      "statements": ["log::set_log.1", "log::set_log.2", "log::log.1", "log.5", "log.6"],
+      "depends_on": ["T3", "T7"],
+      "context": "Make the global-backend tests of the `log` crate pass. The crate lives at `crates/log/` (library `crates/log/src/lib.rs`, tests in `crates/log/tests/global_backend.rs`). The public API is fixed and must not change; the existing code in `lib.rs` is the authoritative human-written contract, so prefer fixing discrepancies minimally and only where a test exposes a real deviation from the statements below. If all tests already pass, change nothing. Do not break the other test files (`tests/macros.rs` exists).\n\nStatements that must hold:\n- [log::set_log.1] `set_log()` replaces the global backend.\n- [log::set_log.2] Messages logged after a `set_log()` call go to the new backend.\n- [log::log.1] `log()` returns the current global backend.\n- [log.5] The global backend is global state.\n- [log.6] The global backend may be used and replaced from any thread.\n\nTerms: the **global backend** is the one `Log` implementation that the logging macros send to.\n\nFixed public API (do not alter signatures):\n\npub trait Log: Sync { fn debug/info/warn/error/fatal(&self, filename: &str, line: u32, column: u32, message: &str); }\npub struct StdoutLog;\npub fn set_log(log: &'static dyn Log);\npub fn log() -> &'static dyn Log;\n\nThe intended storage is `static GLOBAL_LOG: RwLock<&dyn Log> = RwLock::new(&StdoutLog);` with `set_log` taking the write lock and `log` the read lock (`std::sync::RwLock`). Global state and cross-thread use are explicitly specified here, so this static is allowed. Do not modify the test file. Constraints: rust 1.100.0 edition 2024, standard library only, no unsafe, default rustfmt style.",
+      "write": ["crates/log/src/lib.rs"],
+      "read": ["crates/log/tests/global_backend.rs"],
+      "acceptance": ["cargo test -p log --test global_backend", "cargo test -p log --test macros", "cargo fmt -p log --check"],
+      "predicted": {"files": 1, "lines": 10}
+    },
+    {
+      "id": "T9",
+      "kind": "impl",
+      "class": "add",
+      "statements": ["log::fatal.1"],
+      "depends_on": ["T4", "T8"],
+      "context": "Make the `fatal` tests of the `log` crate pass. The crate lives at `crates/log/` (library `crates/log/src/lib.rs`, tests in `crates/log/tests/fatal.rs`). The public API is fixed and must not change; the existing code in `lib.rs` is the authoritative human-written contract, so prefer fixing discrepancies minimally and only where a test exposes a real deviation from the statement below. If all tests already pass, change nothing. Do not break the other test files (`tests/macros.rs`, `tests/global_backend.rs` exist).\n\nStatement that must hold:\n- [log::fatal.1] `fatal!` sends the message to the global backend and then panics with the formatted message.\n\nThe intended macro is:\n\n#[macro_export]\nmacro_rules! fatal {\n    ($($arg:tt)*) => {{\n        let message = ::std::format!($($arg)*);\n        $crate::log().fatal(file!(), line!(), column!(), &message);\n        panic!(\"{}\", message);\n    }};\n}\n\nwhere `$crate::log()` returns the current global backend (`&'static dyn Log`) and `Log::fatal` has signature `fn fatal(&self, filename: &str, line: u32, column: u32, message: &str)`. Do not modify the test file. Constraints: rust 1.100.0 edition 2024, standard library only, default rustfmt style.",
+      "write": ["crates/log/src/lib.rs"],
+      "read": ["crates/log/tests/fatal.rs"],
+      "acceptance": ["cargo test -p log --test fatal", "cargo fmt -p log --check"],
+      "predicted": {"files": 1, "lines": 8}
+    },
+    {
+      "id": "T10",
+      "kind": "impl",
+      "class": "add",
+      "statements": ["log.4", "log::StdoutLog.1"],
+      "depends_on": ["T5", "T9"],
+      "context": "Make the stdout tests of the `log` crate pass. The crate lives at `crates/log/` (library `crates/log/src/lib.rs`, tests in `crates/log/tests/stdout.rs`). The public API is fixed and must not change; the existing code in `lib.rs` is the authoritative human-written contract, so prefer fixing discrepancies minimally and only where a test exposes a real deviation from the statements below. If all tests already pass, change nothing. Do not break the other test files (`tests/macros.rs`, `tests/global_backend.rs`, `tests/fatal.rs` exist).\n\nStatements that must hold:\n- [log.4] The global backend defaults to `StdoutLog`.\n- [log::StdoutLog.1] `StdoutLog` writes each message to stdout as one line formatted as `LEVEL: filename:line:column: message`, with the level in upper case.\n\nThe intended implementation: `pub struct StdoutLog;` implements `Log` with each method doing `println!(\"LEVEL: {}:{}:{}: {}\", filename, line, column, message)` where LEVEL is `DEBUG`, `INFO`, `WARN`, `ERROR` or `FATAL`; and the global backend is initialized as `static GLOBAL_LOG: RwLock<&dyn Log> = RwLock::new(&StdoutLog);` so that, before any `set_log` call, macros write through `StdoutLog`. Trait signature: `fn info(&self, filename: &str, line: u32, column: u32, message: &str);` and likewise for the other four levels. Do not modify the test file. Constraints: rust 1.100.0 edition 2024, standard library only, default rustfmt style.",
+      "write": ["crates/log/src/lib.rs"],
+      "read": ["crates/log/tests/stdout.rs"],
+      "acceptance": ["cargo test -p log --test stdout", "cargo fmt -p log --check"],
+      "predicted": {"files": 1, "lines": 15}
+    },
+    {
+      "id": "T11",
+      "kind": "impl",
+      "class": "add",
+      "statements": ["log::debug.1", "log::debug.2"],
+      "depends_on": ["T6", "T10"],
+      "context": "Make the release-mode `debug!` tests of the `log` crate pass. The crate lives at `crates/log/` (library `crates/log/src/lib.rs`, tests in `crates/log/tests/debug_release.rs`, run with `cargo test --release`). The public API is fixed and must not change; the existing code in `lib.rs` is the authoritative human-written contract, so prefer fixing discrepancies minimally and only where a test exposes a real deviation from the statements below. If all tests already pass, change nothing. Do not break the other test files (`tests/macros.rs`, `tests/global_backend.rs`, `tests/fatal.rs`, `tests/stdout.rs` exist; `tests/macros.rs` relies on `debug!` reaching the backend in DEBUG builds).\n\nStatements that must hold:\n- [log::debug.1] In release builds, `debug!` logs nothing.\n- [log::debug.2] In release builds, the arguments of `debug!` are still type-checked.\n\nThe intended implementation is two variants of the macro selected by `debug_assertions`:\n\n#[cfg(debug_assertions)]\n#[macro_export]\nmacro_rules! debug {\n    ($($arg:tt)*) => {{\n        let message = ::std::format!($($arg)*);\n        $crate::log().debug(file!(), line!(), column!(), &message);\n    }};\n}\n\n#[cfg(not(debug_assertions))]\n#[macro_export]\nmacro_rules! debug {\n    ($($arg:tt)*) => {{\n        let _ = ::std::format!($($arg)*);\n    }};\n}\n\nDo not modify the test file. Constraints: rust 1.100.0 edition 2024, standard library only, default rustfmt style.",
+      "write": ["crates/log/src/lib.rs"],
+      "read": ["crates/log/tests/debug_release.rs"],
+      "acceptance": [
+        "cargo test -p log --release --test debug_release",
+        "cargo test -p log --test macros",
+        "cargo fmt -p log --check"
+      ],
+      "predicted": {"files": 1, "lines": 16}
+    }
+  ],
+  "unassigned": [
+    {
+      "statements": [],
+      "items": ["genus/README.md", "genus/glossary.md", "genus/principles.md", "genus/Cargo.toml", "genus/crates/log/Cargo.toml"],
+      "reason": "Process documentation, glossary scaffolding, principles, and the skeleton-check workspace manifest describe the development process itself; they produce no implementation change beyond what T1 already covers for the crate manifest."
+    }
+  ]
+}

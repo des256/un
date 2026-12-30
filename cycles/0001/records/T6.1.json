@@ -1,0 +1,38 @@
+{
+  "task": "T6",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/log/tests/debug_release.rs"
+    ],
+    "tests": [
+      {
+        "statement": "log::debug.1",
+        "test": "debug_in_release_logs_nothing_and_type_checks_arguments"
+      },
+      {
+        "statement": "log::debug.2",
+        "test": "debug_in_release_logs_nothing_and_type_checks_arguments"
+      }
+    ],
+    "untestable": [],
+    "acceptance": "running 1 test\ntest release::debug_in_release_logs_nothing_and_type_checks_arguments ... ok\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s (exit 0)"
+  },
+  "stdout_tail": "I wrote `crates/log/tests/debug_release.rs` with one test covering both statements. It compiles, passes under `cargo test --release`, and I checked that it catches two incorrect implementations.\n\nPoints to note:\n\n- **Both statements share one test**, as the brief asked. `log::debug.2` can only be checked by compilation, so I added `#[deny(unused_variables)]` to the test. Without it, a `debug!` that drops its arguments still compiles and passes. With it, that mutant fails to build (I confirmed both ways in a scratch copy).\n- **Mutant results (scratch copies, repo untouched):** a release `debug!` that still calls the backend fails the zero-calls assertion. A release `debug!` that drops its arguments fails to compile.\n- **The tests pass now, not fail.** The brief expected failure, but `crates/log/src/lib.rs` already has the full `debug!` implementation. It is identical to `genus/crates/log/lib.rs`, so the release behaviour is already correct.\n- **Gating:** I put `#[cfg(not(debug_assertions))]` on a `release` module wrapping the helpers and the test, not on the test function alone. That keeps the debug build free of dead-code warnings. In a debug-profile run the file has 0 tests and passes.\n- **rustfmt** `--check` passes on the file.\n\nAcceptance, raw output:\n\n```\n$ cargo test -p log --release --test debug_release\nrunning 1 test\ntest release::debug_in_release_logs_nothing_and_type_checks_arguments ... ok\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\nEXIT=0\n```\n\n```json\n{\"status\": \"DONE\", \"files\": [\"crates/log/tests/debug_release.rs\"], \"tests\": [{\"statement\": \"log::debug.1\", \"test\": \"debug_in_release_logs_nothing_and_type_checks_arguments\"}, {\"statement\": \"log::debug.2\", \"test\": \"debug_in_release_logs_nothing_and_type_checks_arguments\"}], \"untestable\": [], \"acceptance\": \"running 1 test\\ntest release::debug_in_release_logs_nothing_and_type_checks_arguments ... ok\\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s (exit 0)\"}\n```\n",
+  "stderr_tail": "SessionEnd hook [node \"${CLAUDE_PLUGIN_ROOT}/scripts/session-lifecycle-hook.mjs\" SessionEnd] failed: /bin/sh: 1: node: not found\n\n",
+  "changed_files": [
+    "crates/log/tests/debug_release.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p log --release --test debug_release --no-run",
+      "exit": 0,
+      "output": "    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/debug_release.rs (target/release/build/log/8d05ab56e4f0a66f/out/debug_release-8d05ab56e4f0a66f)\n"
+    }
+  ]
+}

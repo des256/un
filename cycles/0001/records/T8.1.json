@@ -1,0 +1,33 @@
+{
+  "task": "T8",
+  "kind": "impl",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [],
+    "acceptance": "cargo test -p log --test global_backend: 1 passed, 0 failed, exit 0. cargo test -p log --test macros: 3 passed, 0 failed, exit 0. cargo fmt -p log --check: no output, exit 0. No files changed; lib.rs already satisfied the statements."
+  },
+  "stdout_tail": "No change was needed: `crates/log/src/lib.rs` already implements the global backend as specified, and all three acceptance commands pass unfiltered (exit 0). I edited nothing, so `git status` shows `crates/log/` as unmodified.\n\nThe existing code matches the statements:\n- `GLOBAL_LOG: RwLock<&dyn Log>` starts as `&StdoutLog`, which is the global backend.\n- `set_log` takes the write lock, so later logs go to the new backend (set_log.1, set_log.2).\n- `log()` takes the read lock and returns the current backend (log.1).\n- The static is process-wide and `&dyn Log` is `Sync` via the `Log: Sync` supertrait, so it can be used and replaced from any thread (log.5, log.6).\n\nThe `log.6` race test passing once does not prove the locking is correct under every interleaving. The correctness rests on the `RwLock` design, which is what the specification asks for.\n\n```\n$ cargo test -p log --test global_backend\nrunning 1 test\ntest global_backend ... ok\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\nEXIT=0\n\n$ cargo test -p log --test macros\nrunning 3 tests\ntest five_levels_reach_global_backend_as_distinct_levels ... ok\ntest macros_pass_file_line_and_column_of_their_invocation ... ok\ntest macros_format_message_and_send_it_to_global_backend_at_their_level ... ok\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\nEXIT=0\n\n$ cargo fmt -p log --check\nEXIT=0\n```\n\n{\"status\": \"DONE\", \"files\": [], \"acceptance\": \"cargo test -p log --test global_backend: 1 passed, 0 failed, exit 0. cargo test -p log --test macros: 3 passed, 0 failed, exit 0. cargo fmt -p log --check: no output, exit 0. No files changed; lib.rs already satisfied the statements.\"}\n",
+  "stderr_tail": "SessionEnd hook [node \"${CLAUDE_PLUGIN_ROOT}/scripts/session-lifecycle-hook.mjs\" SessionEnd] failed: /bin/sh: 1: node: not found\n\n",
+  "changed_files": [],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p log --test global_backend",
+      "exit": 0,
+      "output": "\nrunning 1 test\ntest global_backend ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n    Finished `test` profile [unoptimized + partial debuginfo] target(s) in 0.00s\n     Running tests/global_backend.rs (target/debug/build/log/0a3a52435e61b026/out/global_backend-0a3a52435e61b026)\n"
+    },
+    {
+      "cmd": "cargo test -p log --test macros",
+      "exit": 0,
+      "output": "\nrunning 3 tests\ntest five_levels_reach_global_backend_as_distinct_levels ... ok\ntest macros_pass_file_line_and_column_of_their_invocation ... ok\ntest macros_format_message_and_send_it_to_global_backend_at_their_level ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n    Finished `test` profile [unoptimized + partial debuginfo] target(s) in 0.00s\n     Running tests/macros.rs (target/debug/build/log/b711d7efa450e654/out/macros-b711d7efa450e654)\n"
+    },
+    {
+      "cmd": "cargo fmt -p log --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

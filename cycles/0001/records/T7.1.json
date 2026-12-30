@@ -1,0 +1,28 @@
+{
+  "task": "T7",
+  "kind": "impl",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [],
+    "acceptance": "cargo test -p log --test macros: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s. cargo fmt -p log --check: exit 0, no output."
+  },
+  "stdout_tail": "No code changes were needed: the three macro tests already pass, so I left `crates/log/` untouched.\n\nOne gap for you to decide on: [log.2] says every macro sends to the global backend, but the `debug!` variant in `lib.rs` under `cfg(not(debug_assertions))` only formats and discards the message. The acceptance command runs in the debug profile, so it passes. Under `cargo test --release -p log --test macros`, two tests fail: the `debug` entry is missing from the log.2 test and from the log.3 test. Either the spec should state that `debug!` is compiled out in release builds, or the `cfg` split should be removed. I did not pick one because `lib.rs` is the authoritative contract for this task.\n\nAcceptance output (`cargo test -p log --test macros`, then `cargo fmt -p log --check`):\n\n```\nrunning 3 tests\ntest five_levels_reach_global_backend_as_distinct_levels ... ok\ntest macros_format_message_and_send_it_to_global_backend_at_their_level ... ok\ntest macros_pass_file_line_and_column_of_their_invocation ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n```\n\n`cargo fmt -p log --check` exited 0 with no output.\n\n{\"status\": \"DONE\", \"files\": [], \"acceptance\": \"cargo test -p log --test macros: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s. cargo fmt -p log --check: exit 0, no output.\"}\n",
+  "stderr_tail": "SessionEnd hook [node \"${CLAUDE_PLUGIN_ROOT}/scripts/session-lifecycle-hook.mjs\" SessionEnd] failed: /bin/sh: 1: node: not found\n\n",
+  "changed_files": [],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p log --test macros",
+      "exit": 0,
+      "output": "\nrunning 3 tests\ntest macros_format_message_and_send_it_to_global_backend_at_their_level ... ok\ntest macros_pass_file_line_and_column_of_their_invocation ... ok\ntest five_levels_reach_global_backend_as_distinct_levels ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n    Finished `test` profile [unoptimized + partial debuginfo] target(s) in 0.00s\n     Running tests/macros.rs (target/debug/build/log/b711d7efa450e654/out/macros-b711d7efa450e654)\n"
+    },
+    {
+      "cmd": "cargo fmt -p log --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

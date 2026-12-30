@@ -11,21 +11,19 @@ A basic logging trait with a swappable global backend. The first backend impleme
 
 ## Features
 
-- There are 5 levels of logging: `debug` (debug info), `info` (regular info), `warn` (warnings), `error` (errors) and `fatal` (fatal errors).
-- For each level there is a macro with `println` syntax that formats the message and sends it to the global backend.
-- Each macro passes the source file name, line and column of its invocation to the backend, along with the formatted message.
-- In release builds, `debug!` logs nothing; its arguments are still type-checked.
-- `fatal!` sends the message to the global backend and then panics with the formatted message.
-- The global backend defaults to `StdoutLog`.
-- `set_log()` replaces the global backend; messages logged after the call go to the new backend.
-- `log()` returns the current global backend.
-- The global backend is global state and may be used and replaced from any thread.
-- `StdoutLog` writes each message to stdout as one line: the level in upper case, the source file name, line and column, and the message.
-
-## Terms
-
-- **level**: The logging level used.
-- **backend**: The logging backend.
+- [log.1] There are 5 levels of logging: `debug` (debug info), `info` (regular info), `warn` (warnings), `error` (errors) and `fatal` (fatal errors).
+- [log.2] For each level there is a macro with `println!` syntax that formats the message and sends it to the global backend.
+- [log.3] Each macro passes the source file name, line and column of its invocation to the global backend, along with the formatted message.
+- [log::debug.1] In release builds, `debug!` logs nothing.
+- [log::debug.2] In release builds, the arguments of `debug!` are still type-checked.
+- [log::fatal.1] `fatal!` sends the message to the global backend and then panics with the formatted message.
+- [log.4] The global backend defaults to `StdoutLog`.
+- [log::set_log.1] `set_log()` replaces the global backend.
+- [log::set_log.2] Messages logged after a `set_log()` call go to the new backend.
+- [log::log.1] `log()` returns the current global backend.
+- [log.5] The global backend is global state.
+- [log.6] The global backend may be used and replaced from any thread.
+- [log::StdoutLog.1] `StdoutLog` writes each message to stdout as one line formatted as `LEVEL: filename:line:column: message`, with the level in upper case.
 
 ## External Dependencies
 

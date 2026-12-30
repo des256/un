@@ -1,0 +1,11 @@
+# Workspace of the implementation. The specification and its skeleton live in
+# `genus/`, which is its own workspace; see `genus/README.md` for how
+# `genus/crates/<crate>/` maps to `crates/<crate>/`.
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["genus"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"

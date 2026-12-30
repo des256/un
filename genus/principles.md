@@ -1,9 +1,9 @@
-- toolchain: rust 1.100.0, edition 2024
-- dependencies: the entire project does not depend on any outside libraries
-- unsafe: only when explicitly specified
-- errors: mostly return `Result<>`
-- global state: global state only if explicitly specified
-- concurrency: only where explicitly specified
-- platforms: main development on linux x86_64/amd64 or arm64, but definitely also on other hardware
-- tests: no network, no wall-clock time, no files outside temporary directory
-- style: default `rustfmt`
+- [principles.1] toolchain: rust 1.100.0, edition 2024
+- [principles.2] dependencies: the entire project does not depend on any outside libraries
+- [principles.3] unsafe: only when explicitly specified
+- [principles.4] errors: mostly return `Result<>`
+- [principles.5] global state: global state only if explicitly specified
+- [principles.6] concurrency: only where explicitly specified
+- [principles.7] platforms: main development on linux x86_64/amd64 or arm64, but definitely also on other hardware
+- [principles.8] tests: no network, no wall-clock time, no files outside temporary directory
+- [principles.9] style: default `rustfmt`

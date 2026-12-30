@@ -1,0 +1,28 @@
+{
+  "task": "T10",
+  "kind": "impl",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [],
+    "acceptance": "$ cargo test -p log --test stdout\nrunning 4 tests\ntest child_global_backend_default ... ok\ntest child_stdout_log_direct_calls ... ok\ntest global_backend_defaults_to_stdout_log ... ok\ntest stdout_log_writes_each_level_as_one_upper_case_line ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n$ cargo fmt -p log --check\n(no output, exit 0)"
+  },
+  "stdout_tail": "No change was needed: `crates/log/src/lib.rs` already satisfies [log.4] and [log::StdoutLog.1], so I left it alone. The four stdout tests pass, the fmt check is clean, and the other `log` test files still pass. `git diff` on `crates/log` is empty.\n\n```json\n{\"status\": \"DONE\", \"files\": [], \"acceptance\": \"$ cargo test -p log --test stdout\\nrunning 4 tests\\ntest child_global_backend_default ... ok\\ntest child_stdout_log_direct_calls ... ok\\ntest global_backend_defaults_to_stdout_log ... ok\\ntest stdout_log_writes_each_level_as_one_upper_case_line ... ok\\n\\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\\n\\n$ cargo fmt -p log --check\\n(no output, exit 0)\"}\n```\n",
+  "stderr_tail": "SessionEnd hook [node \"${CLAUDE_PLUGIN_ROOT}/scripts/session-lifecycle-hook.mjs\" SessionEnd] failed: /bin/sh: 1: node: not found\n\n",
+  "changed_files": [],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p log --test stdout",
+      "exit": 0,
+      "output": "\nrunning 4 tests\ntest child_stdout_log_direct_calls ... ok\ntest child_global_backend_default ... ok\ntest stdout_log_writes_each_level_as_one_upper_case_line ... ok\ntest global_backend_defaults_to_stdout_log ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n    Finished `test` profile [unoptimized + partial debuginfo] target(s) in 0.00s\n     Running tests/stdout.rs (target/debug/build/log/cce3fa41d7fdb700/out/stdout-cce3fa41d7fdb700)\n"
+    },
+    {
+      "cmd": "cargo fmt -p log --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

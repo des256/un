@@ -1,0 +1,9 @@
+# Workspace of the skeleton: only used to check that the human-written `.rs` files
+# in `genus/` are valid Rust. The implementation lives in its own workspace.
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"

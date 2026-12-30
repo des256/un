@@ -1,0 +1,38 @@
+{
+  "task": "T5",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/log/tests/stdout.rs"
+    ],
+    "tests": [
+      {
+        "statement": "log.4",
+        "test": "global_backend_defaults_to_stdout_log"
+      },
+      {
+        "statement": "log::StdoutLog.1",
+        "test": "stdout_log_writes_each_level_as_one_upper_case_line"
+      }
+    ],
+    "untestable": [],
+    "acceptance": "cargo test -p log --test stdout: running 4 tests; test child_global_backend_default ... ok; test child_stdout_log_direct_calls ... ok; test stdout_log_writes_each_level_as_one_upper_case_line ... ok; test global_backend_defaults_to_stdout_log ... ok; test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  },
+  "stdout_tail": "I wrote `crates/log/tests/stdout.rs` with two parent tests, one per statement. Both pass, and the acceptance command is green.\n\nThe brief expected the tests to fail, but they pass immediately. `crates/log/src/lib.rs` is already implemented and identical to the skeleton in `genus/crates/log/lib.rs`, so there is no `todo!()` to fail against.\n\nTo check that the tests discriminate, I ran them against mutant copies of the crate in `/tmp` (since deleted), without touching the repo:\n- **Rejected:** a silent default backend and a bare default with no location (both fail `log.4`); a wrong level label, `FATAL` sent to stderr, and a duplicated `ERROR` line (each fails `StdoutLog.1`).\n- **Accepted:** a default that delegates to `StdoutLog` and a version that writes via `io::Write`, both with identical output.\n\nDesign choices:\n- The `log.4` test uses the child-process pattern with the `warn!` macro and checks the line shape `WARN: <file!()>:<line>:<column>: from default`. It does not pin the line or column values, since exact macro locations are already covered by `macros.rs`.\n- The `StdoutLog.1` child calls `fatal` as well, but the parent does not check the child's exit status. The spec does not say whether the `StdoutLog` method itself panics, so it does not pin that behaviour.\n- Each statement's line must appear exactly once, which enforces \"one line\". Order is not checked.\n- The child tests are `#[test]` functions, so each carries a statement comment too.\n\nAcceptance output, rustfmt is clean, and `cargo test --workspace` passes for all 5 test binaries. `cycles/0001/records/T4.1.json` was already untracked before I started and is not part of this change.\n\n{\"status\": \"DONE\", \"files\": [\"crates/log/tests/stdout.rs\"],\n \"tests\": [{\"statement\": \"log.4\", \"test\": \"global_backend_defaults_to_stdout_log\"}, {\"statement\": \"log::StdoutLog.1\", \"test\": \"stdout_log_writes_each_level_as_one_upper_case_line\"}],\n \"untestable\": [],\n \"acceptance\": \"cargo test -p log --test stdout: running 4 tests; test child_global_backend_default ... ok; test child_stdout_log_direct_calls ... ok; test stdout_log_writes_each_level_as_one_upper_case_line ... ok; test global_backend_defaults_to_stdout_log ... ok; test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\"}\n",
+  "stderr_tail": "SessionEnd hook [node \"${CLAUDE_PLUGIN_ROOT}/scripts/session-lifecycle-hook.mjs\" SessionEnd] failed: /bin/sh: 1: node: not found\n\n",
+  "changed_files": [
+    "crates/log/tests/stdout.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p log --test stdout --no-run",
+      "exit": 0,
+      "output": "    Finished `test` profile [unoptimized + partial debuginfo] target(s) in 0.00s\n  Executable tests/stdout.rs (target/debug/build/log/cce3fa41d7fdb700/out/stdout-cce3fa41d7fdb700)\n"
+    }
+  ]
+}

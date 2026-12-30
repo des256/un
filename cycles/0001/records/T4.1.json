@@ -1,0 +1,34 @@
+{
+  "task": "T4",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/log/tests/fatal.rs"
+    ],
+    "tests": [
+      {
+        "statement": "log::fatal.1",
+        "test": "fatal_sends_message_to_global_backend_then_panics"
+      }
+    ],
+    "untestable": [],
+    "acceptance": "cargo test -p log --test fatal: running 1 test; test fatal_sends_message_to_global_backend_then_panics ... ok; test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+  },
+  "stdout_tail": "I wrote `crates/log/tests/fatal.rs` with one test for `log::fatal.1`. It passes against the current `fatal!`, which means the \"expected to fail at this point\" note doesn't apply here: the skeleton's macro body is already implemented, not `todo!()`. `crates/log/src/lib.rs` is unchanged.\n\nThe test checks three things: `fatal!` returns an `Err` from `catch_unwind`, the panic payload is exactly `\"boom 1\"` (accepting `String` or `&str`), and the backend's `fatal` received exactly `\"boom 1\"`. It also checks ordering: if the panic hook runs, the backend already held the message when it ran. I skipped that ordering check when the hook doesn't run, since `resume_unwind` panics without invoking the hook, and a correct implementation could use it.\n\nI checked the test against mutant copies of the crate in a scratch directory. It rejects a macro that sends to `error` instead of `fatal`, a macro that doesn't panic, a wrong panic payload, a wrong sent text, a macro that never sends, one that sends to `StdoutLog` instead of the global backend, and one that sends from a `Drop` during unwinding. It accepts the current `panic!` version and a `resume_unwind` version. I removed the scratch copies afterwards.\n\n`cargo test -p log` passes in full. The new file is rustfmt-clean.\n\n```json\n{\"status\": \"DONE\", \"files\": [\"crates/log/tests/fatal.rs\"],\n \"tests\": [{\"statement\": \"log::fatal.1\", \"test\": \"fatal_sends_message_to_global_backend_then_panics\"}],\n \"untestable\": [],\n \"acceptance\": \"cargo test -p log --test fatal: running 1 test; test fatal_sends_message_to_global_backend_then_panics ... ok; test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\"}\n```\n",
+  "stderr_tail": "SessionEnd hook [node \"${CLAUDE_PLUGIN_ROOT}/scripts/session-lifecycle-hook.mjs\" SessionEnd] failed: /bin/sh: 1: node: not found\n\n",
+  "changed_files": [
+    "crates/log/tests/fatal.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p log --test fatal --no-run",
+      "exit": 0,
+      "output": "    Finished `test` profile [unoptimized + partial debuginfo] target(s) in 0.00s\n  Executable tests/fatal.rs (target/debug/build/log/c914574e81897ce2/out/fatal-c914574e81897ce2)\n"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "task": "T3",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/log/tests/global_backend.rs"
+    ],
+    "tests": [
+      {
+        "statement": "log::set_log.1",
+        "test": "set_log_replaces_global_backend"
+      },
+      {
+        "statement": "log::set_log.2",
+        "test": "messages_go_to_backend_set_by_latest_set_log"
+      },
+      {
+        "statement": "log::log.1",
+        "test": "log_returns_current_global_backend"
+      },
+      {
+        "statement": "log.5",
+        "test": "global_backend_is_shared_across_threads"
+      },
+      {
+        "statement": "log.6",
+        "test": "backend_is_used_and_replaced_from_any_thread"
+      }
+    ],
+    "untestable": [],
+    "acceptance": "cargo test -p log --test global_backend: `test global_backend ... ok` / `test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s`"
+  },
+  "stdout_tail": "I added `crates/log/tests/global_backend.rs` with one `#[test]` (`global_backend`) that runs one check per statement. It passes against the current `lib.rs`, which already has real bodies identical to the skeleton. So it does not fail as the brief anticipated. I confirmed it rejects wrong implementations: four mutated copies in `/tmp` all failed (details below), and I deleted those copies afterwards.\n\nChoices I made:\n- **Single `#[test]`:** the five check functions are called from `global_backend`, each with its statement ID above it. The JSON `test` field names the check functions.\n- **`set_log.1` / `log.1`:** `set_log.1` checks that `log()` returns the installed backend by data-pointer identity. `log.1` checks that a direct call through the returned reference reaches the installed backend. Its routing overlaps with `set_log.2`, which uses the macros.\n- **`log.6`:** the test asserts that every message was received by at least one backend and that nothing unexpected arrived. It does not assert exactly-once delivery, since the statement doesn't say so.\n- **Known gap:** there is no timeout, since tests may not use wall-clock time. A deadlocking implementation would hang the test rather than fail it.\n\nVerification:\n- `cargo test -p log --test global_backend` passes. Running the whole `log` package also passes, including the existing `tests/macros.rs`.\n- The test passed in 50 consecutive runs.\n- `rustfmt --check` and `cargo clippy -p log --test global_backend -- -D warnings` are clean.\n- Mutants that failed as expected:\n  - `set_log` is a no-op: fails at the `set_log.1` identity check.\n  - `log()` always returns `StdoutLog`: fails at the same `set_log.1` check.\n  - The global is thread-local: fails the `log.5` cross-thread check.\n  - `set_log` fans out to every backend ever installed: fails at the `set_log.1` check.\n- Nothing else was modified. `git status` shows only the new file. `cycles/0001/records/T2.1.json` was already untracked before I started.\n\n```json\n{\"status\": \"DONE\", \"files\": [\"crates/log/tests/global_backend.rs\"],\n \"tests\": [\n   {\"statement\": \"log::set_log.1\", \"test\": \"set_log_replaces_global_backend\"},\n   {\"statement\": \"log::set_log.2\", \"test\": \"messages_go_to_backend_set_by_latest_set_log\"},\n   {\"statement\": \"log::log.1\", \"test\": \"log_returns_current_global_backend\"},\n   {\"statement\": \"log.5\", \"test\": \"global_backend_is_shared_across_threads\"},\n   {\"statement\": \"log.6\", \"test\": \"backend_is_used_and_replaced_from_any_thread\"}\n ],\n \"untestable\": [],\n \"acceptance\": \"cargo test -p log --test global_backend: `test global_backend ... ok` / `test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s`\"}\n```\n",
+  "stderr_tail": "SessionEnd hook [node \"${CLAUDE_PLUGIN_ROOT}/scripts/session-lifecycle-hook.mjs\" SessionEnd] failed: /bin/sh: 1: node: not found\n\n",
+  "changed_files": [
+    "crates/log/tests/global_backend.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p log --test global_backend --no-run",
+      "exit": 0,
+      "output": "    Finished `test` profile [unoptimized + partial debuginfo] target(s) in 0.00s\n  Executable tests/global_backend.rs (target/debug/build/log/0a3a52435e61b026/out/global_backend-0a3a52435e61b026)\n"
+    }
+  ]
+}

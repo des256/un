@@ -30,6 +30,10 @@ Once done, integration tests are run and feedback is produced back to `genus/` (
 
 The `.rs` files in `genus/` are human-only, defining the API contracts. The `.md` files are human + AI.
 
+## Terms
+
+Terms are scoped like Rust names. A term used by a single crate is defined in that crate's `crate.md` under a `## Terms` heading, and a bare use of it inside that crate's files means that crate's definition. Outside the crate, the term is qualified with the crate name (like "log backend"). `genus/glossary.md` holds only process terms and terms that several crates must use with the same meaning; a term moves there only when a second crate actually needs it.
+
 ## ID assignment
 
 IDs are formatted as `[<rust path>.<number>]`, where the rust path is the full path of the artifact (like `log::Log::fatal`, `std::path::Path`, or `mem::Buffer::init`). IDs are assigned during normalization.

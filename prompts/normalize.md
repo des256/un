@@ -36,8 +36,13 @@ statements.
 
 - Split a bullet that makes two claims into two statements.
 - Merge statements that say the same thing. Keep the lower-numbered ID.
-- Replace synonyms with the glossary term. Add a term to the glossary only when the
-  specification already uses it consistently and its meaning is not in doubt.
+- Replace synonyms with the defined term. Terms are scoped as `genus/README.md`
+  describes: resolve a term against the crate's own `## Terms` section first, then
+  against `genus/glossary.md`. A term used by one crate is defined in that crate's
+  `crate.md`; outside that crate it is qualified with the crate name. Add a term only
+  when the specification already uses it consistently and its meaning is not in doubt,
+  and move a term to `genus/glossary.md` only when a second crate uses it with the
+  same meaning.
 - Move a statement to the file that owns the item it is about.
 - Reword a statement only when a reader could take it two ways and the `.rs` files or
   the surrounding text settle which one is meant.

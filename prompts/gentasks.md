@@ -73,7 +73,8 @@ Return one JSON object:
     }
 
 `context` is everything the worker will know about the design, so copy every statement,
-glossary definition and skeleton item the task depends on, word for word. Do not
+term definition (from the crate's `## Terms` section or `genus/glossary.md`) and
+skeleton item the task depends on, word for word. Do not
 summarize, and do not add requirements of your own. Every added, changed or removed
 statement ID must appear in exactly one `test` task and one `impl` task, or under
 `unassigned`.

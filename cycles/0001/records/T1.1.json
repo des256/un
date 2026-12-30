@@ -1,0 +1,37 @@
+{
+  "task": "T1",
+  "kind": "skeleton",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/log/src/lib.rs"
+    ],
+    "acceptance": "cargo build -p log: Finished `dev` profile [unoptimized + partial debuginfo] target(s) in 0.02s, exit 0 | cargo build -p log --release: Finished `release` profile [optimized] target(s) in 0.05s, exit 0 | cargo fmt -p log --check: exit 0, no output | same three commands under cargo +1.100.0: all exit 0"
+  },
+  "stdout_tail": "The `log` crate is in place with the skeleton copied unchanged. Only `crates/log/src/lib.rs` changed: the two other listed files already had the required content, so I left them alone. No tests were added, since the task asks for none and the spec adds no behaviour.\n\n- **`crates/log/src/lib.rs`**: matches the task text, and `diff` against `genus/crates/log/lib.rs` is empty.\n- **`crates/log/Cargo.toml` and root `Cargo.toml`**: already match the spec. Root `members = [\"crates/*\"]`, resolver 3, and workspace edition and rust-version are as required.\n\n**Verification**\n- The acceptance commands pass under the default rustc (1.103.0-nightly) and under the project's pinned 1.100.0 toolchain. A forced recompile shows no warnings.\n- A throwaway smoke crate in `/tmp`, outside the repo, confirmed the behaviour. The default output is `LEVEL: file:line:col: msg`. `debug!` prints in dev and is silent in release. `set_log` swaps the backend. `fatal!` reaches the backend and then panics with exit 101. I deleted that directory afterwards.\n\n**Side effect:** while probing for the 1.100.0 toolchain, `cargo +1.100.0 --version` made rustup install it on this machine, since it was not installed before. I did not plan that install, but it is now present and was used for the 1.100.0 check.\n\n```json\n{\"status\": \"DONE\", \"files\": [\"crates/log/src/lib.rs\"], \"acceptance\": \"cargo build -p log: Finished `dev` profile [unoptimized + partial debuginfo] target(s) in 0.02s, exit 0 | cargo build -p log --release: Finished `release` profile [optimized] target(s) in 0.05s, exit 0 | cargo fmt -p log --check: exit 0, no output | same three commands under cargo +1.100.0: all exit 0\"}\n```\n",
+  "stderr_tail": "SessionEnd hook [node \"${CLAUDE_PLUGIN_ROOT}/scripts/session-lifecycle-hook.mjs\" SessionEnd] failed: /bin/sh: 1: node: not found\n\n",
+  "changed_files": [
+    "crates/log/src/lib.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo build -p log",
+      "exit": 0,
+      "output": "   Compiling log v0.0.0 (/home/desmond/un/crates/log)\n    Finished `dev` profile [unoptimized + partial debuginfo] target(s) in 0.05s\n"
+    },
+    {
+      "cmd": "cargo build -p log --release",
+      "exit": 0,
+      "output": "   Compiling log v0.0.0 (/home/desmond/un/crates/log)\n    Finished `release` profile [optimized] target(s) in 0.05s\n"
+    },
+    {
+      "cmd": "cargo fmt -p log --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

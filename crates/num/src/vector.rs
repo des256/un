@@ -162,8 +162,8 @@ pub trait Vector:
         Self::Scalar: Float,
     {
         let len = self.length();
-        if len > Self::Scalar::ZERO {
-            Some(self * len.recip())
+        if len.is_finite() && len > Self::Scalar::ZERO {
+            Some(self.normalize())
         } else {
             None
         }

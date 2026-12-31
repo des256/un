@@ -62,19 +62,22 @@ pub trait Vector:
     }
 
     fn min(self, other: Self) -> Self {
-        self.zip(other, |a, b| if a < b { a } else { b })
+        self.zip(other, |a, b| if b < a { b } else { a })
     }
 
     fn max(self, other: Self) -> Self {
-        self.zip(other, |a, b| if a > b { a } else { b })
+        self.zip(other, |a, b| if a < b { b } else { a })
     }
 
     fn clamp(self, lo: Self, hi: Self) -> Self {
-        self.max(lo).min(hi)
+        for i in 0..Self::DIM {
+            assert!(!(lo[i] > hi[i]));
+        }
+        self.clamp_gl(lo, hi)
     }
 
     fn clamp_gl(self, lo: Self, hi: Self) -> Self {
-        todo!()
+        Self::from_fn(|i| self[i].clamp_gl(lo[i], hi[i]))
     }
 
     fn min_element(self) -> Self::Scalar {
@@ -144,7 +147,7 @@ pub trait Vector:
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.fract_gl())
     }
 
     fn length(self) -> Self::Scalar

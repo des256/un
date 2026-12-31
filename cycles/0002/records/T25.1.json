@@ -1,0 +1,21 @@
+{
+  "task": "T25",
+  "kind": "impl",
+  "attempt": 1,
+  "verdict": "blocked",
+  "worker_exit": 0,
+  "report": {
+    "status": "BLOCKED",
+    "cause": "test",
+    "statements": [
+      "num::Vector.7"
+    ],
+    "items": [
+      "vec2_fract_componentwise in crates/num/tests/vector_componentwise.rs:148"
+    ],
+    "problem": "The test `vec2_fract_componentwise` checks `r.y == f32::fract(v.y)` where `v.y = -2.25`, expecting `-0.25` (Rust's `self - self.trunc()` semantics). But [num::Vector.7] says to apply `Float::fract`, which is implemented as `self - self.floor()` (confirmed by `fract_self_minus_floor_f32` in float_shader.rs). For -2.25, `Float::fract` returns 0.75, not -0.25. The two acceptance tests (`float_shader` and `vector_componentwise`) require contradictory behaviors: `Float::fract` cannot simultaneously equal `self - self.floor()` and `f32::fract` = `self - self.trunc()` for negative inputs.",
+    "need": "Either (a) fix the test `vec2_fract_componentwise` to compare against `<f32 as Float>::fract(v.y)` instead of `f32::fract(v.y)`, or (b) change `Float::fract` for f32/f64 in `float.rs` to `f32::fract(self)` (self - self.trunc()) and update the `fract_self_minus_floor_*` tests accordingly. The two cannot coexist as written."
+  },
+  "stdout_tail": "This is a clear contradiction between two acceptance tests:\n\n1. `float_shader` tests require `Float::fract(-1.5) = 0.5` (uses `self - self.floor()`)\n2. `vector_componentwise` test `vec2_fract_componentwise` checks `r.y == f32::fract(-2.25)` = `-0.25` (uses `self - self.trunc()` semantics)\n\nThe statement [num::Vector.7] says Vector::fract applies `Float::fract`. `Float::fract(-2.25)` = 0.75 (floor-based). But the test expects `f32::fract(-2.25)` = -0.25 (trunc-based). These cannot both be satisfied simultaneously.\n\n```\n{\"status\": \"BLOCKED\",\n \"cause\": \"test\",\n \"statements\": [\"num::Vector.7\"],\n \"items\": [\"vec2_fract_componentwise in crates/num/tests/vector_componentwise.rs:148\"],\n \"problem\": \"The test `vec2_fract_componentwise` checks `r.y == f32::fract(v.y)` where `v.y = -2.25`, expecting `-0.25` (Rust's `self - self.trunc()` semantics). But [num::Vector.7] says to apply `Float::fract`, which is implemented as `self - self.floor()` (confirmed by `fract_self_minus_floor_f32` in float_shader.rs). For -2.25, `Float::fract` returns 0.75, not -0.25. The two acceptance tests (`float_shader` and `vector_componentwise`) require contradictory behaviors: `Float::fract` cannot simultaneously equal `self - self.floor()` and `f32::fract` = `self - self.trunc()` for negative inputs.\",\n \"need\": \"Either (a) fix the test `vec2_fract_componentwise` to compare against `<f32 as Float>::fract(v.y)` instead of `f32::fract(v.y)`, or (b) change `Float::fract` for f32/f64 in `float.rs` to `f32::fract(self)` (self - self.trunc()) and update the `fract_self_minus_floor_*` tests accordingly. The two cannot coexist as written.\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 7 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n"
+}

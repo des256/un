@@ -22,6 +22,9 @@ pub trait Float: Signed {
     const FRAC_1_PI: Self;
     const FRAC_1_SQRT_2: Self;
 
+    fn min(self, other: Self) -> Self;
+    fn max(self, other: Self) -> Self;
+    fn clamp(self, lo: Self, hi: Self) -> Self;
     fn is_nan(self) -> bool;
     fn is_infinite(self) -> bool;
     fn is_finite(self) -> bool;
@@ -34,6 +37,7 @@ pub trait Float: Signed {
     fn round_even(self) -> Self;
     fn trunc(self) -> Self;
     fn fract(self) -> Self;
+    fn fract_gl(self) -> Self;
     fn modulo(self, other: Self) -> Self;
     fn sqrt(self) -> Self;
     fn inverse_sqrt(self) -> Self;
@@ -91,6 +95,18 @@ impl Float for f32 {
     const FRAC_1_PI: Self = std::f32::consts::FRAC_1_PI;
     const FRAC_1_SQRT_2: Self = std::f32::consts::FRAC_1_SQRT_2;
 
+    fn min(self, other: Self) -> Self {
+        todo!()
+    }
+
+    fn max(self, other: Self) -> Self {
+        todo!()
+    }
+
+    fn clamp(self, lo: Self, hi: Self) -> Self {
+        todo!()
+    }
+
     fn is_nan(self) -> bool {
         todo!()
     }
@@ -136,6 +152,10 @@ impl Float for f32 {
     }
 
     fn fract(self) -> Self {
+        todo!()
+    }
+
+    fn fract_gl(self) -> Self {
         todo!()
     }
 
@@ -303,6 +323,18 @@ impl Float for f64 {
     const FRAC_1_PI: Self = std::f64::consts::FRAC_1_PI;
     const FRAC_1_SQRT_2: Self = std::f64::consts::FRAC_1_SQRT_2;
 
+    fn min(self, other: Self) -> Self {
+        todo!()
+    }
+
+    fn max(self, other: Self) -> Self {
+        todo!()
+    }
+
+    fn clamp(self, lo: Self, hi: Self) -> Self {
+        todo!()
+    }
+
     fn is_nan(self) -> bool {
         todo!()
     }
@@ -348,6 +380,10 @@ impl Float for f64 {
     }
 
     fn fract(self) -> Self {
+        todo!()
+    }
+
+    fn fract_gl(self) -> Self {
         todo!()
     }
 

@@ -1,5 +1,4 @@
 use num::Float;
-use std::cmp::Ordering;
 
 fn assert_float<T: Float>() {}
 

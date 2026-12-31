@@ -72,6 +72,10 @@ pub trait Vector:
         todo!()
     }
 
+    fn clamp_gl(self, lo: Self, hi: Self) -> Self {
+        todo!()
+    }
+
     fn min_element(self) -> Self::Scalar {
         todo!()
     }
@@ -135,6 +139,13 @@ pub trait Vector:
     }
 
     // float scalar
+    fn fract_gl(self) -> Self
+    where
+        Self::Scalar: Float,
+    {
+        todo!()
+    }
+
     fn length(self) -> Self::Scalar
     where
         Self::Scalar: Float,

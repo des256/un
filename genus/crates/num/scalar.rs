@@ -31,9 +31,7 @@ pub trait Scalar:
     const MIN: Self;
     const MAX: Self;
 
-    fn min(self, other: Self) -> Self;
-    fn max(self, other: Self) -> Self;
-    fn clamp(self, lo: Self, hi: Self) -> Self;
+    fn clamp_gl(self, lo: Self, hi: Self) -> Self;
 }
 
 macro_rules! scalar {
@@ -45,9 +43,7 @@ macro_rules! scalar {
             const MIN: Self = <$t>::MIN;
             const MAX: Self = <$t>::MAX;
 
-            fn min(self, other: Self) -> Self { todo!() }
-            fn max(self, other: Self) -> Self { todo!() }
-            fn clamp(self, lo: Self, hi: Self) -> Self { todo!() }
+            fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }
         }
     )*};
 }

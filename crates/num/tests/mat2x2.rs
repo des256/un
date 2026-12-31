@@ -1,4 +1,4 @@
-use num::{Float, Mat2x2, Matrix, Scalar, Vec2, Vector};
+use num::{Mat2x2, Matrix, Scalar, Vec2, Vector};
 
 fn assert_matrix<M: Matrix>() {}
 

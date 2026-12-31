@@ -4,7 +4,7 @@
 
 The numeric vocabulary of the library: traits that classify the primitive number types, and small fixed-size vector and matrix types built on them, with the operations that shader languages offer. Everything in this crate is a `Copy` value; nothing allocates.
 
-Where Rust and GLSL disagree on what an operation means, this crate follows GLSL 4.60, so that code can be moved between shaders and Rust without changing results.
+A method that has the name of a method of the Rust primitives behaves as that method does. Where GLSL 4.60 defines the same operation differently, the GLSL form is a separate method with the suffix `_gl`, so that code can be moved between shaders and Rust without changing results.
 
 ## Terms
 
@@ -27,6 +27,8 @@ Where Rust and GLSL disagree on what an operation means, this crate follows GLSL
 - [num.2] The operators that `Scalar`, `Signed` and `Integer` require are the primitive's own operators; this crate does not change what they do, including when they panic.
 - [num.3] Whether an integer operator, `abs()` or `pow()` panics on overflow depends on the build profile, as it does in Rust.
 - [num.4] Tests do not exercise integer overflow of an operator, `abs()` or `pow()`.
+- [num.5] A method of `Scalar`, `Signed`, `Integer` or `Float` that has the name of a method the primitive has itself behaves as that method does.
+- [num.6] A method whose name ends in `_gl` behaves as GLSL 4.60 defines the operation.
 
 ### `Scalar`
 
@@ -35,12 +37,8 @@ Where Rust and GLSL disagree on what an operation means, this crate follows GLSL
 - [num::Scalar::TWO.1] `TWO` is the value 2.
 - [num::Scalar::MIN.1] `MIN` is the smallest finite value of the type.
 - [num::Scalar::MAX.1] `MAX` is the largest finite value of the type.
-- [num::Scalar::min.1] `min()` returns the smaller of the two values.
-- [num::Scalar::max.1] `max()` returns the larger of the two values.
-- [num::Scalar::min.2] For a float, `min()` returns the other operand when exactly one operand is NaN.
-- [num::Scalar::max.2] For a float, `max()` returns the other operand when exactly one operand is NaN.
-- [num::Scalar::clamp.1] `clamp()` returns `self.max(lo).min(hi)`.
-- [num::Scalar::clamp.2] `clamp()` does not panic when `lo` is greater than `hi`.
+- [num::Scalar::clamp_gl.1] `clamp_gl()` takes `lo` when `self` is less than `lo` and `self` otherwise, and returns `hi` when `hi` is less than that value and that value otherwise.
+- [num::Scalar::clamp_gl.2] `clamp_gl()` does not panic when `lo` is greater than `hi`.
 
 ### `Signed`
 
@@ -70,12 +68,12 @@ Where Rust and GLSL disagree on what an operation means, this crate follows GLSL
 
 - [num::Float::HALF.1] `HALF` is the value 0.5.
 - [num::Float.2] `EPSILON`, `MIN_POSITIVE`, `INFINITY`, `NEG_INFINITY`, `NAN`, `PI`, `TAU`, `E`, `SQRT_2`, `LN_2`, `LN_10`, `FRAC_PI_2`, `FRAC_1_PI` and `FRAC_1_SQRT_2` are the standard library's constants of the same name for the primitive.
-- [num::Float.3] `is_nan()`, `is_infinite()`, `is_finite()`, `to_bits()`, `from_bits()`, `total_cmp()`, `floor()`, `ceil()`, `round()`, `trunc()`, `sqrt()`, `cbrt()`, `recip()`, `powf()`, `exp()`, `exp2()`, `exp_m1()`, `ln()`, `log2()`, `log10()`, `ln_1p()`, `sin()`, `cos()`, `tan()`, `asin()`, `acos()`, `atan()`, `atan2()`, `sin_cos()`, `sinh()`, `cosh()`, `tanh()`, `asinh()`, `acosh()`, `atanh()`, `to_radians()`, `to_degrees()`, `mul_add()` and `hypot()` have the behavior of the primitive's own method of the same name.
+- [num::Float.3] `min()`, `max()`, `clamp()`, `is_nan()`, `is_infinite()`, `is_finite()`, `to_bits()`, `from_bits()`, `total_cmp()`, `floor()`, `ceil()`, `round()`, `trunc()`, `fract()`, `sqrt()`, `cbrt()`, `recip()`, `powf()`, `exp()`, `exp2()`, `exp_m1()`, `ln()`, `log2()`, `log10()`, `ln_1p()`, `sin()`, `cos()`, `tan()`, `asin()`, `acos()`, `atan()`, `atan2()`, `sin_cos()`, `sinh()`, `cosh()`, `tanh()`, `asinh()`, `acosh()`, `atanh()`, `to_radians()`, `to_degrees()`, `mul_add()` and `hypot()` have the behavior of the primitive's own method of the same name, including when it panics.
 - [num::Float.4] Angles are in radians.
 - [num::Float.5] The results of the transcendental methods (`sin()`, `exp()`, `ln()` and the like) are not required to be bit-identical on every platform.
 - [num::Float::round.1] `round()` rounds a value halfway between two integers away from zero.
 - [num::Float::round_even.1] `round_even()` rounds to the nearest integer, and a value halfway between two integers to the even one.
-- [num::Float::fract.1] `fract()` returns `self - self.floor()`.
+- [num::Float::fract_gl.1] `fract_gl()` returns `self - self.floor()`.
 - [num::Float::modulo.1] `modulo()` returns `self - other * (self / other).floor()`.
 - [num::Float::inverse_sqrt.1] `inverse_sqrt()` returns `1 / self.sqrt()`.
 - [num::Float::powi.1] `powi()` returns `self` raised to the integer power `n`.
@@ -111,7 +109,11 @@ Where Rust and GLSL disagree on what an operation means, this crate follows GLSL
 - [num::Vector::element_sum.1] `element_sum()` returns the sum of the components.
 - [num::Vector::element_product.1] `element_product()` returns the product of the components.
 - [num::Vector.6] `eq_mask()`, `ne_mask()`, `lt_mask()`, `le_mask()`, `gt_mask()` and `ge_mask()` return `compare()` with the operators `==`, `!=`, `<`, `<=`, `>` and `>=`.
-- [num::Vector.7] `min()`, `max()`, `clamp()`, `abs()`, `sign()`, `copysign()`, `step()`, `smoothstep()`, `saturate()`, `floor()`, `ceil()`, `round()`, `round_even()`, `trunc()`, `fract()`, `modulo()`, `sqrt()`, `inverse_sqrt()`, `recip()`, `powf()`, `exp()`, `exp2()`, `exp_m1()`, `ln()`, `log2()`, `sin()`, `cos()`, `tan()`, `asin()`, `acos()`, `atan()`, `atan2()`, `sinh()`, `cosh()`, `tanh()`, `asinh()`, `acosh()`, `atanh()`, `to_radians()`, `to_degrees()` and `mul_add()` are component-wise and apply the `Scalar`, `Signed` or `Float` method of the same name.
+- [num::Vector::min.1] `min()` returns the vector whose component `i` is component `i` of `other` when that is less than component `i` of `self`, and component `i` of `self` otherwise.
+- [num::Vector::max.1] `max()` returns the vector whose component `i` is component `i` of `other` when component `i` of `self` is less than it, and component `i` of `self` otherwise.
+- [num::Vector::clamp.1] `clamp()` returns `self.clamp_gl(lo, hi)` when no component of `lo` is greater than the matching component of `hi`.
+- [num::Vector::clamp.2] `clamp()` panics when a component of `lo` is greater than the matching component of `hi`.
+- [num::Vector.7] `clamp_gl()`, `abs()`, `sign()`, `copysign()`, `step()`, `smoothstep()`, `saturate()`, `floor()`, `ceil()`, `round()`, `round_even()`, `trunc()`, `fract()`, `fract_gl()`, `modulo()`, `sqrt()`, `inverse_sqrt()`, `recip()`, `powf()`, `exp()`, `exp2()`, `exp_m1()`, `ln()`, `log2()`, `sin()`, `cos()`, `tan()`, `asin()`, `acos()`, `atan()`, `atan2()`, `sinh()`, `cosh()`, `tanh()`, `asinh()`, `acosh()`, `atanh()`, `to_radians()`, `to_degrees()` and `mul_add()` are component-wise and apply the `Scalar`, `Signed` or `Float` method of the same name.
 - [num::Vector::mix.1] `mix()` applies `Float::mix()` to each pair of matching components, with the same `t` for every component.
 - [num::Vector::is_nan.1] `is_nan()` returns the mask whose component `i` is `Float::is_nan()` applied to component `i`.
 - [num::Vector::is_finite.1] `is_finite()` returns the mask whose component `i` is `Float::is_finite()` applied to component `i`.

@@ -1,0 +1,101 @@
+{
+  "task": "T15",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/matrix.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Matrix::row.1",
+        "test": "row_returns_correct_vector"
+      },
+      {
+        "statement": "num::Matrix::row.1",
+        "test": "row_extracts_across_columns"
+      },
+      {
+        "statement": "num::Matrix::row.2",
+        "test": "row_panics_on_index_equal_to_column_count"
+      },
+      {
+        "statement": "num::Matrix::row.2",
+        "test": "row_panics_on_large_index"
+      },
+      {
+        "statement": "num::Matrix::from_diagonal.1",
+        "test": "from_diagonal_places_components_on_diagonal_and_zeros_elsewhere"
+      },
+      {
+        "statement": "num::Matrix::from_diagonal.1",
+        "test": "from_diagonal_with_zeros_gives_zero_matrix"
+      },
+      {
+        "statement": "num::Matrix::diagonal.1",
+        "test": "diagonal_returns_component_i_of_column_i"
+      },
+      {
+        "statement": "num::Matrix::diagonal.1",
+        "test": "diagonal_ignores_off_diagonal_elements"
+      },
+      {
+        "statement": "num::Matrix::trace.1",
+        "test": "trace_is_sum_of_diagonal_components"
+      },
+      {
+        "statement": "num::Matrix::trace.1",
+        "test": "trace_of_zero_matrix_is_zero"
+      },
+      {
+        "statement": "num::Matrix::trace.1",
+        "test": "trace_of_identity_equals_dimension"
+      },
+      {
+        "statement": "num::Matrix::mul_elements.1",
+        "test": "mul_elements_produces_component_wise_product"
+      },
+      {
+        "statement": "num::Matrix::mul_elements.1",
+        "test": "mul_elements_by_all_ones_returns_self"
+      },
+      {
+        "statement": "num::Matrix::outer.1",
+        "test": "outer_column_i_is_column_vec_scaled_by_row_component_i"
+      },
+      {
+        "statement": "num::Matrix::outer.1",
+        "test": "outer_with_zero_row_component_gives_zero_column"
+      }
+    ],
+    "untestable": [],
+    "concerns": [],
+    "acceptance": "cargo test -p num --test matrix: FAILED. 2 passed; 13 failed (all 13 fail with 'not yet implemented' from todo!() bodies; 2 #[should_panic] tests pass because todo!() panics)\ncargo test -p num --release --test matrix: FAILED. 2 passed; 13 failed (identical)\ncargo fmt -p num --check: clean (no output)"
+  },
+  "stdout_tail": "All three acceptance commands behave correctly: `#[should_panic]` tests pass (todo!() panics satisfy them), remaining 13 tests fail with \"not yet implemented\", and formatting is clean.\n\n```json\n{\"status\": \"DONE\", \"files\": [\"crates/num/tests/matrix.rs\"],\n \"tests\": [\n   {\"statement\": \"num::Matrix::row.1\", \"test\": \"row_returns_correct_vector\"},\n   {\"statement\": \"num::Matrix::row.1\", \"test\": \"row_extracts_across_columns\"},\n   {\"statement\": \"num::Matrix::row.2\", \"test\": \"row_panics_on_index_equal_to_column_count\"},\n   {\"statement\": \"num::Matrix::row.2\", \"test\": \"row_panics_on_large_index\"},\n   {\"statement\": \"num::Matrix::from_diagonal.1\", \"test\": \"from_diagonal_places_components_on_diagonal_and_zeros_elsewhere\"},\n   {\"statement\": \"num::Matrix::from_diagonal.1\", \"test\": \"from_diagonal_with_zeros_gives_zero_matrix\"},\n   {\"statement\": \"num::Matrix::diagonal.1\", \"test\": \"diagonal_returns_component_i_of_column_i\"},\n   {\"statement\": \"num::Matrix::diagonal.1\", \"test\": \"diagonal_ignores_off_diagonal_elements\"},\n   {\"statement\": \"num::Matrix::trace.1\", \"test\": \"trace_is_sum_of_diagonal_components\"},\n   {\"statement\": \"num::Matrix::trace.1\", \"test\": \"trace_of_zero_matrix_is_zero\"},\n   {\"statement\": \"num::Matrix::trace.1\", \"test\": \"trace_of_identity_equals_dimension\"},\n   {\"statement\": \"num::Matrix::mul_elements.1\", \"test\": \"mul_elements_produces_component_wise_product\"},\n   {\"statement\": \"num::Matrix::mul_elements.1\", \"test\": \"mul_elements_by_all_ones_returns_self\"},\n   {\"statement\": \"num::Matrix::outer.1\", \"test\": \"outer_column_i_is_column_vec_scaled_by_row_component_i\"},\n   {\"statement\": \"num::Matrix::outer.1\", \"test\": \"outer_with_zero_row_component_gives_zero_column\"}\n ],\n \"untestable\": [],\n \"concerns\": [],\n \"acceptance\": \"cargo test -p num --test matrix: FAILED. 2 passed; 13 failed (all 13 fail with 'not yet implemented' from todo!() bodies; 2 #[should_panic] tests pass because todo!() panics)\\ncargo test -p num --release --test matrix: FAILED. 2 passed; 13 failed (identical)\\ncargo fmt -p num --check: clean (no output)\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 7 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/matrix.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test matrix --no-run",
+      "exit": 0,
+      "output": "ix it with an underscore: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat2x2.rs:35:21\n   |\n35 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:57:18\n   |\n57 |     fn add(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:64:18\n   |\n64 |     fn sub(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:71:18\n   |\n71 |     fn mul(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:78:18\n   |\n78 |     fn mul(self, other: Vec2<T>) -> Vec2<T> {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:85:18\n   |\n85 |     fn mul(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:92:18\n   |\n92 |     fn div(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:99:18\n   |\n99 |     fn rem(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:105:30\n    |\n105 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:111:30\n    |\n111 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:117:30\n    |\n117 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:123:30\n    |\n123 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:129:30\n    |\n129 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:135:30\n    |\n135 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:149:21\n    |\n149 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:155:29\n    |\n155 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 408 warnings (232 duplicates) (run `cargo fix --lib -p num` to apply 113 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/matrix.rs (target/debug/build/num/0640bfe92ccb153a/out/matrix-0640bfe92ccb153a)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test matrix --no-run",
+      "exit": 0,
+      "output": " this is intentional, prefix it with an underscore: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat2x2.rs:35:21\n   |\n35 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:57:18\n   |\n57 |     fn add(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:64:18\n   |\n64 |     fn sub(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:71:18\n   |\n71 |     fn mul(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:78:18\n   |\n78 |     fn mul(self, other: Vec2<T>) -> Vec2<T> {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:85:18\n   |\n85 |     fn mul(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:92:18\n   |\n92 |     fn div(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:99:18\n   |\n99 |     fn rem(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:105:30\n    |\n105 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:111:30\n    |\n111 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:117:30\n    |\n117 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:123:30\n    |\n123 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:129:30\n    |\n129 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:135:30\n    |\n135 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:149:21\n    |\n149 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:155:29\n    |\n155 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 175 warnings (run `cargo fix --lib -p num` to apply 113 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/matrix.rs (target/release/build/num/1131c65acc910680/out/matrix-1131c65acc910680)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

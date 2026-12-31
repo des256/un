@@ -1,0 +1,89 @@
+{
+  "task": "T3",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/float.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Float.3",
+        "test": "min_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "min_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "max_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "max_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "clamp_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "clamp_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "clamp_panics_when_lo_greater_than_hi_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "clamp_panics_when_lo_greater_than_hi_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "fract_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "fract_matches_primitive_f64"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "other",
+        "statements": [
+          "num::Float.3"
+        ],
+        "note": "The current implementation in crates/num/src/float.rs has two bugs detected by the new tests: (1) fract() returns the wrong sign for negative values (returns 0.5 for -1.5 instead of -0.5), and (2) clamp() does not panic when lo > hi. These are pre-existing failures in the implementation, not in the tests. The 'including when it panics' clause for min() and max() has no testable effect since the f32/f64 primitives never panic for those methods."
+      }
+    ],
+    "acceptance": "cargo test -p num --test float: FAILED. 92 passed; 4 failed (clamp_panics_when_lo_greater_than_hi_f32, clamp_panics_when_lo_greater_than_hi_f64, fract_matches_primitive_f32, fract_matches_primitive_f64 \u2014 all due to bugs in the current implementation, not the tests). cargo test -p num --release --test float: same 4 failures. cargo fmt -p num --check: passed."
+  },
+  "stdout_tail": "The 4 failures are all from bugs in the current implementation (not my tests): `fract()` returns wrong sign for negatives, `clamp()` doesn't panic when `lo > hi`. These tests correctly catch those bugs and will pass on a correct implementation.\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/num/tests/float.rs\"],\n  \"tests\": [\n    {\"statement\": \"num::Float.3\", \"test\": \"min_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"min_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"max_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"max_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"clamp_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"clamp_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"clamp_panics_when_lo_greater_than_hi_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"clamp_panics_when_lo_greater_than_hi_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"fract_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"fract_matches_primitive_f64\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"other\",\n      \"statements\": [\"num::Float.3\"],\n      \"note\": \"The current implementation in crates/num/src/float.rs has two bugs detected by the new tests: (1) fract() returns the wrong sign for negative values (returns 0.5 for -1.5 instead of -0.5), and (2) clamp() does not panic when lo > hi. These are pre-existing failures in the implementation, not in the tests. The 'including when it panics' clause for min() and max() has no testable effect since the f32/f64 primitives never panic for those methods.\"\n    }\n  ],\n  \"acceptance\": \"cargo test -p num --test float: FAILED. 92 passed; 4 failed (clamp_panics_when_lo_greater_than_hi_f32, clamp_panics_when_lo_greater_than_hi_f64, fract_matches_primitive_f32, fract_matches_primitive_f64 \u2014 all due to bugs in the current implementation, not the tests). cargo test -p num --release --test float: same 4 failures. cargo fmt -p num --check: passed.\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 7 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/float.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test float --no-run",
+      "exit": 0,
+      "output": "\n...\n51 | scalar!(u8 u16 u32 u64 usize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/scalar.rs:46:31\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n51 | scalar!(u8 u16 u32 u64 usize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `lo` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:31\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n51 | scalar!(u8 u16 u32 u64 usize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/scalar.rs:46:31\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `lo` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:31\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `hi`\n  --> crates/num/src/scalar.rs:46:41\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `hi` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:41\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/scalar.rs:46:31\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n   |\nhelp: `lo` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:31\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n\nwarning: unused variable: `hi`\n  --> crates/num/src/scalar.rs:46:41\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n   |\nhelp: `hi` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:41\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/vector.rs:76:23\n   |\n76 |     fn clamp_gl(self, lo: Self, hi: Self) -> Self {\n   |                       ^^ help: if this is intentional, prefix it with an underscore: `_lo`\n\nwarning: unused variable: `hi`\n  --> crates/num/src/vector.rs:76:33\n   |\n76 |     fn clamp_gl(self, lo: Self, hi: Self) -> Self {\n   |                                 ^^ help: if this is intentional, prefix it with an underscore: `_hi`\n\nwarning: `num` (lib) generated 26 warnings (17 duplicates) (run `cargo fix --lib -p num` to apply 2 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/float.rs (target/debug/build/num/c6838642a7f2fca4/out/float-c6838642a7f2fca4)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test float --no-run",
+      "exit": 0,
+      "output": "riables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused variable: `hi`\n  --> crates/num/src/scalar.rs:46:41\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n51 | scalar!(u8 u16 u32 u64 usize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `hi` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:41\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n51 | scalar!(u8 u16 u32 u64 usize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/scalar.rs:46:31\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `lo` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:31\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `hi`\n  --> crates/num/src/scalar.rs:46:41\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `hi` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:41\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/scalar.rs:46:31\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n   |\nhelp: `lo` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:31\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n\nwarning: unused variable: `hi`\n  --> crates/num/src/scalar.rs:46:41\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n   |\nhelp: `hi` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:41\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/vector.rs:76:23\n   |\n76 |     fn clamp_gl(self, lo: Self, hi: Self) -> Self {\n   |                       ^^ help: if this is intentional, prefix it with an underscore: `_lo`\n\nwarning: unused variable: `hi`\n  --> crates/num/src/vector.rs:76:33\n   |\n76 |     fn clamp_gl(self, lo: Self, hi: Self) -> Self {\n   |                                 ^^ help: if this is intentional, prefix it with an underscore: `_hi`\n\nwarning: `num` (lib) generated 8 warnings (run `cargo fix --lib -p num` to apply 2 suggestions)\n   Compiling num v0.0.0 (/home/desmond/un/crates/num)\n    Finished `release` profile [optimized] target(s) in 0.20s\n  Executable tests/float.rs (target/release/build/num/8fc561f1b0fae312/out/float-8fc561f1b0fae312)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

@@ -52,22 +52,21 @@ fn round_even_ties_to_even_f64() {
     assert_eq!(Float::round_even(-2.5_f64), -2.0_f64);
 }
 
-// [num::Float::fract.1]
+// [num::Float::fract_gl.1]
 #[test]
-fn fract_self_minus_floor_f32() {
-    // Uses self - self.floor(), not self - self.trunc().
-    // For negative values these differ: (-1.5).floor() = -2, so fract = 0.5, not -0.5.
+fn fract_gl_self_minus_floor_f32() {
+    // fract_gl uses floor, not trunc: for negative values fract_gl(-1.5) = 0.5, not -0.5
     for v in [0.0_f32, 1.5, -1.5, 2.9, -2.9, 1.0, -1.0, 0.1, -0.1] {
         let expected = v - v.floor();
-        assert_eq!(Float::fract(v), expected, "fract({v})");
+        assert_eq!(Float::fract_gl(v), expected, "fract_gl({v})");
     }
 }
 
 #[test]
-fn fract_self_minus_floor_f64() {
+fn fract_gl_self_minus_floor_f64() {
     for v in [0.0_f64, 1.5, -1.5, 2.9, -2.9, 1.0, -1.0] {
         let expected = v - v.floor();
-        assert_eq!(Float::fract(v), expected, "fract({v})");
+        assert_eq!(Float::fract_gl(v), expected, "fract_gl({v})");
     }
 }
 

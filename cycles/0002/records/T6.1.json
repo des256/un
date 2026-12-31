@@ -1,0 +1,394 @@
+{
+  "task": "T6",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/float.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Float.1",
+        "test": "f32_and_f64_implement_float"
+      },
+      {
+        "statement": "num::Float::Bits.1",
+        "test": "bits_is_u32_for_f32"
+      },
+      {
+        "statement": "num::Float::Bits.1",
+        "test": "bits_is_u64_for_f64"
+      },
+      {
+        "statement": "num::Float::HALF.1",
+        "test": "half_is_zero_point_five"
+      },
+      {
+        "statement": "num::Float.2",
+        "test": "constants_match_std_f32"
+      },
+      {
+        "statement": "num::Float.2",
+        "test": "constants_match_std_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "is_nan_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "is_nan_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "is_infinite_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "is_infinite_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "is_finite_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "is_finite_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "to_bits_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "to_bits_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "from_bits_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "from_bits_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "total_cmp_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "total_cmp_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "floor_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "floor_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "ceil_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "ceil_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "round_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "round_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "trunc_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "trunc_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "sqrt_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "sqrt_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "cbrt_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "cbrt_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "recip_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "recip_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "powf_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "powf_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "exp_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "exp_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "exp2_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "exp2_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "exp_m1_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "exp_m1_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "ln_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "ln_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "log2_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "log2_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "log10_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "log10_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "ln_1p_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "ln_1p_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "sin_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "sin_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "cos_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "cos_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "tan_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "tan_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "asin_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "asin_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "acos_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "acos_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "atan_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "atan_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "atan2_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "atan2_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "sin_cos_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "sin_cos_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "sinh_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "sinh_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "cosh_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "cosh_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "tanh_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "tanh_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "asinh_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "asinh_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "acosh_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "acosh_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "atanh_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "atanh_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "to_radians_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "to_radians_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "to_degrees_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "to_degrees_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "mul_add_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "mul_add_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "hypot_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.3",
+        "test": "hypot_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.4",
+        "test": "angles_in_radians_f32"
+      },
+      {
+        "statement": "num::Float.4",
+        "test": "angles_in_radians_f64"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "test",
+        "statements": [
+          "num::Float.2",
+          "num::Float::HALF.1"
+        ],
+        "note": "constants_match_std_f32, constants_match_std_f64, and half_is_zero_point_five already pass against the skeleton because the skeleton pre-defines every constant with the correct literal value (not behind todo!()). They would still correctly fail if an implementation changed a constant to a wrong value."
+      }
+    ],
+    "acceptance": "cargo test -p num --test float: FAILED. 4 passed; 82 failed (all from todo!()); cargo test -p num --release --test float: FAILED. 4 passed; 82 failed; cargo fmt -p num --check: ok"
+  },
+  "stdout_tail": "atches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"ln_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"log2_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"log2_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"log10_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"log10_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"ln_1p_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"ln_1p_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"sin_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"sin_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"cos_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"cos_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"tan_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"tan_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"asin_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"asin_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"acos_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"acos_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"atan_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"atan_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"atan2_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"atan2_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"sin_cos_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"sin_cos_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"sinh_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"sinh_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"cosh_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"cosh_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"tanh_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"tanh_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"asinh_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"asinh_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"acosh_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"acosh_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"atanh_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"atanh_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"to_radians_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"to_radians_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"to_degrees_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"to_degrees_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"mul_add_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"mul_add_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"hypot_matches_primitive_f32\"},\n    {\"statement\": \"num::Float.3\", \"test\": \"hypot_matches_primitive_f64\"},\n    {\"statement\": \"num::Float.4\", \"test\": \"angles_in_radians_f32\"},\n    {\"statement\": \"num::Float.4\", \"test\": \"angles_in_radians_f64\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"test\",\n      \"statements\": [\"num::Float.2\", \"num::Float::HALF.1\"],\n      \"note\": \"constants_match_std_f32, constants_match_std_f64, and half_is_zero_point_five already pass against the skeleton because the skeleton pre-defines every constant with the correct literal value (not behind todo!()). They would still correctly fail if an implementation changed a constant to a wrong value.\"\n    }\n  ],\n  \"acceptance\": \"cargo test -p num --test float: FAILED. 4 passed; 82 failed (all from todo!()); cargo test -p num --release --test float: FAILED. 4 passed; 82 failed; cargo fmt -p num --check: ok\"\n}\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 7 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/float.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test float --no-run",
+      "exit": 0,
+      "output": "   fn add(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:64:18\n   |\n64 |     fn sub(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:71:18\n   |\n71 |     fn mul(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:78:18\n   |\n78 |     fn mul(self, other: Vec2<T>) -> Vec2<T> {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:85:18\n   |\n85 |     fn mul(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:92:18\n   |\n92 |     fn div(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:99:18\n   |\n99 |     fn rem(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:105:30\n    |\n105 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:111:30\n    |\n111 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:117:30\n    |\n117 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:123:30\n    |\n123 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:129:30\n    |\n129 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:135:30\n    |\n135 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:149:21\n    |\n149 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:155:29\n    |\n155 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 408 warnings (232 duplicates) (run `cargo fix --lib -p num` to apply 113 suggestions)\nwarning: unused import: `std::cmp::Ordering`\n --> crates/num/tests/float.rs:2:5\n  |\n2 | use std::cmp::Ordering;\n  |     ^^^^^^^^^^^^^^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `num` (test \"float\") generated 1 warning (run `cargo fix --test \"float\" -p num` to apply 1 suggestion)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/float.rs (target/debug/build/num/c6838642a7f2fca4/out/float-c6838642a7f2fca4)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test float --no-run",
+      "exit": 0,
+      "output": "at2x2.rs:57:18\n   |\n57 |     fn add(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:64:18\n   |\n64 |     fn sub(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:71:18\n   |\n71 |     fn mul(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:78:18\n   |\n78 |     fn mul(self, other: Vec2<T>) -> Vec2<T> {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:85:18\n   |\n85 |     fn mul(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:92:18\n   |\n92 |     fn div(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:99:18\n   |\n99 |     fn rem(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:105:30\n    |\n105 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:111:30\n    |\n111 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:117:30\n    |\n117 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:123:30\n    |\n123 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:129:30\n    |\n129 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:135:30\n    |\n135 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:149:21\n    |\n149 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:155:29\n    |\n155 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 175 warnings (run `cargo fix --lib -p num` to apply 113 suggestions)\nwarning: unused import: `std::cmp::Ordering`\n --> crates/num/tests/float.rs:2:5\n  |\n2 | use std::cmp::Ordering;\n  |     ^^^^^^^^^^^^^^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `num` (test \"float\") generated 1 warning (run `cargo fix --test \"float\" -p num` to apply 1 suggestion)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/float.rs (target/release/build/num/8fc561f1b0fae312/out/float-8fc561f1b0fae312)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

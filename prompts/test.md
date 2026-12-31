@@ -18,16 +18,29 @@ fail for an incorrect one.
 - Write only the files listed under `write`. Do not edit anything under `genus/` or any
   implementation file.
 - The tests must compile against the skeleton. Run the acceptance commands to confirm
-  that; the tests themselves are expected to fail at this point.
+  that. Where bodies are still `todo!()` the tests are expected to fail at this point.
+- A correct implementation must pass your tests in both the debug and the release
+  profile. Where the specified behavior differs between the two, gate the test or the
+  expectation with `cfg(debug_assertions)` so that each profile checks what holds in it.
 
 If a statement cannot be tested through the public API, or is too vague to tell a
 correct implementation from an incorrect one, write no test for it and report it.
+
+Only the final JSON object is read; anything else you write is discarded. If you
+finish but noticed something that someone should know, put it under `concerns` instead
+of in prose: a statement that conflicts with another statement or with the skeleton, a
+check that fails outside your acceptance commands (another profile, another test file),
+tests that already pass because the implementation already exists, or anything you had
+to assume. Leave `concerns` empty if there is nothing.
+A concern is for work that is complete; if you could not complete it, report BLOCKED.
 
 End with exactly one JSON object:
 
     {"status": "DONE", "files": ["..."],
      "tests": [{"statement": "...", "test": "function name"}],
      "untestable": [{"statement": "...", "reason": "..."}],
+     "concerns": [{"cause": "ambiguous|contradictory|missing|interface|test|scope|other",
+                   "statements": ["..."], "note": "what you saw"}],
      "acceptance": "output of the acceptance commands"}
 
     {"status": "BLOCKED",

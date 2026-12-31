@@ -12,7 +12,7 @@ A basic logging trait with a swappable global backend. The first backend impleme
 ## Features
 
 - [log.1] There are 5 levels of logging: `debug` (debug info), `info` (regular info), `warn` (warnings), `error` (errors) and `fatal` (fatal errors).
-- [log.2] For each level there is a macro with `println!` syntax that formats the message and sends it to the global backend.
+- [log.2] For each level there is a macro with `println!` syntax (except `debug!` in release build) that formats the message and sends it to the global backend.
 - [log.3] Each macro passes the source file name, line and column of its invocation to the global backend, along with the formatted message.
 - [log::debug.1] In release builds, `debug!` logs nothing.
 - [log::debug.2] In release builds, the arguments of `debug!` are still type-checked.

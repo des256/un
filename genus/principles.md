@@ -1,7 +1,7 @@
 - [principles.1] toolchain: rust 1.100.0, edition 2024
 - [principles.2] dependencies: the entire project does not depend on any outside libraries
 - [principles.3] unsafe: only when explicitly specified
-- [principles.4] errors: mostly return `Result<>`
+- [principles.4] errors: return `Result<>` for anything the caller can cause or recover from; panic only where a statement says so
 - [principles.5] global state: global state only if explicitly specified
 - [principles.6] concurrency: only where explicitly specified
 - [principles.7] platforms: main development on linux x86_64/amd64 or arm64, but definitely also on other hardware

@@ -1,0 +1,39 @@
+{
+  "findings": [
+    {
+      "cause": "contradictory",
+      "tasks": ["T2", "T7", "T11"],
+      "statements": ["log.2", "log.3", "log::debug.1"],
+      "file": "genus/feedback/debug-in-release.md",
+      "summary": "[log.2] and [log.3] claim every macro sends to the global backend; [log::debug.1] says debug! logs nothing in release. Two tests in crates/log/tests/macros.rs fail under `cargo test --workspace --release`."
+    },
+    {
+      "cause": "decomposition",
+      "tasks": ["T2", "T6", "T7", "T11"],
+      "statements": [],
+      "file": null,
+      "summary": "Workers reported the release failure (T2, T7, T11) and that the tests were not red before implementation (T6) in prose only. The DONE report has no field for concerns, so the orchestrator recorded four clean DONEs and the information reached nobody until integration was rerun in the release profile."
+    },
+    {
+      "cause": "decomposition",
+      "tasks": ["T2", "T7"],
+      "statements": ["log.2", "log.3"],
+      "file": null,
+      "summary": "Acceptance for T2 and T7 ran in the debug profile only, although the code under test differs under debug_assertions. The planner knew (T2's context says the tests must run under the debug profile) but did not require the tests to be gated or add a release acceptance command."
+    },
+    {
+      "cause": "decomposition",
+      "tasks": ["T7", "T8", "T9", "T10", "T11"],
+      "statements": [],
+      "file": null,
+      "summary": "The skeleton had every body written out, so all five impl tasks changed no files and the tests of T2-T6 passed as soon as they were written. The cycle gives no data on implementation by lower-tier workers."
+    },
+    {
+      "cause": "decomposition",
+      "tasks": ["T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11"],
+      "statements": [],
+      "file": null,
+      "summary": "Task contexts were not verbatim copies: skeleton code was summarized, the definition of global backend was paraphrased, and the planner added its own instructions (a testing approach for test tasks, 'if all tests already pass, change nothing' for impl tasks), against prompts/gentasks.md."
+    }
+  ]
+}

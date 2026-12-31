@@ -2,6 +2,7 @@
 """Run one development cycle sequentially.
 
 Usage: UN_WORKER='<command>' tools/run-cycle.py <cycle-dir>
+       tools/run-cycle.py <cycle-dir> --integration-only
 
 Requires a clean git worktree (commit the cycle's plan.json and prompts
 first). For each task in <cycle-dir>/plan.json, in dependency order:
@@ -20,8 +21,14 @@ first). For each task in <cycle-dir>/plan.json, in dependency order:
   - writes a record to <cycle-dir>/records/<id>.<attempt>.json
 
 After the last task it writes the integration test results (`cargo test
---workspace`) to <cycle-dir>/integration.txt and commits records and results.
-The exit status is the number of tasks that did not finish DONE.
+--workspace` in the debug and in the release profile, because code and tests
+can differ under `debug_assertions`) to <cycle-dir>/integration.txt and commits
+records and results. The exit status is the number of tasks that did not
+finish DONE.
+
+With --integration-only it runs no tasks and commits nothing: it only rewrites
+<cycle-dir>/integration.txt from the current checkout and exits with the number
+of failed profiles.
 
 Example workers:
   UN_WORKER='claude -p'
@@ -127,7 +134,32 @@ def attempt(task, prompt, worker, cycle_rel):
     return "done", record
 
 
+INTEGRATION = [
+    ("debug", "cargo test --workspace --no-fail-fast"),
+    ("release", "cargo test --workspace --release --no-fail-fast"),
+]
+
+
+def run_integration(cycle):
+    """Runs the integration tests in every profile; returns {profile: exit}."""
+    exits, parts = {}, []
+    for profile, cmd in INTEGRATION:
+        try:
+            r = sh(cmd, timeout=600)
+            exits[profile], output = r.returncode, r.stdout + r.stderr
+        except subprocess.TimeoutExpired:
+            exits[profile], output = None, "timeout\n"
+        parts.append(f"== {profile}: {cmd}\nexit: {exits[profile]}\n{output}")
+    (cycle / "integration.txt").write_text("\n".join(parts))
+    return exits
+
+
 def main():
+    if len(sys.argv) == 3 and sys.argv[2] == "--integration-only":
+        exits = run_integration(Path(sys.argv[1]).resolve())
+        for profile, code in exits.items():
+            print(f"integration tests ({profile}): exit {code}")
+        sys.exit(sum(code != 0 for code in exits.values()))
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     worker = os.environ.get("UN_WORKER")
@@ -173,13 +205,13 @@ def main():
                 break
         status[tid] = verdict if verdict in ("done", "blocked") else "failed"
 
-    integration = sh("cargo test --workspace", timeout=600)
-    (cycle / "integration.txt").write_text(
-        f"exit: {integration.returncode}\n{integration.stdout}{integration.stderr}")
+    exits = run_integration(cycle)
     sh(["git", "add", cycle_rel])
     sh(["git", "commit", "-q", "-m", f"{cycle.name}: records and integration"])
 
-    print(f"\nintegration tests: exit {integration.returncode}")
+    print()
+    for profile, code in exits.items():
+        print(f"integration tests ({profile}): exit {code}")
     for tid, st in status.items():
         print(f"  {tid}: {st}")
     sys.exit(sum(st != "done" for st in status.values()))

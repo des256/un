@@ -11,8 +11,9 @@ Read the statements and skeleton items involved in `genus/` before judging them.
 
 ## Classify
 
-For every failed, blocked, retried or unassigned task, every untestable statement and
-every integration failure, decide the root cause:
+For every failed, blocked, retried or unassigned task, every untestable statement,
+every entry under `concerns` in a DONE report and every integration failure, decide the
+root cause:
 
 - `ambiguous`: the statement can be read in more than one way
 - `contradictory`: statements conflict with each other or with a principle

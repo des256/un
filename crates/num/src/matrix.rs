@@ -39,26 +39,27 @@ pub trait Matrix:
         Self::Scalar: Float;
 
     fn row(self, n: usize) -> Self::Vector {
-        todo!()
+        assert!(n < Self::Vector::DIM);
+        Self::Vector::from_fn(|i| self.column(i)[n])
     }
 
     fn from_diagonal(d: Self::Vector) -> Self {
-        todo!()
+        Self::from_fn(|i| Self::Vector::from_fn(|j| if i == j { d[i] } else { Self::Scalar::ZERO }))
     }
 
     fn diagonal(self) -> Self::Vector {
-        todo!()
+        Self::Vector::from_fn(|i| self.column(i)[i])
     }
 
     fn trace(self) -> Self::Scalar {
-        todo!()
+        self.diagonal().element_sum()
     }
 
     fn mul_elements(self, other: Self) -> Self {
-        todo!()
+        Self::from_fn(|i| self.column(i).zip(other.column(i), |a, b| a * b))
     }
 
     fn outer(column: Self::Vector, row: Self::Vector) -> Self {
-        todo!()
+        Self::from_fn(|i| column * row[i])
     }
 }

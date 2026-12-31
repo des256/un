@@ -1,0 +1,145 @@
+{
+  "task": "T12",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/vector_geometric.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Vector::length.1",
+        "test": "length_equals_sqrt_of_length_squared"
+      },
+      {
+        "statement": "num::Vector::length.1",
+        "test": "length_zero_vector_is_zero"
+      },
+      {
+        "statement": "num::Vector::distance.1",
+        "test": "distance_equals_diff_length"
+      },
+      {
+        "statement": "num::Vector::distance.1",
+        "test": "distance_to_self_is_zero"
+      },
+      {
+        "statement": "num::Vector::normalize.1",
+        "test": "normalize_equals_self_div_length"
+      },
+      {
+        "statement": "num::Vector::normalize.1",
+        "test": "normalize_unit_vector_is_unchanged"
+      },
+      {
+        "statement": "num::Vector::normalize.2",
+        "test": "normalize_zero_does_not_panic"
+      },
+      {
+        "statement": "num::Vector::try_normalize.1",
+        "test": "try_normalize_zero_returns_none"
+      },
+      {
+        "statement": "num::Vector::try_normalize.1",
+        "test": "try_normalize_infinite_returns_none"
+      },
+      {
+        "statement": "num::Vector::try_normalize.1",
+        "test": "try_normalize_nan_returns_none"
+      },
+      {
+        "statement": "num::Vector::try_normalize.1",
+        "test": "try_normalize_valid_returns_some_normalize"
+      },
+      {
+        "statement": "num::Vector::reflect.1",
+        "test": "reflect_matches_formula"
+      },
+      {
+        "statement": "num::Vector::refract.1",
+        "test": "refract_k_negative_returns_zero"
+      },
+      {
+        "statement": "num::Vector::refract.1",
+        "test": "refract_k_nonnegative_matches_formula"
+      },
+      {
+        "statement": "num::Vector::face_forward.1",
+        "test": "face_forward_returns_self_when_ref_dot_inc_negative"
+      },
+      {
+        "statement": "num::Vector::face_forward.1",
+        "test": "face_forward_returns_neg_self_when_ref_dot_inc_nonnegative"
+      },
+      {
+        "statement": "num::Vector::face_forward.1",
+        "test": "face_forward_returns_neg_self_when_ref_dot_inc_zero"
+      },
+      {
+        "statement": "num::Vector::project_onto.1",
+        "test": "project_onto_matches_formula"
+      },
+      {
+        "statement": "num::Vector::project_onto.1",
+        "test": "project_onto_axis_extracts_component"
+      },
+      {
+        "statement": "num::Vector::reject_from.1",
+        "test": "reject_from_matches_formula"
+      },
+      {
+        "statement": "num::Vector::reject_from.1",
+        "test": "reject_from_axis_extracts_perpendicular"
+      },
+      {
+        "statement": "num::Vector::angle_between.1",
+        "test": "angle_between_matches_formula"
+      },
+      {
+        "statement": "num::Vector::angle_between.1",
+        "test": "angle_between_perpendicular_is_pi_over_2"
+      },
+      {
+        "statement": "num::Vector::angle_between.1",
+        "test": "angle_between_parallel_is_zero"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "other",
+        "statements": [
+          "num::Vector::normalize.2"
+        ],
+        "note": "normalize_zero_does_not_panic currently panics with todo!() during the skeleton phase; once implemented with self / self.length() it will not panic because IEEE 754 float division by zero yields NaN/infinity rather than a Rust panic."
+      }
+    ],
+    "acceptance": "cargo test -p num --test vector_geometric: 0 passed, 24 failed (all 'not yet implemented'); cargo test -p num --release --test vector_geometric: 0 passed, 24 failed (all 'not yet implemented'); cargo fmt -p num --check: FORMAT OK"
+  },
+  "stdout_tail": "All tests compile and fail at runtime exactly as expected (all from `not yet implemented` panics). Both debug and release profiles show the same behavior.\n\n```json\n{\"status\": \"DONE\", \"files\": [\"crates/num/tests/vector_geometric.rs\"],\n \"tests\": [\n   {\"statement\": \"num::Vector::length.1\", \"test\": \"length_equals_sqrt_of_length_squared\"},\n   {\"statement\": \"num::Vector::length.1\", \"test\": \"length_zero_vector_is_zero\"},\n   {\"statement\": \"num::Vector::distance.1\", \"test\": \"distance_equals_diff_length\"},\n   {\"statement\": \"num::Vector::distance.1\", \"test\": \"distance_to_self_is_zero\"},\n   {\"statement\": \"num::Vector::normalize.1\", \"test\": \"normalize_equals_self_div_length\"},\n   {\"statement\": \"num::Vector::normalize.1\", \"test\": \"normalize_unit_vector_is_unchanged\"},\n   {\"statement\": \"num::Vector::normalize.2\", \"test\": \"normalize_zero_does_not_panic\"},\n   {\"statement\": \"num::Vector::try_normalize.1\", \"test\": \"try_normalize_zero_returns_none\"},\n   {\"statement\": \"num::Vector::try_normalize.1\", \"test\": \"try_normalize_infinite_returns_none\"},\n   {\"statement\": \"num::Vector::try_normalize.1\", \"test\": \"try_normalize_nan_returns_none\"},\n   {\"statement\": \"num::Vector::try_normalize.1\", \"test\": \"try_normalize_valid_returns_some_normalize\"},\n   {\"statement\": \"num::Vector::reflect.1\", \"test\": \"reflect_matches_formula\"},\n   {\"statement\": \"num::Vector::refract.1\", \"test\": \"refract_k_negative_returns_zero\"},\n   {\"statement\": \"num::Vector::refract.1\", \"test\": \"refract_k_nonnegative_matches_formula\"},\n   {\"statement\": \"num::Vector::face_forward.1\", \"test\": \"face_forward_returns_self_when_ref_dot_inc_negative\"},\n   {\"statement\": \"num::Vector::face_forward.1\", \"test\": \"face_forward_returns_neg_self_when_ref_dot_inc_nonnegative\"},\n   {\"statement\": \"num::Vector::face_forward.1\", \"test\": \"face_forward_returns_neg_self_when_ref_dot_inc_zero\"},\n   {\"statement\": \"num::Vector::project_onto.1\", \"test\": \"project_onto_matches_formula\"},\n   {\"statement\": \"num::Vector::project_onto.1\", \"test\": \"project_onto_axis_extracts_component\"},\n   {\"statement\": \"num::Vector::reject_from.1\", \"test\": \"reject_from_matches_formula\"},\n   {\"statement\": \"num::Vector::reject_from.1\", \"test\": \"reject_from_axis_extracts_perpendicular\"},\n   {\"statement\": \"num::Vector::angle_between.1\", \"test\": \"angle_between_matches_formula\"},\n   {\"statement\": \"num::Vector::angle_between.1\", \"test\": \"angle_between_perpendicular_is_pi_over_2\"},\n   {\"statement\": \"num::Vector::angle_between.1\", \"test\": \"angle_between_parallel_is_zero\"}\n ],\n \"untestable\": [],\n \"concerns\": [\n   {\"cause\": \"other\", \"statements\": [\"num::Vector::normalize.2\"],\n    \"note\": \"normalize_zero_does_not_panic currently panics with todo!() during the skeleton phase; once implemented with self / self.length() it will not panic because IEEE 754 float division by zero yields NaN/infinity rather than a Rust panic.\"}\n ],\n \"acceptance\": \"cargo test -p num --test vector_geometric: 0 passed, 24 failed (all 'not yet implemented'); cargo test -p num --release --test vector_geometric: 0 passed, 24 failed (all 'not yet implemented'); cargo fmt -p num --check: FORMAT OK\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 7 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/vector_geometric.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test vector_geometric --no-run",
+      "exit": 0,
+      "output": "core: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat2x2.rs:35:21\n   |\n35 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:57:18\n   |\n57 |     fn add(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:64:18\n   |\n64 |     fn sub(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:71:18\n   |\n71 |     fn mul(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:78:18\n   |\n78 |     fn mul(self, other: Vec2<T>) -> Vec2<T> {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:85:18\n   |\n85 |     fn mul(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:92:18\n   |\n92 |     fn div(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:99:18\n   |\n99 |     fn rem(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:105:30\n    |\n105 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:111:30\n    |\n111 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:117:30\n    |\n117 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:123:30\n    |\n123 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:129:30\n    |\n129 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:135:30\n    |\n135 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:149:21\n    |\n149 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:155:29\n    |\n155 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 408 warnings (232 duplicates) (run `cargo fix --lib -p num` to apply 113 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/vector_geometric.rs (target/debug/build/num/d1cbe537d0c23feb/out/vector_geometric-d1cbe537d0c23feb)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test vector_geometric --no-run",
+      "exit": 0,
+      "output": ", prefix it with an underscore: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat2x2.rs:35:21\n   |\n35 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:57:18\n   |\n57 |     fn add(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:64:18\n   |\n64 |     fn sub(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:71:18\n   |\n71 |     fn mul(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:78:18\n   |\n78 |     fn mul(self, other: Vec2<T>) -> Vec2<T> {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:85:18\n   |\n85 |     fn mul(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:92:18\n   |\n92 |     fn div(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:99:18\n   |\n99 |     fn rem(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:105:30\n    |\n105 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:111:30\n    |\n111 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:117:30\n    |\n117 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:123:30\n    |\n123 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:129:30\n    |\n129 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:135:30\n    |\n135 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:149:21\n    |\n149 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:155:29\n    |\n155 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 175 warnings (run `cargo fix --lib -p num` to apply 113 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/vector_geometric.rs (target/release/build/num/d824bd5526ae9c4f/out/vector_geometric-d824bd5526ae9c4f)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

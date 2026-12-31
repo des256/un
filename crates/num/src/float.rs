@@ -121,7 +121,7 @@ impl Float for f32 {
     }
     #[inline]
     fn clamp(self, lo: Self, hi: Self) -> Self {
-        Float::min(Float::max(self, lo), hi)
+        f32::clamp(self, lo, hi)
     }
     #[inline]
     fn is_nan(self) -> bool {
@@ -179,11 +179,11 @@ impl Float for f32 {
     }
     #[inline]
     fn fract(self) -> Self {
-        self - self.floor()
+        f32::fract(self)
     }
     #[inline]
     fn fract_gl(self) -> Self {
-        todo!()
+        self - self.floor()
     }
     #[inline]
     fn modulo(self, other: Self) -> Self {
@@ -377,7 +377,7 @@ impl Float for f64 {
     }
     #[inline]
     fn clamp(self, lo: Self, hi: Self) -> Self {
-        Float::min(Float::max(self, lo), hi)
+        f64::clamp(self, lo, hi)
     }
     #[inline]
     fn is_nan(self) -> bool {
@@ -435,11 +435,11 @@ impl Float for f64 {
     }
     #[inline]
     fn fract(self) -> Self {
-        self - self.floor()
+        f64::fract(self)
     }
     #[inline]
     fn fract_gl(self) -> Self {
-        todo!()
+        self - self.floor()
     }
     #[inline]
     fn modulo(self, other: Self) -> Self {

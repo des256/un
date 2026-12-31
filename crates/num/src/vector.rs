@@ -62,23 +62,27 @@ pub trait Vector:
     }
 
     fn min(self, other: Self) -> Self {
-        self.zip(other, |a, b| a.min(b))
+        self.zip(other, |a, b| if a < b { a } else { b })
     }
 
     fn max(self, other: Self) -> Self {
-        self.zip(other, |a, b| a.max(b))
+        self.zip(other, |a, b| if a > b { a } else { b })
     }
 
     fn clamp(self, lo: Self, hi: Self) -> Self {
-        Self::from_fn(|i| self[i].clamp(lo[i], hi[i]))
+        self.max(lo).min(hi)
+    }
+
+    fn clamp_gl(self, lo: Self, hi: Self) -> Self {
+        todo!()
     }
 
     fn min_element(self) -> Self::Scalar {
-        self.fold(Self::Scalar::MAX, |acc, x| acc.min(x))
+        self.fold(Self::Scalar::MAX, |acc, x| if x < acc { x } else { acc })
     }
 
     fn max_element(self) -> Self::Scalar {
-        self.fold(Self::Scalar::MIN, |acc, x| acc.max(x))
+        self.fold(Self::Scalar::MIN, |acc, x| if x > acc { x } else { acc })
     }
 
     fn element_sum(self) -> Self::Scalar {
@@ -136,6 +140,13 @@ pub trait Vector:
     }
 
     // float scalar
+    fn fract_gl(self) -> Self
+    where
+        Self::Scalar: Float,
+    {
+        todo!()
+    }
+
     fn length(self) -> Self::Scalar
     where
         Self::Scalar: Float,

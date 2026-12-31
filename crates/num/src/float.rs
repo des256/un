@@ -22,6 +22,9 @@ pub trait Float: Signed {
     const FRAC_1_PI: Self;
     const FRAC_1_SQRT_2: Self;
 
+    fn min(self, other: Self) -> Self;
+    fn max(self, other: Self) -> Self;
+    fn clamp(self, lo: Self, hi: Self) -> Self;
     fn is_nan(self) -> bool;
     fn is_infinite(self) -> bool;
     fn is_finite(self) -> bool;
@@ -34,6 +37,7 @@ pub trait Float: Signed {
     fn round_even(self) -> Self;
     fn trunc(self) -> Self;
     fn fract(self) -> Self;
+    fn fract_gl(self) -> Self;
     fn modulo(self, other: Self) -> Self;
     fn sqrt(self) -> Self;
     fn inverse_sqrt(self) -> Self;
@@ -92,6 +96,34 @@ impl Float for f32 {
     const FRAC_1_SQRT_2: Self = std::f32::consts::FRAC_1_SQRT_2;
 
     #[inline]
+    fn min(self, other: Self) -> Self {
+        if self.is_nan() {
+            other
+        } else if other.is_nan() {
+            self
+        } else if self <= other {
+            self
+        } else {
+            other
+        }
+    }
+    #[inline]
+    fn max(self, other: Self) -> Self {
+        if self.is_nan() {
+            other
+        } else if other.is_nan() {
+            self
+        } else if self >= other {
+            self
+        } else {
+            other
+        }
+    }
+    #[inline]
+    fn clamp(self, lo: Self, hi: Self) -> Self {
+        Float::min(Float::max(self, lo), hi)
+    }
+    #[inline]
     fn is_nan(self) -> bool {
         f32::is_nan(self)
     }
@@ -148,6 +180,10 @@ impl Float for f32 {
     #[inline]
     fn fract(self) -> Self {
         self - self.floor()
+    }
+    #[inline]
+    fn fract_gl(self) -> Self {
+        todo!()
     }
     #[inline]
     fn modulo(self, other: Self) -> Self {
@@ -316,6 +352,34 @@ impl Float for f64 {
     const FRAC_1_SQRT_2: Self = std::f64::consts::FRAC_1_SQRT_2;
 
     #[inline]
+    fn min(self, other: Self) -> Self {
+        if self.is_nan() {
+            other
+        } else if other.is_nan() {
+            self
+        } else if self <= other {
+            self
+        } else {
+            other
+        }
+    }
+    #[inline]
+    fn max(self, other: Self) -> Self {
+        if self.is_nan() {
+            other
+        } else if other.is_nan() {
+            self
+        } else if self >= other {
+            self
+        } else {
+            other
+        }
+    }
+    #[inline]
+    fn clamp(self, lo: Self, hi: Self) -> Self {
+        Float::min(Float::max(self, lo), hi)
+    }
+    #[inline]
     fn is_nan(self) -> bool {
         f64::is_nan(self)
     }
@@ -372,6 +436,10 @@ impl Float for f64 {
     #[inline]
     fn fract(self) -> Self {
         self - self.floor()
+    }
+    #[inline]
+    fn fract_gl(self) -> Self {
+        todo!()
     }
     #[inline]
     fn modulo(self, other: Self) -> Self {

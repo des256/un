@@ -9,4 +9,18 @@ pub trait Signed: Scalar + Neg<Output = Self> {
     fn copysign(self, other: Self) -> Self;
 }
 
-// TODO: implement `Signed` for every signed primitive, in this file.
+macro_rules! signed {
+    ($($t:ty)*) => {$(
+        impl Signed for $t {
+            const NEG_ONE: Self = -<$t>::ONE;
+
+            fn abs(self) -> Self { todo!() }
+            fn sign(self) -> Self { todo!() }
+            fn is_negative(self) -> bool { todo!() }
+            fn copysign(self, other: Self) -> Self { todo!() }
+        }
+    )*};
+}
+
+signed!(i8 i16 i32 i64 isize);
+signed!(f32 f64);

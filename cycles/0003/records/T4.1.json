@@ -1,0 +1,57 @@
+{
+  "task": "T4",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/float_shader.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Float::fract_gl.1",
+        "test": "fract_gl_self_minus_floor_f32"
+      },
+      {
+        "statement": "num::Float::fract_gl.1",
+        "test": "fract_gl_self_minus_floor_f64"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "scope",
+        "statements": [
+          "num::Float::fract.1"
+        ],
+        "note": "The removed statement previously had two tests (fract_self_minus_floor_f32 / fract_self_minus_floor_f64) in this file. Those tests have been deleted because the statement is no longer part of the specification. fract() now falls under num.5 (behaves as the primitive's own method), which means it uses trunc-based semantics rather than floor-based, and no fract.1 statement exists to test."
+      }
+    ],
+    "acceptance": "debug: test result: FAILED. 20 passed; 2 failed (fract_gl todo!()); release: same; fmt: clean (no output)"
+  },
+  "stdout_tail": "All three acceptance commands behave correctly. Here is the final report:\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/num/tests/float_shader.rs\"],\n  \"tests\": [\n    {\"statement\": \"num::Float::fract_gl.1\", \"test\": \"fract_gl_self_minus_floor_f32\"},\n    {\"statement\": \"num::Float::fract_gl.1\", \"test\": \"fract_gl_self_minus_floor_f64\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"scope\",\n      \"statements\": [\"num::Float::fract.1\"],\n      \"note\": \"The removed statement previously had two tests (fract_self_minus_floor_f32 / fract_self_minus_floor_f64) in this file. Those tests have been deleted because the statement is no longer part of the specification. fract() now falls under num.5 (behaves as the primitive's own method), which means it uses trunc-based semantics rather than floor-based, and no fract.1 statement exists to test.\"\n    }\n  ],\n  \"acceptance\": \"debug: test result: FAILED. 20 passed; 2 failed (fract_gl todo!()); release: same; fmt: clean (no output)\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 7 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/float_shader.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test float_shader --no-run",
+      "exit": 0,
+      "output": "ar!(u8 u16 u32 u64 usize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/scalar.rs:46:31\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n51 | scalar!(u8 u16 u32 u64 usize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `lo` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:31\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n51 | scalar!(u8 u16 u32 u64 usize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/scalar.rs:46:31\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `lo` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:31\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `hi`\n  --> crates/num/src/scalar.rs:46:41\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `hi` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:41\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/scalar.rs:46:31\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n   |\nhelp: `lo` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:31\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n\nwarning: unused variable: `hi`\n  --> crates/num/src/scalar.rs:46:41\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n   |\nhelp: `hi` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:41\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/vector.rs:76:23\n   |\n76 |     fn clamp_gl(self, lo: Self, hi: Self) -> Self {\n   |                       ^^ help: if this is intentional, prefix it with an underscore: `_lo`\n\nwarning: unused variable: `hi`\n  --> crates/num/src/vector.rs:76:33\n   |\n76 |     fn clamp_gl(self, lo: Self, hi: Self) -> Self {\n   |                                 ^^ help: if this is intentional, prefix it with an underscore: `_hi`\n\nwarning: `num` (lib) generated 26 warnings (17 duplicates) (run `cargo fix --lib -p num` to apply 2 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/float_shader.rs (target/debug/build/num/35083ab362cb5ed8/out/float_shader-35083ab362cb5ed8)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test float_shader --no-run",
+      "exit": 0,
+      "output": " invocation\n   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused variable: `hi`\n  --> crates/num/src/scalar.rs:46:41\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n51 | scalar!(u8 u16 u32 u64 usize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `hi` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:41\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n51 | scalar!(u8 u16 u32 u64 usize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/scalar.rs:46:31\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `lo` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:31\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `hi`\n  --> crates/num/src/scalar.rs:46:41\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `hi` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:41\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/scalar.rs:46:31\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n   |\nhelp: `lo` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:31\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n\nwarning: unused variable: `hi`\n  --> crates/num/src/scalar.rs:46:41\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n   |\nhelp: `hi` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:41\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/vector.rs:76:23\n   |\n76 |     fn clamp_gl(self, lo: Self, hi: Self) -> Self {\n   |                       ^^ help: if this is intentional, prefix it with an underscore: `_lo`\n\nwarning: unused variable: `hi`\n  --> crates/num/src/vector.rs:76:33\n   |\n76 |     fn clamp_gl(self, lo: Self, hi: Self) -> Self {\n   |                                 ^^ help: if this is intentional, prefix it with an underscore: `_hi`\n\nwarning: `num` (lib) generated 8 warnings (run `cargo fix --lib -p num` to apply 2 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/float_shader.rs (target/release/build/num/e7a4aec88a997c00/out/float_shader-e7a4aec88a997c00)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

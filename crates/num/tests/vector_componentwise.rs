@@ -1,34 +1,23 @@
-use num::{Float, Signed, Vec2, Vector};
+use num::{Float, Scalar, Signed, Vec2, Vector};
 
 // [num::Vector.7]
 #[test]
-fn vec2_min_componentwise() {
-    let a: Vec2<f32> = Vec2 { x: 3.0, y: 1.0 };
-    let b: Vec2<f32> = Vec2 { x: 1.0, y: 4.0 };
-    let r = a.min(b);
-    assert_eq!(r.x, f32::min(a.x, b.x));
-    assert_eq!(r.y, f32::min(a.y, b.y));
+fn vec2_clamp_gl_componentwise() {
+    let v: Vec2<f32> = Vec2 { x: 3.0, y: 0.0 };
+    let lo: Vec2<f32> = Vec2 { x: 1.0, y: 2.0 };
+    let hi: Vec2<f32> = Vec2 { x: 5.0, y: 5.0 };
+    let r = v.clamp_gl(lo, hi);
+    assert_eq!(r.x, <f32 as Scalar>::clamp_gl(v.x, lo.x, hi.x));
+    assert_eq!(r.y, <f32 as Scalar>::clamp_gl(v.y, lo.y, hi.y));
 }
 
 // [num::Vector.7]
 #[test]
-fn vec2_max_componentwise() {
-    let a: Vec2<f32> = Vec2 { x: 3.0, y: 1.0 };
-    let b: Vec2<f32> = Vec2 { x: 1.0, y: 4.0 };
-    let r = a.max(b);
-    assert_eq!(r.x, f32::max(a.x, b.x));
-    assert_eq!(r.y, f32::max(a.y, b.y));
-}
-
-// [num::Vector.7]
-#[test]
-fn vec2_clamp_componentwise() {
-    let v: Vec2<f32> = Vec2 { x: -0.5, y: 1.5 };
-    let lo: Vec2<f32> = Vec2 { x: 0.0, y: 0.0 };
-    let hi: Vec2<f32> = Vec2 { x: 1.0, y: 1.0 };
-    let r = v.clamp(lo, hi);
-    assert_eq!(r.x, f32::clamp(v.x, lo.x, hi.x));
-    assert_eq!(r.y, f32::clamp(v.y, lo.y, hi.y));
+fn vec2_fract_gl_componentwise() {
+    let v: Vec2<f32> = Vec2 { x: 1.75, y: -2.25 };
+    let r = v.fract_gl();
+    assert_eq!(r.x, <f32 as Float>::fract_gl(v.x));
+    assert_eq!(r.y, <f32 as Float>::fract_gl(v.y));
 }
 
 // [num::Vector.7]
@@ -389,6 +378,120 @@ fn vec2_mul_add_componentwise() {
     let r = v.mul_add(a, b);
     assert_eq!(r.x, f32::mul_add(v.x, a.x, b.x));
     assert_eq!(r.y, f32::mul_add(v.y, a.y, b.y));
+}
+
+// [num::Vector::min.1]
+#[test]
+fn min_other_component_when_other_less() {
+    // other.x (2) < self.x (5): result.x = other.x
+    // other.y (7) not < self.y (3): result.y = self.y
+    let a: Vec2<i32> = Vec2 { x: 5, y: 3 };
+    let b: Vec2<i32> = Vec2 { x: 2, y: 7 };
+    assert_eq!(a.min(b), Vec2 { x: 2, y: 3 });
+}
+
+// [num::Vector::min.1]
+#[test]
+fn min_self_component_when_other_not_less() {
+    // other.x (5) not < self.x (2): result.x = self.x
+    // other.y (1) not < self.y (1) (equal): result.y = self.y
+    let a: Vec2<i32> = Vec2 { x: 2, y: 1 };
+    let b: Vec2<i32> = Vec2 { x: 5, y: 1 };
+    assert_eq!(a.min(b), Vec2 { x: 2, y: 1 });
+}
+
+// [num::Vector::min.1]
+#[test]
+fn min_nan_self_returns_self() {
+    // other.x (5.0) < self.x (NaN): false -> result.x = self.x = NaN
+    // other.y (NaN) < self.y (3.0): false -> result.y = self.y = 3.0
+    let a: Vec2<f32> = Vec2 {
+        x: f32::NAN,
+        y: 3.0,
+    };
+    let b: Vec2<f32> = Vec2 {
+        x: 5.0,
+        y: f32::NAN,
+    };
+    let r = a.min(b);
+    assert!(r.x.is_nan());
+    assert_eq!(r.y, 3.0_f32);
+}
+
+// [num::Vector::max.1]
+#[test]
+fn max_other_component_when_self_less() {
+    // self.x (2) < other.x (5): result.x = other.x
+    // self.y (7) not < other.y (3): result.y = self.y
+    let a: Vec2<i32> = Vec2 { x: 2, y: 7 };
+    let b: Vec2<i32> = Vec2 { x: 5, y: 3 };
+    assert_eq!(a.max(b), Vec2 { x: 5, y: 7 });
+}
+
+// [num::Vector::max.1]
+#[test]
+fn max_self_component_when_self_not_less() {
+    // self.x (5) not < other.x (2): result.x = self.x
+    // self.y (3) not < other.y (3) (equal): result.y = self.y
+    let a: Vec2<i32> = Vec2 { x: 5, y: 3 };
+    let b: Vec2<i32> = Vec2 { x: 2, y: 3 };
+    assert_eq!(a.max(b), Vec2 { x: 5, y: 3 });
+}
+
+// [num::Vector::max.1]
+#[test]
+fn max_nan_self_returns_self() {
+    // self.x (5.0) < other.x (NaN): false -> result.x = self.x = 5.0
+    // self.y (NaN) < other.y (3.0): false -> result.y = self.y = NaN
+    let a: Vec2<f32> = Vec2 {
+        x: 5.0,
+        y: f32::NAN,
+    };
+    let b: Vec2<f32> = Vec2 {
+        x: f32::NAN,
+        y: 3.0,
+    };
+    let r = a.max(b);
+    assert_eq!(r.x, 5.0_f32);
+    assert!(r.y.is_nan());
+}
+
+// [num::Vector::clamp.1]
+#[test]
+fn clamp_equals_clamp_gl_when_lo_le_hi() {
+    let v: Vec2<i32> = Vec2 { x: 3, y: 7 };
+    let lo: Vec2<i32> = Vec2 { x: 1, y: 5 };
+    let hi: Vec2<i32> = Vec2 { x: 10, y: 10 };
+    assert_eq!(v.clamp(lo, hi), v.clamp_gl(lo, hi));
+}
+
+// [num::Vector::clamp.1]
+#[test]
+fn clamp_equals_clamp_gl_when_lo_equals_hi() {
+    let v: Vec2<i32> = Vec2 { x: 0, y: 100 };
+    let lo: Vec2<i32> = Vec2 { x: 5, y: 5 };
+    let hi: Vec2<i32> = Vec2 { x: 5, y: 5 };
+    assert_eq!(v.clamp(lo, hi), v.clamp_gl(lo, hi));
+}
+
+// [num::Vector::clamp.2]
+#[test]
+#[should_panic]
+fn clamp_panics_when_lo_x_greater_than_hi_x() {
+    let v: Vec2<i32> = Vec2 { x: 3, y: 7 };
+    let lo: Vec2<i32> = Vec2 { x: 6, y: 5 };
+    let hi: Vec2<i32> = Vec2 { x: 5, y: 10 };
+    let _ = v.clamp(lo, hi);
+}
+
+// [num::Vector::clamp.2]
+#[test]
+#[should_panic]
+fn clamp_panics_when_lo_y_greater_than_hi_y() {
+    let v: Vec2<i32> = Vec2 { x: 3, y: 7 };
+    let lo: Vec2<i32> = Vec2 { x: 1, y: 11 };
+    let hi: Vec2<i32> = Vec2 { x: 5, y: 10 };
+    let _ = v.clamp(lo, hi);
 }
 
 // [num::Vector::mix.1]

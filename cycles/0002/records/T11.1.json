@@ -1,0 +1,248 @@
+{
+  "task": "T11",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/vector_componentwise.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_min_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_max_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_clamp_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_abs_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_abs_integer_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_sign_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_copysign_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_step_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_smoothstep_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_saturate_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_floor_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_ceil_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_round_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_round_even_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_trunc_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_fract_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_modulo_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_sqrt_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_inverse_sqrt_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_recip_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_powf_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_exp_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_exp2_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_exp_m1_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_ln_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_log2_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_sin_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_cos_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_tan_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_asin_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_acos_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_atan_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_atan2_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_sinh_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_cosh_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_tanh_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_asinh_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_acosh_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_atanh_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_to_radians_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_to_degrees_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_mul_add_componentwise"
+      },
+      {
+        "statement": "num::Vector::mix.1",
+        "test": "vec2_mix_uses_same_t_for_all_components"
+      },
+      {
+        "statement": "num::Vector::mix.1",
+        "test": "vec2_mix_t_zero_returns_self"
+      },
+      {
+        "statement": "num::Vector::is_nan.1",
+        "test": "vec2_is_nan_per_component"
+      },
+      {
+        "statement": "num::Vector::is_nan.1",
+        "test": "vec2_is_nan_all_finite"
+      },
+      {
+        "statement": "num::Vector::is_finite.1",
+        "test": "vec2_is_finite_per_component"
+      },
+      {
+        "statement": "num::Vector::is_finite.1",
+        "test": "vec2_is_finite_nan_component"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "other",
+        "statements": [
+          "num::Vector.7"
+        ],
+        "note": "For transcendental methods (sin, cos, exp, ln, etc.) the expected value in the test is computed using the inherent f32/f64 primitive method rather than Float::method. Both should produce identical bits on the same platform since they call the same code path. The note num::Float.5 only concerns cross-platform bit-identity, not within-platform consistency, so assert_eq! is appropriate here."
+      },
+      {
+        "cause": "other",
+        "statements": [
+          "num::Vector.7"
+        ],
+        "note": "For step, smoothstep, saturate, round_even, modulo, and inverse_sqrt \u2014 which have no inherent primitive equivalent \u2014 the expected value is computed by calling Float::method on each scalar directly. These tests verify that Vector::method delegates component-wise to Float::method but do not independently verify Float::method's correctness; that is covered by other test files."
+      }
+    ],
+    "acceptance": "cargo test -p num --test vector_componentwise: compiled OK, 48 tests all fail with 'not yet implemented' (todo!()); cargo test -p num --release --test vector_componentwise: same, 0 passed 48 failed; cargo fmt -p num --check: clean (no output)"
+  },
+  "stdout_tail": "ector.7\", \"test\": \"vec2_floor_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_ceil_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_round_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_round_even_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_trunc_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_fract_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_modulo_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_sqrt_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_inverse_sqrt_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_recip_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_powf_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_exp_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_exp2_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_exp_m1_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_ln_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_log2_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_sin_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_cos_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_tan_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_asin_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_acos_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_atan_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_atan2_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_sinh_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_cosh_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_tanh_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_asinh_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_acosh_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_atanh_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_to_radians_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_to_degrees_componentwise\"},\n   {\"statement\": \"num::Vector.7\", \"test\": \"vec2_mul_add_componentwise\"},\n   {\"statement\": \"num::Vector::mix.1\", \"test\": \"vec2_mix_uses_same_t_for_all_components\"},\n   {\"statement\": \"num::Vector::mix.1\", \"test\": \"vec2_mix_t_zero_returns_self\"},\n   {\"statement\": \"num::Vector::is_nan.1\", \"test\": \"vec2_is_nan_per_component\"},\n   {\"statement\": \"num::Vector::is_nan.1\", \"test\": \"vec2_is_nan_all_finite\"},\n   {\"statement\": \"num::Vector::is_finite.1\", \"test\": \"vec2_is_finite_per_component\"},\n   {\"statement\": \"num::Vector::is_finite.1\", \"test\": \"vec2_is_finite_nan_component\"}\n ],\n \"untestable\": [],\n \"concerns\": [\n   {\n     \"cause\": \"other\",\n     \"statements\": [\"num::Vector.7\"],\n     \"note\": \"For transcendental methods (sin, cos, exp, ln, etc.) the expected value in the test is computed using the inherent f32/f64 primitive method rather than Float::method. Both should produce identical bits on the same platform since they call the same code path. The note num::Float.5 only concerns cross-platform bit-identity, not within-platform consistency, so assert_eq! is appropriate here.\"\n   },\n   {\n     \"cause\": \"other\",\n     \"statements\": [\"num::Vector.7\"],\n     \"note\": \"For step, smoothstep, saturate, round_even, modulo, and inverse_sqrt \u2014 which have no inherent primitive equivalent \u2014 the expected value is computed by calling Float::method on each scalar directly. These tests verify that Vector::method delegates component-wise to Float::method but do not independently verify Float::method's correctness; that is covered by other test files.\"\n   }\n ],\n \"acceptance\": \"cargo test -p num --test vector_componentwise: compiled OK, 48 tests all fail with 'not yet implemented' (todo!()); cargo test -p num --release --test vector_componentwise: same, 0 passed 48 failed; cargo fmt -p num --check: clean (no output)\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 7 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/vector_componentwise.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test vector_componentwise --no-run",
+      "exit": 0,
+      "output": "f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat2x2.rs:35:21\n   |\n35 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:57:18\n   |\n57 |     fn add(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:64:18\n   |\n64 |     fn sub(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:71:18\n   |\n71 |     fn mul(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:78:18\n   |\n78 |     fn mul(self, other: Vec2<T>) -> Vec2<T> {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:85:18\n   |\n85 |     fn mul(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:92:18\n   |\n92 |     fn div(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:99:18\n   |\n99 |     fn rem(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:105:30\n    |\n105 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:111:30\n    |\n111 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:117:30\n    |\n117 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:123:30\n    |\n123 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:129:30\n    |\n129 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:135:30\n    |\n135 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:149:21\n    |\n149 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:155:29\n    |\n155 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 408 warnings (232 duplicates) (run `cargo fix --lib -p num` to apply 113 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/vector_componentwise.rs (target/debug/build/num/5ee8529270405c10/out/vector_componentwise-5ee8529270405c10)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test vector_componentwise --no-run",
+      "exit": 0,
+      "output": " it with an underscore: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat2x2.rs:35:21\n   |\n35 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:57:18\n   |\n57 |     fn add(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:64:18\n   |\n64 |     fn sub(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:71:18\n   |\n71 |     fn mul(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:78:18\n   |\n78 |     fn mul(self, other: Vec2<T>) -> Vec2<T> {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:85:18\n   |\n85 |     fn mul(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:92:18\n   |\n92 |     fn div(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:99:18\n   |\n99 |     fn rem(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:105:30\n    |\n105 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:111:30\n    |\n111 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:117:30\n    |\n117 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:123:30\n    |\n123 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:129:30\n    |\n129 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:135:30\n    |\n135 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:149:21\n    |\n149 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:155:29\n    |\n155 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 175 warnings (run `cargo fix --lib -p num` to apply 113 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/vector_componentwise.rs (target/release/build/num/c21baa43828a0ad4/out/vector_componentwise-c21baa43828a0ad4)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

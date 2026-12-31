@@ -55,34 +55,40 @@ macro_rules! integer {
         impl Integer for $t {
             const BITS: u32 = <$t>::BITS;
 
-            fn count_ones(self) -> u32 { todo!() }
-            fn leading_zeros(self) -> u32 { todo!() }
-            fn trailing_zeros(self) -> u32 { todo!() }
-            fn reverse_bits(self) -> Self { todo!() }
-            fn swap_bytes(self) -> Self { todo!() }
-            fn rotate_left(self, n: u32) -> Self { todo!() }
-            fn rotate_right(self, n: u32) -> Self { todo!() }
-            fn extract_bits(self, offset: u32, count: u32) -> Self { todo!() }
-            fn insert_bits(self, other: Self, offset: u32, count: u32) -> Self { todo!() }
-            fn checked_add(self, other: Self) -> Option<Self> { todo!() }
-            fn checked_sub(self, other: Self) -> Option<Self> { todo!() }
-            fn checked_mul(self, other: Self) -> Option<Self> { todo!() }
-            fn checked_div(self, other: Self) -> Option<Self> { todo!() }
-            fn checked_rem(self, other: Self) -> Option<Self> { todo!() }
-            fn wrapping_add(self, other: Self) -> Self { todo!() }
-            fn wrapping_sub(self, other: Self) -> Self { todo!() }
-            fn wrapping_mul(self, other: Self) -> Self { todo!() }
-            fn saturating_add(self, other: Self) -> Self { todo!() }
-            fn saturating_sub(self, other: Self) -> Self { todo!() }
-            fn saturating_mul(self, other: Self) -> Self { todo!() }
-            fn overflowing_add(self, other: Self) -> (Self, bool) { todo!() }
-            fn overflowing_sub(self, other: Self) -> (Self, bool) { todo!() }
-            fn overflowing_mul(self, other: Self) -> (Self, bool) { todo!() }
-            fn pow(self, n: u32) -> Self { todo!() }
-            fn div_euclid(self, other: Self) -> Self { todo!() }
-            fn rem_euclid(self, other: Self) -> Self { todo!() }
-            fn ilog2(self) -> u32 { todo!() }
-            fn isqrt(self) -> Self { todo!() }
+            fn count_ones(self) -> u32 { <$t>::count_ones(self) }
+            fn leading_zeros(self) -> u32 { <$t>::leading_zeros(self) }
+            fn trailing_zeros(self) -> u32 { <$t>::trailing_zeros(self) }
+            fn reverse_bits(self) -> Self { <$t>::reverse_bits(self) }
+            fn swap_bytes(self) -> Self { <$t>::swap_bytes(self) }
+            fn rotate_left(self, n: u32) -> Self { <$t>::rotate_left(self, n) }
+            fn rotate_right(self, n: u32) -> Self { <$t>::rotate_right(self, n) }
+            fn extract_bits(self, offset: u32, count: u32) -> Self {
+                let mask = if count >= Self::BITS { !Self::ZERO } else { !(!Self::ZERO << count) };
+                (self >> offset) & mask
+            }
+            fn insert_bits(self, other: Self, offset: u32, count: u32) -> Self {
+                let mask = if count >= Self::BITS { !Self::ZERO } else { !(!Self::ZERO << count) };
+                (self & !(mask << offset)) | ((other & mask) << offset)
+            }
+            fn checked_add(self, other: Self) -> Option<Self> { <$t>::checked_add(self, other) }
+            fn checked_sub(self, other: Self) -> Option<Self> { <$t>::checked_sub(self, other) }
+            fn checked_mul(self, other: Self) -> Option<Self> { <$t>::checked_mul(self, other) }
+            fn checked_div(self, other: Self) -> Option<Self> { <$t>::checked_div(self, other) }
+            fn checked_rem(self, other: Self) -> Option<Self> { <$t>::checked_rem(self, other) }
+            fn wrapping_add(self, other: Self) -> Self { <$t>::wrapping_add(self, other) }
+            fn wrapping_sub(self, other: Self) -> Self { <$t>::wrapping_sub(self, other) }
+            fn wrapping_mul(self, other: Self) -> Self { <$t>::wrapping_mul(self, other) }
+            fn saturating_add(self, other: Self) -> Self { <$t>::saturating_add(self, other) }
+            fn saturating_sub(self, other: Self) -> Self { <$t>::saturating_sub(self, other) }
+            fn saturating_mul(self, other: Self) -> Self { <$t>::saturating_mul(self, other) }
+            fn overflowing_add(self, other: Self) -> (Self, bool) { <$t>::overflowing_add(self, other) }
+            fn overflowing_sub(self, other: Self) -> (Self, bool) { <$t>::overflowing_sub(self, other) }
+            fn overflowing_mul(self, other: Self) -> (Self, bool) { <$t>::overflowing_mul(self, other) }
+            fn pow(self, n: u32) -> Self { <$t>::pow(self, n) }
+            fn div_euclid(self, other: Self) -> Self { <$t>::div_euclid(self, other) }
+            fn rem_euclid(self, other: Self) -> Self { <$t>::rem_euclid(self, other) }
+            fn ilog2(self) -> u32 { <$t>::ilog2(self) }
+            fn isqrt(self) -> Self { <$t>::isqrt(self) }
         }
     )*};
 }

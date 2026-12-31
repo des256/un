@@ -1,0 +1,61 @@
+{
+  "task": "T30",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/log/tests/macros.rs"
+    ],
+    "tests": [
+      {
+        "statement": "log.2",
+        "test": "macros_format_message_and_send_it_to_global_backend_at_their_level"
+      },
+      {
+        "statement": "log.3",
+        "test": "macros_pass_file_line_and_column_of_their_invocation"
+      },
+      {
+        "statement": "log.3",
+        "test": "fatal_macro_passes_file_line_and_column_of_its_invocation"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "scope",
+        "statements": [
+          "log.2"
+        ],
+        "note": "log.2 says 'for each level' including fatal!, but macros_format_message_and_send_it_to_global_backend_at_their_level only imports fatal! for existence; fatal!'s message delivery for log.2 is covered by fatal.rs [log::fatal.1]. The column in fatal_macro_passes_file_line_and_column_of_its_invocation is only checked > 0 (not pinned) because the macro call is inside a closure and its exact column differs from the other tests."
+      }
+    ],
+    "acceptance": "cargo test -p log --test macros: 4 passed (1 suite, 0.00s)\ncargo test -p log --release --test macros: 4 passed (1 suite, 0.00s)\ncargo fmt -p log --check: no output (clean)"
+  },
+  "stdout_tail": "All three acceptance commands pass. Here's a summary of what changed and why:\n\n**Key changes from the previous `macros.rs`:**\n1. The [log.2] test now guards `log::debug!` with `#[cfg(debug_assertions)]` and has two separate `assert_eq!` assertions (one per profile) so it passes in both debug (4 entries) and release (3 entries).\n2. The [log.3] test similarly gates `log::debug!` and uses profile-specific assertions. The `#[cfg(debug_assertions)]` attribute occupies `first_line` in the source, so `debug!` is at `first_line + 1` and `info!` at `first_line + 2` in both profiles.\n3. Added `fatal_macro_passes_file_line_and_column_of_its_invocation` \u2014 `fatal.rs` tests message delivery but not location passing, which [log.3] requires for all macros.\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/log/tests/macros.rs\"],\n  \"tests\": [\n    {\"statement\": \"log.2\", \"test\": \"macros_format_message_and_send_it_to_global_backend_at_their_level\"},\n    {\"statement\": \"log.3\", \"test\": \"macros_pass_file_line_and_column_of_their_invocation\"},\n    {\"statement\": \"log.3\", \"test\": \"fatal_macro_passes_file_line_and_column_of_its_invocation\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"scope\",\n      \"statements\": [\"log.2\"],\n      \"note\": \"log.2 says 'for each level' including fatal!, but macros_format_message_and_send_it_to_global_backend_at_their_level only imports fatal! for existence; fatal!'s message delivery for log.2 is covered by fatal.rs [log::fatal.1]. The column in fatal_macro_passes_file_line_and_column_of_its_invocation is only checked > 0 (not pinned) because the macro call is inside a closure and its exact column differs from the other tests.\"\n    }\n  ],\n  \"acceptance\": \"cargo test -p log --test macros: 4 passed (1 suite, 0.00s)\\ncargo test -p log --release --test macros: 4 passed (1 suite, 0.00s)\\ncargo fmt -p log --check: no output (clean)\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 7 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/log/tests/macros.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p log --test macros --no-run",
+      "exit": 0,
+      "output": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/macros.rs (target/debug/build/log/628644d854102e82/out/macros-628644d854102e82)\n"
+    },
+    {
+      "cmd": "cargo test -p log --release --test macros --no-run",
+      "exit": 0,
+      "output": "    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/macros.rs (target/release/build/log/0c9317720f763c91/out/macros-0c9317720f763c91)\n"
+    },
+    {
+      "cmd": "cargo fmt -p log --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

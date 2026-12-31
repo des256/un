@@ -45,19 +45,20 @@ pub trait Vector:
 
     // any scalar
     fn splat(n: Self::Scalar) -> Self {
-        todo!()
+        Self::from_fn(|_| n)
     }
 
     fn dot(self, other: Self) -> Self::Scalar {
-        todo!()
+        self.zip(other, |a, b| a * b)
+            .fold(Self::Scalar::ZERO, |acc, x| acc + x)
     }
 
     fn length_squared(self) -> Self::Scalar {
-        todo!()
+        self.dot(self)
     }
 
     fn distance_squared(self, other: Self) -> Self::Scalar {
-        todo!()
+        (self - other).length_squared()
     }
 
     fn min(self, other: Self) -> Self {
@@ -73,43 +74,43 @@ pub trait Vector:
     }
 
     fn min_element(self) -> Self::Scalar {
-        todo!()
+        self.fold(Self::Scalar::MAX, |acc, x| acc.min(x))
     }
 
     fn max_element(self) -> Self::Scalar {
-        todo!()
+        self.fold(Self::Scalar::MIN, |acc, x| acc.max(x))
     }
 
     fn element_sum(self) -> Self::Scalar {
-        todo!()
+        self.fold(Self::Scalar::ZERO, |acc, x| acc + x)
     }
 
     fn element_product(self) -> Self::Scalar {
-        todo!()
+        self.fold(Self::Scalar::ONE, |acc, x| acc * x)
     }
 
     fn eq_mask(self, other: Self) -> Self::Mask {
-        todo!()
+        self.compare(other, |a, b| a == b)
     }
 
     fn ne_mask(self, other: Self) -> Self::Mask {
-        todo!()
+        self.compare(other, |a, b| a != b)
     }
 
     fn lt_mask(self, other: Self) -> Self::Mask {
-        todo!()
+        self.compare(other, |a, b| a < b)
     }
 
     fn le_mask(self, other: Self) -> Self::Mask {
-        todo!()
+        self.compare(other, |a, b| a <= b)
     }
 
     fn gt_mask(self, other: Self) -> Self::Mask {
-        todo!()
+        self.compare(other, |a, b| a > b)
     }
 
     fn ge_mask(self, other: Self) -> Self::Mask {
-        todo!()
+        self.compare(other, |a, b| a >= b)
     }
 
     // signed scalar

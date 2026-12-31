@@ -1,0 +1,121 @@
+{
+  "task": "T5",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/integer_bits.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Integer::extract_bits.1",
+        "test": "extract_bits_moves_bits_to_lsb"
+      },
+      {
+        "statement": "num::Integer::extract_bits.1",
+        "test": "extract_bits_single_bit"
+      },
+      {
+        "statement": "num::Integer::extract_bits.2",
+        "test": "extract_bits_signed_sign_extends_on_msb_one"
+      },
+      {
+        "statement": "num::Integer::extract_bits.2",
+        "test": "extract_bits_signed_no_extension_on_msb_zero"
+      },
+      {
+        "statement": "num::Integer::extract_bits.3",
+        "test": "extract_bits_unsigned_zero_fills"
+      },
+      {
+        "statement": "num::Integer::extract_bits.2",
+        "test": "extract_bits_signed_vs_unsigned_same_bits"
+      },
+      {
+        "statement": "num::Integer::extract_bits.3",
+        "test": "extract_bits_signed_vs_unsigned_same_bits"
+      },
+      {
+        "statement": "num::Integer::extract_bits.4",
+        "test": "extract_bits_count_zero_returns_zero"
+      },
+      {
+        "statement": "num::Integer::extract_bits.5",
+        "test": "extract_bits_panics_u8_offset_plus_count_exceeds_bits"
+      },
+      {
+        "statement": "num::Integer::extract_bits.5",
+        "test": "extract_bits_panics_i8_offset_plus_count_exceeds_bits"
+      },
+      {
+        "statement": "num::Integer::extract_bits.5",
+        "test": "extract_bits_panics_u32_offset_plus_count_exceeds_bits"
+      },
+      {
+        "statement": "num::Integer::extract_bits.5",
+        "test": "extract_bits_no_panic_at_exact_bits_boundary"
+      },
+      {
+        "statement": "num::Integer::insert_bits.1",
+        "test": "insert_bits_replaces_target_bits"
+      },
+      {
+        "statement": "num::Integer::insert_bits.1",
+        "test": "insert_bits_uses_count_lsb_of_other"
+      },
+      {
+        "statement": "num::Integer::insert_bits.1",
+        "test": "insert_bits_signed"
+      },
+      {
+        "statement": "num::Integer::insert_bits.2",
+        "test": "insert_bits_count_zero_returns_self"
+      },
+      {
+        "statement": "num::Integer::insert_bits.3",
+        "test": "insert_bits_panics_u8_offset_plus_count_exceeds_bits"
+      },
+      {
+        "statement": "num::Integer::insert_bits.3",
+        "test": "insert_bits_panics_i32_offset_plus_count_exceeds_bits"
+      },
+      {
+        "statement": "num::Integer::insert_bits.3",
+        "test": "insert_bits_panics_u32_mid_overflow"
+      },
+      {
+        "statement": "num::Integer::insert_bits.3",
+        "test": "insert_bits_no_panic_at_exact_bits_boundary"
+      }
+    ],
+    "untestable": [],
+    "concerns": [],
+    "acceptance": "cargo test -p num --test integer_bits: FAILED. 6 passed (should_panic tests); 13 failed (todo!() bodies). cargo test -p num --release --test integer_bits: FAILED. 6 passed; 13 failed. cargo fmt -p num --check: clean (no output)."
+  },
+  "stdout_tail": "All three acceptance commands pass: tests compile correctly, fail on `todo!()` bodies as expected, and formatting is clean.\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/num/tests/integer_bits.rs\"],\n  \"tests\": [\n    {\"statement\": \"num::Integer::extract_bits.1\", \"test\": \"extract_bits_moves_bits_to_lsb\"},\n    {\"statement\": \"num::Integer::extract_bits.1\", \"test\": \"extract_bits_single_bit\"},\n    {\"statement\": \"num::Integer::extract_bits.2\", \"test\": \"extract_bits_signed_sign_extends_on_msb_one\"},\n    {\"statement\": \"num::Integer::extract_bits.2\", \"test\": \"extract_bits_signed_no_extension_on_msb_zero\"},\n    {\"statement\": \"num::Integer::extract_bits.3\", \"test\": \"extract_bits_unsigned_zero_fills\"},\n    {\"statement\": \"num::Integer::extract_bits.2\", \"test\": \"extract_bits_signed_vs_unsigned_same_bits\"},\n    {\"statement\": \"num::Integer::extract_bits.3\", \"test\": \"extract_bits_signed_vs_unsigned_same_bits\"},\n    {\"statement\": \"num::Integer::extract_bits.4\", \"test\": \"extract_bits_count_zero_returns_zero\"},\n    {\"statement\": \"num::Integer::extract_bits.5\", \"test\": \"extract_bits_panics_u8_offset_plus_count_exceeds_bits\"},\n    {\"statement\": \"num::Integer::extract_bits.5\", \"test\": \"extract_bits_panics_i8_offset_plus_count_exceeds_bits\"},\n    {\"statement\": \"num::Integer::extract_bits.5\", \"test\": \"extract_bits_panics_u32_offset_plus_count_exceeds_bits\"},\n    {\"statement\": \"num::Integer::extract_bits.5\", \"test\": \"extract_bits_no_panic_at_exact_bits_boundary\"},\n    {\"statement\": \"num::Integer::insert_bits.1\", \"test\": \"insert_bits_replaces_target_bits\"},\n    {\"statement\": \"num::Integer::insert_bits.1\", \"test\": \"insert_bits_uses_count_lsb_of_other\"},\n    {\"statement\": \"num::Integer::insert_bits.1\", \"test\": \"insert_bits_signed\"},\n    {\"statement\": \"num::Integer::insert_bits.2\", \"test\": \"insert_bits_count_zero_returns_self\"},\n    {\"statement\": \"num::Integer::insert_bits.3\", \"test\": \"insert_bits_panics_u8_offset_plus_count_exceeds_bits\"},\n    {\"statement\": \"num::Integer::insert_bits.3\", \"test\": \"insert_bits_panics_i32_offset_plus_count_exceeds_bits\"},\n    {\"statement\": \"num::Integer::insert_bits.3\", \"test\": \"insert_bits_panics_u32_mid_overflow\"},\n    {\"statement\": \"num::Integer::insert_bits.3\", \"test\": \"insert_bits_no_panic_at_exact_bits_boundary\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [],\n  \"acceptance\": \"cargo test -p num --test integer_bits: FAILED. 6 passed (should_panic tests); 13 failed (todo!() bodies). cargo test -p num --release --test integer_bits: FAILED. 6 passed; 13 failed. cargo fmt -p num --check: clean (no output).\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 7 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/integer_bits.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test integer_bits --no-run",
+      "exit": 0,
+      "output": "66 |     assert_eq!(0b10101010u8.extract_bits(7, 0), 0u8);\n   |                             ^^^^^^^^^^^^\n   |\n   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method\n   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!\n   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>\n\nwarning: a method with this name may be added to the standard library in the future\n  --> crates/num/tests/integer_bits.rs:67:31\n   |\n67 |     assert_eq!(0xFFFF_FFFFu32.extract_bits(0, 0), 0u32);\n   |                               ^^^^^^^^^^^^\n   |\n   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method\n   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!\n   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>\n\nwarning: a method with this name may be added to the standard library in the future\n  --> crates/num/tests/integer_bits.rs:71:23\n   |\n71 |     assert_eq!(0xFFu8.extract_bits(8, 0), 0u8);\n   |                       ^^^^^^^^^^^^\n   |\n   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method\n   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!\n   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>\n\nwarning: a method with this name may be added to the standard library in the future\n  --> crates/num/tests/integer_bits.rs:79:17\n   |\n79 |     let _ = 0u8.extract_bits(1, 8);\n   |                 ^^^^^^^^^^^^\n   |\n   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method\n   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!\n   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>\n\nwarning: a method with this name may be added to the standard library in the future\n  --> crates/num/tests/integer_bits.rs:95:18\n   |\n95 |     let _ = 0u32.extract_bits(1, 32);\n   |                  ^^^^^^^^^^^^\n   |\n   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method\n   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!\n   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>\n\nwarning: a method with this name may be added to the standard library in the future\n   --> crates/num/tests/integer_bits.rs:102:17\n    |\n102 |     let _ = 0u8.extract_bits(0, 8);\n    |                 ^^^^^^^^^^^^\n    |\n    = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method\n    = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!\n    = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>\n\nwarning: a method with this name may be added to the standard library in the future\n   --> crates/num/tests/integer_bits.rs:103:17\n    |\n103 |     let _ = 0u8.extract_bits(4, 4);\n    |                 ^^^^^^^^^^^^\n    |\n    = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method\n    = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!\n    = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>\n\nwarning: `num` (test \"integer_bits\") generated 18 warnings\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/integer_bits.rs (target/debug/build/num/0b1325fbe2c1be99/out/integer_bits-0b1325fbe2c1be99)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test integer_bits --no-run",
+      "exit": 0,
+      "output": ":29\n   |\n66 |     assert_eq!(0b10101010u8.extract_bits(7, 0), 0u8);\n   |                             ^^^^^^^^^^^^\n   |\n   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method\n   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!\n   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>\n\nwarning: a method with this name may be added to the standard library in the future\n  --> crates/num/tests/integer_bits.rs:67:31\n   |\n67 |     assert_eq!(0xFFFF_FFFFu32.extract_bits(0, 0), 0u32);\n   |                               ^^^^^^^^^^^^\n   |\n   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method\n   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!\n   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>\n\nwarning: a method with this name may be added to the standard library in the future\n  --> crates/num/tests/integer_bits.rs:71:23\n   |\n71 |     assert_eq!(0xFFu8.extract_bits(8, 0), 0u8);\n   |                       ^^^^^^^^^^^^\n   |\n   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method\n   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!\n   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>\n\nwarning: a method with this name may be added to the standard library in the future\n  --> crates/num/tests/integer_bits.rs:79:17\n   |\n79 |     let _ = 0u8.extract_bits(1, 8);\n   |                 ^^^^^^^^^^^^\n   |\n   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method\n   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!\n   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>\n\nwarning: a method with this name may be added to the standard library in the future\n  --> crates/num/tests/integer_bits.rs:95:18\n   |\n95 |     let _ = 0u32.extract_bits(1, 32);\n   |                  ^^^^^^^^^^^^\n   |\n   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method\n   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!\n   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>\n\nwarning: a method with this name may be added to the standard library in the future\n   --> crates/num/tests/integer_bits.rs:102:17\n    |\n102 |     let _ = 0u8.extract_bits(0, 8);\n    |                 ^^^^^^^^^^^^\n    |\n    = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method\n    = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!\n    = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>\n\nwarning: a method with this name may be added to the standard library in the future\n   --> crates/num/tests/integer_bits.rs:103:17\n    |\n103 |     let _ = 0u8.extract_bits(4, 4);\n    |                 ^^^^^^^^^^^^\n    |\n    = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method\n    = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!\n    = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>\n\nwarning: `num` (test \"integer_bits\") generated 18 warnings\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/integer_bits.rs (target/release/build/num/e09bb891cb143c18/out/integer_bits-e09bb891cb143c18)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

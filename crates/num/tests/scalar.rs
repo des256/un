@@ -104,93 +104,67 @@ fn max_const_is_largest_finite() {
     assert_eq!(<f64 as Scalar>::MAX, f64::MAX);
 }
 
-// [num::Scalar::min.1]
+// [num::Scalar::clamp_gl.1]
 #[test]
-fn min_returns_smaller() {
-    assert_eq!(Scalar::min(3i32, 5i32), 3i32);
-    assert_eq!(Scalar::min(5i32, 3i32), 3i32);
-    assert_eq!(Scalar::min(3i32, 3i32), 3i32);
-    assert_eq!(Scalar::min(1u8, 2u8), 1u8);
-    assert_eq!(Scalar::min(2u8, 1u8), 1u8);
-    assert_eq!(Scalar::min(3.0f32, 5.0f32), 3.0f32);
-    assert_eq!(Scalar::min(5.0f64, 3.0f64), 3.0f64);
+fn clamp_gl_below_lo_returns_lo() {
+    // self < lo: first branch picks lo; then hi >= lo so returns lo
+    assert_eq!(0i32.clamp_gl(1, 10), 1i32);
+    assert_eq!((-15i32).clamp_gl(-10, -1), -10i32);
+    assert_eq!(0u8.clamp_gl(10, 20), 10u8);
+    assert_eq!(0.5f32.clamp_gl(1.0, 2.0), 1.0f32);
+    assert_eq!(0.5f64.clamp_gl(1.0, 2.0), 1.0f64);
 }
 
-// [num::Scalar::max.1]
+// [num::Scalar::clamp_gl.1]
 #[test]
-fn max_returns_larger() {
-    assert_eq!(Scalar::max(3i32, 5i32), 5i32);
-    assert_eq!(Scalar::max(5i32, 3i32), 5i32);
-    assert_eq!(Scalar::max(3i32, 3i32), 3i32);
-    assert_eq!(Scalar::max(1u8, 2u8), 2u8);
-    assert_eq!(Scalar::max(2u8, 1u8), 2u8);
-    assert_eq!(Scalar::max(3.0f32, 5.0f32), 5.0f32);
-    assert_eq!(Scalar::max(5.0f64, 3.0f64), 5.0f64);
+fn clamp_gl_in_range_returns_self() {
+    // lo <= self <= hi: first branch keeps self; second branch keeps self
+    assert_eq!(5i32.clamp_gl(1, 10), 5i32);
+    assert_eq!((-5i32).clamp_gl(-10, -1), -5i32);
+    assert_eq!(15u8.clamp_gl(10, 20), 15u8);
+    assert_eq!(1.5f32.clamp_gl(1.0, 2.0), 1.5f32);
+    assert_eq!(1.5f64.clamp_gl(1.0, 2.0), 1.5f64);
 }
 
-// [num::Scalar::min.2]
+// [num::Scalar::clamp_gl.1]
 #[test]
-fn min_nan_f32_returns_other() {
-    let nan = f32::NAN;
-    assert_eq!(Scalar::min(nan, 5.0f32), 5.0f32);
-    assert_eq!(Scalar::min(5.0f32, nan), 5.0f32);
+fn clamp_gl_above_hi_returns_hi() {
+    // self > hi: first branch keeps self; second branch picks hi because hi < self
+    assert_eq!(15i32.clamp_gl(1, 10), 10i32);
+    assert_eq!(0i32.clamp_gl(-10, -1), -1i32);
+    assert_eq!(25u8.clamp_gl(10, 20), 20u8);
+    assert_eq!(2.5f32.clamp_gl(1.0, 2.0), 2.0f32);
+    assert_eq!(2.5f64.clamp_gl(1.0, 2.0), 2.0f64);
 }
 
+// [num::Scalar::clamp_gl.1]
 #[test]
-fn min_nan_f64_returns_other() {
-    let nan = f64::NAN;
-    assert_eq!(Scalar::min(nan, 5.0f64), 5.0f64);
-    assert_eq!(Scalar::min(5.0f64, nan), 5.0f64);
+fn clamp_gl_at_lo_boundary_returns_lo() {
+    // self == lo: lo < lo is false, so a = lo; hi < lo is false, returns lo
+    assert_eq!(1i32.clamp_gl(1, 10), 1i32);
+    assert_eq!(10u8.clamp_gl(10, 20), 10u8);
+    assert_eq!(1.0f32.clamp_gl(1.0, 2.0), 1.0f32);
+    assert_eq!(1.0f64.clamp_gl(1.0, 2.0), 1.0f64);
 }
 
-// [num::Scalar::max.2]
+// [num::Scalar::clamp_gl.1]
 #[test]
-fn max_nan_f32_returns_other() {
-    let nan = f32::NAN;
-    assert_eq!(Scalar::max(nan, 5.0f32), 5.0f32);
-    assert_eq!(Scalar::max(5.0f32, nan), 5.0f32);
+fn clamp_gl_at_hi_boundary_returns_hi() {
+    // self == hi: a = self = hi; hi < hi is false, returns hi
+    assert_eq!(10i32.clamp_gl(1, 10), 10i32);
+    assert_eq!(20u8.clamp_gl(10, 20), 20u8);
+    assert_eq!(2.0f32.clamp_gl(1.0, 2.0), 2.0f32);
+    assert_eq!(2.0f64.clamp_gl(1.0, 2.0), 2.0f64);
 }
 
+// [num::Scalar::clamp_gl.2]
 #[test]
-fn max_nan_f64_returns_other() {
-    let nan = f64::NAN;
-    assert_eq!(Scalar::max(nan, 5.0f64), 5.0f64);
-    assert_eq!(Scalar::max(5.0f64, nan), 5.0f64);
-}
-
-// [num::Scalar::clamp.1]
-#[test]
-fn clamp_returns_max_lo_min_hi() {
-    // Within range: returns self
-    assert_eq!(Scalar::clamp(5i32, 1, 10), 5i32);
-    // Below lo: returns lo
-    assert_eq!(Scalar::clamp(0i32, 1, 10), 1i32);
-    // Above hi: returns hi
-    assert_eq!(Scalar::clamp(15i32, 1, 10), 10i32);
-    // At lo boundary
-    assert_eq!(Scalar::clamp(1i32, 1, 10), 1i32);
-    // At hi boundary
-    assert_eq!(Scalar::clamp(10i32, 1, 10), 10i32);
-    // Unsigned
-    assert_eq!(Scalar::clamp(0u8, 10u8, 20u8), 10u8);
-    assert_eq!(Scalar::clamp(15u8, 10u8, 20u8), 15u8);
-    assert_eq!(Scalar::clamp(25u8, 10u8, 20u8), 20u8);
-    // Float
-    assert_eq!(Scalar::clamp(0.5f32, 1.0f32, 2.0f32), 1.0f32);
-    assert_eq!(Scalar::clamp(1.5f32, 1.0f32, 2.0f32), 1.5f32);
-    assert_eq!(Scalar::clamp(2.5f32, 1.0f32, 2.0f32), 2.0f32);
-    assert_eq!(Scalar::clamp(0.5f64, 1.0f64, 2.0f64), 1.0f64);
-    assert_eq!(Scalar::clamp(1.5f64, 1.0f64, 2.0f64), 1.5f64);
-    assert_eq!(Scalar::clamp(2.5f64, 1.0f64, 2.0f64), 2.0f64);
-}
-
-// [num::Scalar::clamp.2]
-#[test]
-fn clamp_no_panic_when_lo_gt_hi() {
-    let _ = Scalar::clamp(5i32, 10, 1);
-    let _ = Scalar::clamp(5u8, 10u8, 1u8);
-    let _ = Scalar::clamp(5.0f32, 10.0f32, 1.0f32);
-    let _ = Scalar::clamp(5.0f64, 10.0f64, 1.0f64);
+fn clamp_gl_no_panic_when_lo_gt_hi() {
+    let _ = 5i32.clamp_gl(10, 1);
+    let _ = 5u8.clamp_gl(20, 10);
+    let _ = 5.0f32.clamp_gl(10.0, 1.0);
+    let _ = 5.0f64.clamp_gl(10.0, 1.0);
+    let _ = (-5i32).clamp_gl(0, -10);
 }
 
 // [num.2]

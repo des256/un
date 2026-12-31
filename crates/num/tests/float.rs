@@ -762,6 +762,132 @@ fn hypot_matches_primitive_f64() {
     }
 }
 
+// [num::Float.3] - min, max, clamp, fract (newly added methods)
+#[test]
+fn min_matches_primitive_f32() {
+    let cases: &[(f32, f32)] = &[
+        (1.0, 2.0),
+        (2.0, 1.0),
+        (-1.0, 1.0),
+        (f32::NEG_INFINITY, f32::INFINITY),
+        (0.0, -0.0),
+    ];
+    for &(a, b) in cases {
+        assert_eq!(Float::min(a, b), a.min(b), "min({a}, {b})");
+    }
+    // NaN propagation matches primitive
+    let r = Float::min(f32::NAN, 1.0_f32);
+    let e = f32::NAN.min(1.0_f32);
+    assert_eq!(r.is_nan(), e.is_nan());
+    if !r.is_nan() {
+        assert_eq!(r, e);
+    }
+    let r = Float::min(1.0_f32, f32::NAN);
+    let e = 1.0_f32.min(f32::NAN);
+    assert_eq!(r.is_nan(), e.is_nan());
+    if !r.is_nan() {
+        assert_eq!(r, e);
+    }
+}
+
+#[test]
+fn min_matches_primitive_f64() {
+    let cases: &[(f64, f64)] = &[(1.0, 2.0), (2.0, 1.0), (-1.0, 1.0), (-5.0, -3.0)];
+    for &(a, b) in cases {
+        assert_eq!(Float::min(a, b), a.min(b), "min({a}, {b})");
+    }
+}
+
+#[test]
+fn max_matches_primitive_f32() {
+    let cases: &[(f32, f32)] = &[
+        (1.0, 2.0),
+        (2.0, 1.0),
+        (-1.0, 1.0),
+        (f32::NEG_INFINITY, f32::INFINITY),
+        (0.0, -0.0),
+    ];
+    for &(a, b) in cases {
+        assert_eq!(Float::max(a, b), a.max(b), "max({a}, {b})");
+    }
+    let r = Float::max(f32::NAN, 1.0_f32);
+    let e = f32::NAN.max(1.0_f32);
+    assert_eq!(r.is_nan(), e.is_nan());
+    if !r.is_nan() {
+        assert_eq!(r, e);
+    }
+    let r = Float::max(1.0_f32, f32::NAN);
+    let e = 1.0_f32.max(f32::NAN);
+    assert_eq!(r.is_nan(), e.is_nan());
+    if !r.is_nan() {
+        assert_eq!(r, e);
+    }
+}
+
+#[test]
+fn max_matches_primitive_f64() {
+    let cases: &[(f64, f64)] = &[(1.0, 2.0), (2.0, 1.0), (-1.0, 1.0), (-5.0, -3.0)];
+    for &(a, b) in cases {
+        assert_eq!(Float::max(a, b), a.max(b), "max({a}, {b})");
+    }
+}
+
+#[test]
+fn clamp_matches_primitive_f32() {
+    let cases: &[(f32, f32, f32)] = &[
+        (5.0, 0.0, 10.0),
+        (-5.0, 0.0, 10.0),
+        (15.0, 0.0, 10.0),
+        (0.0, 0.0, 10.0),
+        (10.0, 0.0, 10.0),
+    ];
+    for &(v, lo, hi) in cases {
+        assert_eq!(
+            Float::clamp(v, lo, hi),
+            v.clamp(lo, hi),
+            "clamp({v}, {lo}, {hi})"
+        );
+    }
+}
+
+#[test]
+fn clamp_matches_primitive_f64() {
+    let cases: &[(f64, f64, f64)] = &[(5.0, 0.0, 10.0), (-5.0, 0.0, 10.0), (15.0, 0.0, 10.0)];
+    for &(v, lo, hi) in cases {
+        assert_eq!(
+            Float::clamp(v, lo, hi),
+            v.clamp(lo, hi),
+            "clamp({v}, {lo}, {hi})"
+        );
+    }
+}
+
+#[test]
+#[should_panic]
+fn clamp_panics_when_lo_greater_than_hi_f32() {
+    let _ = Float::clamp(5.0_f32, 10.0_f32, 0.0_f32);
+}
+
+#[test]
+#[should_panic]
+fn clamp_panics_when_lo_greater_than_hi_f64() {
+    let _ = Float::clamp(5.0_f64, 10.0_f64, 0.0_f64);
+}
+
+#[test]
+fn fract_matches_primitive_f32() {
+    for v in [0.0_f32, 1.5, -1.5, 2.9, -2.1, 1.0, -1.0, 0.75, -0.25] {
+        assert_eq!(Float::fract(v), v.fract(), "fract({v})");
+    }
+}
+
+#[test]
+fn fract_matches_primitive_f64() {
+    for v in [0.0_f64, 1.5, -1.5, 2.9, -2.1, 0.75, -0.25] {
+        assert_eq!(Float::fract(v), v.fract(), "fract({v})");
+    }
+}
+
 // [num::Float.4]
 #[test]
 fn angles_in_radians_f32() {

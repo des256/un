@@ -1,0 +1,55 @@
+{
+  "task": "T31",
+  "kind": "impl",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/log/src/lib.rs"
+    ],
+    "concerns": [
+      {
+        "cause": "scope",
+        "statements": [
+          "log.2",
+          "log.3"
+        ],
+        "note": "The skeleton already contained the complete, correct implementation. No code changes were needed; the task was satisfied by the existing code."
+      }
+    ],
+    "acceptance": "cargo test -p log --test macros: 4 passed\ncargo test -p log --release --test macros: 4 passed\ncargo test -p log: 10 passed (7 suites)\ncargo test -p log --release: 11 passed (7 suites)\ncargo fmt -p log --check: passed (no output)"
+  },
+  "stdout_tail": "All acceptance tests pass. The `lib.rs` file already contained the complete implementation matching the skeleton exactly \u2014 the `debug!` macro with `#[cfg(debug_assertions)]`/`#[cfg(not(debug_assertions))]` conditionals, and all macros passing `file!()`, `line!()`, `column!()` to the global backend.\n\n```json\n{\"status\": \"DONE\", \"files\": [\"crates/log/src/lib.rs\"],\n \"concerns\": [{\"cause\": \"scope\", \"statements\": [\"log.2\", \"log.3\"], \"note\": \"The skeleton already contained the complete, correct implementation. No code changes were needed; the task was satisfied by the existing code.\"}],\n \"acceptance\": \"cargo test -p log --test macros: 4 passed\\ncargo test -p log --release --test macros: 4 passed\\ncargo test -p log: 10 passed (7 suites)\\ncargo test -p log --release: 11 passed (7 suites)\\ncargo fmt -p log --check: passed (no output)\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 7 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p log --test macros",
+      "exit": 0,
+      "output": "\nrunning 4 tests\ntest fatal_macro_passes_file_line_and_column_of_its_invocation ... ok\ntest five_levels_reach_global_backend_as_distinct_levels ... ok\ntest macros_format_message_and_send_it_to_global_backend_at_their_level ... ok\ntest macros_pass_file_line_and_column_of_their_invocation ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n     Running tests/macros.rs (target/debug/build/log/628644d854102e82/out/macros-628644d854102e82)\n"
+    },
+    {
+      "cmd": "cargo test -p log --release --test macros",
+      "exit": 0,
+      "output": "\nrunning 4 tests\ntest fatal_macro_passes_file_line_and_column_of_its_invocation ... ok\ntest macros_format_message_and_send_it_to_global_backend_at_their_level ... ok\ntest five_levels_reach_global_backend_as_distinct_levels ... ok\ntest macros_pass_file_line_and_column_of_their_invocation ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n    Finished `release` profile [optimized] target(s) in 0.00s\n     Running tests/macros.rs (target/release/build/log/0c9317720f763c91/out/macros-0c9317720f763c91)\n"
+    },
+    {
+      "cmd": "cargo test -p log",
+      "exit": 0,
+      "output": "\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 1 test\ntest fatal_sends_message_to_global_backend_then_panics ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 1 test\ntest global_backend ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 4 tests\ntest fatal_macro_passes_file_line_and_column_of_its_invocation ... ok\ntest macros_pass_file_line_and_column_of_their_invocation ... ok\ntest macros_format_message_and_send_it_to_global_backend_at_their_level ... ok\ntest five_levels_reach_global_backend_as_distinct_levels ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 4 tests\ntest child_global_backend_default ... ok\ntest child_stdout_log_direct_calls ... ok\ntest global_backend_defaults_to_stdout_log ... ok\ntest stdout_log_writes_each_level_as_one_upper_case_line ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n     Running unittests src/lib.rs (target/debug/build/log/62f82e26477f2a88/out/log-62f82e26477f2a88)\n     Running tests/debug_release.rs (target/debug/build/log/9e1d6b86c0acace1/out/debug_release-9e1d6b86c0acace1)\n     Running tests/fatal.rs (target/debug/build/log/bc34f1bad4bac71b/out/fatal-bc34f1bad4bac71b)\n     Running tests/global_backend.rs (target/debug/build/log/89ae30302824c3af/out/global_backend-89ae30302824c3af)\n     Running tests/macros.rs (target/debug/build/log/628644d854102e82/out/macros-628644d854102e82)\n     Running tests/stdout.rs (target/debug/build/log/fdca4652575905d7/out/stdout-fdca4652575905d7)\n   Doc-tests log\n"
+    },
+    {
+      "cmd": "cargo test -p log --release",
+      "exit": 0,
+      "output": "\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 1 test\ntest release::debug_in_release_logs_nothing_and_type_checks_arguments ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 1 test\ntest fatal_sends_message_to_global_backend_then_panics ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 1 test\ntest global_backend ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 4 tests\ntest fatal_macro_passes_file_line_and_column_of_its_invocation ... ok\ntest five_levels_reach_global_backend_as_distinct_levels ... ok\ntest macros_format_message_and_send_it_to_global_backend_at_their_level ... ok\ntest macros_pass_file_line_and_column_of_their_invocation ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 4 tests\ntest child_global_backend_default ... ok\ntest child_stdout_log_direct_calls ... ok\ntest global_backend_defaults_to_stdout_log ... ok\ntest stdout_log_writes_each_level_as_one_upper_case_line ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n    Finished `release` profile [optimized] target(s) in 0.00s\n     Running unittests src/lib.rs (target/release/build/log/84434f6f7604a6f8/out/log-84434f6f7604a6f8)\n     Running tests/debug_release.rs (target/release/build/log/bbd579de25521133/out/debug_release-bbd579de25521133)\n     Running tests/fatal.rs (target/release/build/log/c2ac23723aa37f0b/out/fatal-c2ac23723aa37f0b)\n     Running tests/global_backend.rs (target/release/build/log/e945e270dce11692/out/global_backend-e945e270dce11692)\n     Running tests/macros.rs (target/release/build/log/0c9317720f763c91/out/macros-0c9317720f763c91)\n     Running tests/stdout.rs (target/release/build/log/c0ac0f608b7b8317/out/stdout-c0ac0f608b7b8317)\n   Doc-tests log\n"
+    },
+    {
+      "cmd": "cargo fmt -p log --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

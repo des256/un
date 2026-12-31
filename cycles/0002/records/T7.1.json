@@ -1,0 +1,137 @@
+{
+  "task": "T7",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/float_shader.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Float::round.1",
+        "test": "round_half_away_from_zero_f32"
+      },
+      {
+        "statement": "num::Float::round.1",
+        "test": "round_half_away_from_zero_f64"
+      },
+      {
+        "statement": "num::Float::round_even.1",
+        "test": "round_even_ties_to_even_f32"
+      },
+      {
+        "statement": "num::Float::round_even.1",
+        "test": "round_even_ties_to_even_f64"
+      },
+      {
+        "statement": "num::Float::fract.1",
+        "test": "fract_self_minus_floor_f32"
+      },
+      {
+        "statement": "num::Float::fract.1",
+        "test": "fract_self_minus_floor_f64"
+      },
+      {
+        "statement": "num::Float::modulo.1",
+        "test": "modulo_self_minus_other_times_floor_f32"
+      },
+      {
+        "statement": "num::Float::modulo.1",
+        "test": "modulo_self_minus_other_times_floor_f64"
+      },
+      {
+        "statement": "num::Float::inverse_sqrt.1",
+        "test": "inverse_sqrt_one_over_sqrt_f32"
+      },
+      {
+        "statement": "num::Float::inverse_sqrt.1",
+        "test": "inverse_sqrt_one_over_sqrt_f64"
+      },
+      {
+        "statement": "num::Float::powi.1",
+        "test": "powi_self_raised_to_integer_n_f32"
+      },
+      {
+        "statement": "num::Float::powi.1",
+        "test": "powi_self_raised_to_integer_n_f64"
+      },
+      {
+        "statement": "num::Float::mix.1",
+        "test": "mix_self_times_one_minus_t_plus_other_times_t_f32"
+      },
+      {
+        "statement": "num::Float::mix.1",
+        "test": "mix_self_times_one_minus_t_plus_other_times_t_f64"
+      },
+      {
+        "statement": "num::Float::mix.2",
+        "test": "mix_t_not_clamped_f32"
+      },
+      {
+        "statement": "num::Float::mix.2",
+        "test": "mix_t_not_clamped_f64"
+      },
+      {
+        "statement": "num::Float::step.1",
+        "test": "step_zero_below_edge_one_at_or_above_f32"
+      },
+      {
+        "statement": "num::Float::step.1",
+        "test": "step_zero_below_edge_one_at_or_above_f64"
+      },
+      {
+        "statement": "num::Float::smoothstep.1",
+        "test": "smoothstep_formula_f32"
+      },
+      {
+        "statement": "num::Float::smoothstep.1",
+        "test": "smoothstep_formula_f64"
+      },
+      {
+        "statement": "num::Float::saturate.1",
+        "test": "saturate_clamp_zero_one_f32"
+      },
+      {
+        "statement": "num::Float::saturate.1",
+        "test": "saturate_clamp_zero_one_f64"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "ambiguous",
+        "statements": [
+          "num::Float::mix.1"
+        ],
+        "note": "The formula self*(1-t)+other*t is tested with exact floating-point cases (powers of two, t=0/0.5/1) where it agrees with the algebraically equivalent form self+(other-self)*t. An implementation using the alternative form would pass these cases; picking inputs where the two forms diverge would make the test too strict given the spec only states the mathematical formula."
+      }
+    ],
+    "acceptance": "cargo test -p num --test float_shader: FAILED. 0 passed; 22 failed (all 'not yet implemented' panics \u2014 expected). cargo test -p num --release --test float_shader: FAILED. 0 passed; 22 failed (same). cargo fmt -p num --check: no output, exit 0."
+  },
+  "stdout_tail": "All 22 tests compile, fail with `not yet implemented` (bodies are `todo!()`), and pass `rustfmt --check`.\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/num/tests/float_shader.rs\"],\n  \"tests\": [\n    {\"statement\": \"num::Float::round.1\", \"test\": \"round_half_away_from_zero_f32\"},\n    {\"statement\": \"num::Float::round.1\", \"test\": \"round_half_away_from_zero_f64\"},\n    {\"statement\": \"num::Float::round_even.1\", \"test\": \"round_even_ties_to_even_f32\"},\n    {\"statement\": \"num::Float::round_even.1\", \"test\": \"round_even_ties_to_even_f64\"},\n    {\"statement\": \"num::Float::fract.1\", \"test\": \"fract_self_minus_floor_f32\"},\n    {\"statement\": \"num::Float::fract.1\", \"test\": \"fract_self_minus_floor_f64\"},\n    {\"statement\": \"num::Float::modulo.1\", \"test\": \"modulo_self_minus_other_times_floor_f32\"},\n    {\"statement\": \"num::Float::modulo.1\", \"test\": \"modulo_self_minus_other_times_floor_f64\"},\n    {\"statement\": \"num::Float::inverse_sqrt.1\", \"test\": \"inverse_sqrt_one_over_sqrt_f32\"},\n    {\"statement\": \"num::Float::inverse_sqrt.1\", \"test\": \"inverse_sqrt_one_over_sqrt_f64\"},\n    {\"statement\": \"num::Float::powi.1\", \"test\": \"powi_self_raised_to_integer_n_f32\"},\n    {\"statement\": \"num::Float::powi.1\", \"test\": \"powi_self_raised_to_integer_n_f64\"},\n    {\"statement\": \"num::Float::mix.1\", \"test\": \"mix_self_times_one_minus_t_plus_other_times_t_f32\"},\n    {\"statement\": \"num::Float::mix.1\", \"test\": \"mix_self_times_one_minus_t_plus_other_times_t_f64\"},\n    {\"statement\": \"num::Float::mix.2\", \"test\": \"mix_t_not_clamped_f32\"},\n    {\"statement\": \"num::Float::mix.2\", \"test\": \"mix_t_not_clamped_f64\"},\n    {\"statement\": \"num::Float::step.1\", \"test\": \"step_zero_below_edge_one_at_or_above_f32\"},\n    {\"statement\": \"num::Float::step.1\", \"test\": \"step_zero_below_edge_one_at_or_above_f64\"},\n    {\"statement\": \"num::Float::smoothstep.1\", \"test\": \"smoothstep_formula_f32\"},\n    {\"statement\": \"num::Float::smoothstep.1\", \"test\": \"smoothstep_formula_f64\"},\n    {\"statement\": \"num::Float::saturate.1\", \"test\": \"saturate_clamp_zero_one_f32\"},\n    {\"statement\": \"num::Float::saturate.1\", \"test\": \"saturate_clamp_zero_one_f64\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"ambiguous\",\n      \"statements\": [\"num::Float::mix.1\"],\n      \"note\": \"The formula self*(1-t)+other*t is tested with exact floating-point cases (powers of two, t=0/0.5/1) where it agrees with the algebraically equivalent form self+(other-self)*t. An implementation using the alternative form would pass these cases; picking inputs where the two forms diverge would make the test too strict given the spec only states the mathematical formula.\"\n    }\n  ],\n  \"acceptance\": \"cargo test -p num --test float_shader: FAILED. 0 passed; 22 failed (all 'not yet implemented' panics \u2014 expected). cargo test -p num --release --test float_shader: FAILED. 0 passed; 22 failed (same). cargo fmt -p num --check: no output, exit 0.\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 7 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/float_shader.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test float_shader --no-run",
+      "exit": 0,
+      "output": "n underscore: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat2x2.rs:35:21\n   |\n35 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:57:18\n   |\n57 |     fn add(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:64:18\n   |\n64 |     fn sub(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:71:18\n   |\n71 |     fn mul(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:78:18\n   |\n78 |     fn mul(self, other: Vec2<T>) -> Vec2<T> {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:85:18\n   |\n85 |     fn mul(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:92:18\n   |\n92 |     fn div(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:99:18\n   |\n99 |     fn rem(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:105:30\n    |\n105 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:111:30\n    |\n111 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:117:30\n    |\n117 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:123:30\n    |\n123 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:129:30\n    |\n129 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:135:30\n    |\n135 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:149:21\n    |\n149 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:155:29\n    |\n155 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 408 warnings (232 duplicates) (run `cargo fix --lib -p num` to apply 113 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/float_shader.rs (target/debug/build/num/35083ab362cb5ed8/out/float_shader-35083ab362cb5ed8)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test float_shader --no-run",
+      "exit": 0,
+      "output": "entional, prefix it with an underscore: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat2x2.rs:35:21\n   |\n35 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:57:18\n   |\n57 |     fn add(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:64:18\n   |\n64 |     fn sub(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:71:18\n   |\n71 |     fn mul(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:78:18\n   |\n78 |     fn mul(self, other: Vec2<T>) -> Vec2<T> {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:85:18\n   |\n85 |     fn mul(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:92:18\n   |\n92 |     fn div(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:99:18\n   |\n99 |     fn rem(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:105:30\n    |\n105 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:111:30\n    |\n111 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:117:30\n    |\n117 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:123:30\n    |\n123 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:129:30\n    |\n129 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:135:30\n    |\n135 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:149:21\n    |\n149 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:155:29\n    |\n155 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 175 warnings (run `cargo fix --lib -p num` to apply 113 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/float_shader.rs (target/release/build/num/e7a4aec88a997c00/out/float_shader-e7a4aec88a997c00)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

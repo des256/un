@@ -35,3 +35,5 @@ pub trait Scalar:
     fn max(self, other: Self) -> Self;
     fn clamp(self, lo: Self, hi: Self) -> Self;
 }
+
+// TODO: implement `Scalar` for every primitive, in this file.

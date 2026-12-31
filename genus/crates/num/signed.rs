@@ -8,3 +8,5 @@ pub trait Signed: Scalar + Neg<Output = Self> {
     fn is_negative(self) -> bool;
     fn copysign(self, other: Self) -> Self;
 }
+
+// TODO: implement `Signed` for every signed primitive, in this file.

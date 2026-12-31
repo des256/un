@@ -9,6 +9,7 @@ Where Rust and GLSL disagree on what an operation means, this crate follows GLSL
 ## Terms
 
 - **primitive**: One of the Rust number types `u8`, `u16`, `u32`, `u64`, `usize`, `i8`, `i16`, `i32`, `i64`, `isize`, `f32` and `f64`.
+- **scalar**: A value of a type that implements `Scalar`.
 - **component**: One of the scalars a vector is made of. Components are numbered from 0 in field order, so `x` is component 0 and `y` is component 1.
 - **component-wise**: An operation on vectors is component-wise when component `i` of the result is computed from component `i` of each operand and from nothing else.
 - **mask**: A vector with `bool` components that holds the outcome of a component-wise test.
@@ -17,149 +18,163 @@ Where Rust and GLSL disagree on what an operation means, this crate follows GLSL
 
 ### Primitives
 
-- Every primitive implements `Scalar`.
-- `i8`, `i16`, `i32`, `i64`, `isize`, `f32` and `f64` implement `Signed`.
-- `u8`, `u16`, `u32`, `u64`, `usize`, `i8`, `i16`, `i32`, `i64` and `isize` implement `Integer`.
-- `f32` and `f64` implement `Float`.
-- `Float::Bits` is `u32` for `f32` and `u64` for `f64`.
-- `Scalar`, `Signed`, `Integer` and `Float` can be implemented by types outside this crate.
-- The operators that `Scalar`, `Signed` and `Integer` require are the primitive's own operators; this crate does not change what they do, including when they panic.
-- Whether an integer operator, `abs()` or `pow()` panics on overflow depends on the build profile, as it does in Rust.
-- Tests do not exercise integer overflow of an operator, `abs()` or `pow()`.
+- [num::Scalar.1] Every primitive implements `Scalar`.
+- [num::Signed.1] `i8`, `i16`, `i32`, `i64`, `isize`, `f32` and `f64` implement `Signed`.
+- [num::Integer.1] `u8`, `u16`, `u32`, `u64`, `usize`, `i8`, `i16`, `i32`, `i64` and `isize` implement `Integer`.
+- [num::Float.1] `f32` and `f64` implement `Float`.
+- [num::Float::Bits.1] `Float::Bits` is `u32` for `f32` and `u64` for `f64`.
+- [num.1] `Scalar`, `Signed`, `Integer` and `Float` can be implemented by types outside this crate.
+- [num.2] The operators that `Scalar`, `Signed` and `Integer` require are the primitive's own operators; this crate does not change what they do, including when they panic.
+- [num.3] Whether an integer operator, `abs()` or `pow()` panics on overflow depends on the build profile, as it does in Rust.
+- [num.4] Tests do not exercise integer overflow of an operator, `abs()` or `pow()`.
 
 ### `Scalar`
 
-- `ZERO`, `ONE` and `TWO` are the values 0, 1 and 2.
-- `MIN` and `MAX` are the smallest and largest finite values of the type.
-- `min()` returns the smaller of the two values.
-- `max()` returns the larger of the two values.
-- For a float, when exactly one operand of `min()` or `max()` is NaN, the other operand is returned.
-- `clamp()` returns `self.max(lo).min(hi)`.
-- `clamp()` does not panic when `lo` is greater than `hi`.
+- [num::Scalar::ZERO.1] `ZERO` is the value 0.
+- [num::Scalar::ONE.1] `ONE` is the value 1.
+- [num::Scalar::TWO.1] `TWO` is the value 2.
+- [num::Scalar::MIN.1] `MIN` is the smallest finite value of the type.
+- [num::Scalar::MAX.1] `MAX` is the largest finite value of the type.
+- [num::Scalar::min.1] `min()` returns the smaller of the two values.
+- [num::Scalar::max.1] `max()` returns the larger of the two values.
+- [num::Scalar::min.2] For a float, `min()` returns the other operand when exactly one operand is NaN.
+- [num::Scalar::max.2] For a float, `max()` returns the other operand when exactly one operand is NaN.
+- [num::Scalar::clamp.1] `clamp()` returns `self.max(lo).min(hi)`.
+- [num::Scalar::clamp.2] `clamp()` does not panic when `lo` is greater than `hi`.
 
 ### `Signed`
 
-- `NEG_ONE` is the value -1.
-- `abs()` returns the absolute value, with the behavior of the primitive's own `abs()`.
-- `sign()` returns -1 for a value below zero, 0 for zero and 1 for a value above zero.
-- For a float, `sign()` returns zero for both positive and negative zero.
-- For a float, `sign()` returns NaN for NaN.
-- `is_negative()` returns whether the value is less than `ZERO`.
-- For a float, `copysign()` has the behavior of the primitive's own `copysign()`.
-- For an integer, `copysign()` returns `-self.abs()` when `other` is less than zero and `self.abs()` otherwise.
+- [num::Signed::NEG_ONE.1] `NEG_ONE` is the value -1.
+- [num::Signed::abs.1] `abs()` returns the absolute value, with the behavior of the primitive's own `abs()`.
+- [num::Signed::sign.1] `sign()` returns -1 for a value below zero, 0 for zero and 1 for a value above zero.
+- [num::Signed::sign.2] For a float, `sign()` returns zero for both positive and negative zero.
+- [num::Signed::sign.3] For a float, `sign()` returns NaN for NaN.
+- [num::Signed::is_negative.1] `is_negative()` returns whether the value is less than `ZERO`.
+- [num::Signed::copysign.1] For a float, `copysign()` has the behavior of the primitive's own `copysign()`.
+- [num::Signed::copysign.2] For an integer, `copysign()` returns `-self.abs()` when `other` is less than zero and `self.abs()` otherwise.
 
 ### `Integer`
 
-- `BITS` is the size of the type in bits.
-- `count_ones()`, `leading_zeros()`, `trailing_zeros()`, `reverse_bits()`, `swap_bytes()`, `rotate_left()`, `rotate_right()`, `pow()`, `div_euclid()`, `rem_euclid()`, `ilog2()`, `isqrt()` and every method whose name starts with `checked_`, `wrapping_`, `saturating_` or `overflowing_` have the behavior of the primitive's own method of the same name, including when it panics.
-- Where the primitive's own method takes or returns a `u32` count, the `Integer` method takes or returns the same value as a `usize`.
-- `extract_bits()` returns bits `offset` up to but not including `offset + count` of `self`, moved to the least significant bits of the result.
-- For a signed integer, `extract_bits()` fills the remaining bits of the result with copies of the most significant extracted bit.
-- For an unsigned integer, `extract_bits()` fills the remaining bits of the result with zeros.
-- `extract_bits()` returns zero when `count` is zero.
-- `insert_bits()` returns `self` with bits `offset` up to but not including `offset + count` replaced by the `count` least significant bits of `other`.
-- `insert_bits()` returns `self` when `count` is zero.
-- `extract_bits()` and `insert_bits()` panic when `offset + count` is greater than `BITS`.
+- [num::Integer::BITS.1] `BITS` is the size of the type in bits.
+- [num::Integer.2] `count_ones()`, `leading_zeros()`, `trailing_zeros()`, `reverse_bits()`, `swap_bytes()`, `rotate_left()`, `rotate_right()`, `pow()`, `div_euclid()`, `rem_euclid()`, `ilog2()`, `isqrt()` and every method whose name starts with `checked_`, `wrapping_`, `saturating_` or `overflowing_` have the behavior of the primitive's own method of the same name, including when it panics.
+- [num::Integer::extract_bits.1] `extract_bits()` returns bits `offset` up to but not including `offset + count` of `self`, moved to the least significant bits of the result.
+- [num::Integer::extract_bits.2] For a signed integer, `extract_bits()` fills the remaining bits of the result with copies of the most significant extracted bit.
+- [num::Integer::extract_bits.3] For an unsigned integer, `extract_bits()` fills the remaining bits of the result with zeros.
+- [num::Integer::extract_bits.4] `extract_bits()` returns zero when `count` is zero.
+- [num::Integer::insert_bits.1] `insert_bits()` returns `self` with bits `offset` up to but not including `offset + count` replaced by the `count` least significant bits of `other`.
+- [num::Integer::insert_bits.2] `insert_bits()` returns `self` when `count` is zero.
+- [num::Integer::extract_bits.5] `extract_bits()` panics when `offset + count` is greater than `BITS`.
+- [num::Integer::insert_bits.3] `insert_bits()` panics when `offset + count` is greater than `BITS`.
 
 ### `Float`
 
-- `HALF` is the value 0.5.
-- `EPSILON`, `MIN_POSITIVE`, `INFINITY`, `NEG_INFINITY`, `NAN`, `PI`, `TAU`, `E`, `SQRT_2`, `LN_2`, `LN_10`, `FRAC_PI_2`, `FRAC_1_PI` and `FRAC_1_SQRT_2` are the standard library's constants of the same name for the primitive.
-- `is_nan()`, `is_infinite()`, `is_finite()`, `to_bits()`, `from_bits()`, `total_cmp()`, `floor()`, `ceil()`, `round()`, `trunc()`, `sqrt()`, `cbrt()`, `recip()`, `powf()`, `exp()`, `exp2()`, `exp_m1()`, `ln()`, `log2()`, `log10()`, `ln_1p()`, `sin()`, `cos()`, `tan()`, `asin()`, `acos()`, `atan()`, `atan2()`, `sin_cos()`, `sinh()`, `cosh()`, `tanh()`, `asinh()`, `acosh()`, `atanh()`, `to_radians()`, `to_degrees()`, `mul_add()` and `hypot()` have the behavior of the primitive's own method of the same name.
-- Angles are in radians.
-- The results of the transcendental methods (`sin()`, `exp()`, `ln()` and the like) are not required to be bit-identical on every platform.
-- `round()` rounds a value halfway between two integers away from zero.
-- `round_even()` rounds to the nearest integer, and a value halfway between two integers to the even one.
-- `fract()` returns `self - self.floor()`.
-- `modulo()` returns `self - other * (self / other).floor()`.
-- `inverse_sqrt()` returns `1 / self.sqrt()`.
-- `powi()` returns `self` raised to the integer power `n`.
-- `mix()` returns `self * (1 - t) + other * t`.
-- `mix()` does not restrict `t` to the range 0 to 1.
-- `step()` returns 0 when `self` is less than `edge` and 1 otherwise.
-- `smoothstep()` returns `t * t * (3 - 2 * t)`, where `t` is `((self - lo) / (hi - lo)).clamp(0, 1)`.
-- `saturate()` returns `self.clamp(0, 1)`.
+- [num::Float::HALF.1] `HALF` is the value 0.5.
+- [num::Float.2] `EPSILON`, `MIN_POSITIVE`, `INFINITY`, `NEG_INFINITY`, `NAN`, `PI`, `TAU`, `E`, `SQRT_2`, `LN_2`, `LN_10`, `FRAC_PI_2`, `FRAC_1_PI` and `FRAC_1_SQRT_2` are the standard library's constants of the same name for the primitive.
+- [num::Float.3] `is_nan()`, `is_infinite()`, `is_finite()`, `to_bits()`, `from_bits()`, `total_cmp()`, `floor()`, `ceil()`, `round()`, `trunc()`, `sqrt()`, `cbrt()`, `recip()`, `powf()`, `exp()`, `exp2()`, `exp_m1()`, `ln()`, `log2()`, `log10()`, `ln_1p()`, `sin()`, `cos()`, `tan()`, `asin()`, `acos()`, `atan()`, `atan2()`, `sin_cos()`, `sinh()`, `cosh()`, `tanh()`, `asinh()`, `acosh()`, `atanh()`, `to_radians()`, `to_degrees()`, `mul_add()` and `hypot()` have the behavior of the primitive's own method of the same name.
+- [num::Float.4] Angles are in radians.
+- [num::Float.5] The results of the transcendental methods (`sin()`, `exp()`, `ln()` and the like) are not required to be bit-identical on every platform.
+- [num::Float::round.1] `round()` rounds a value halfway between two integers away from zero.
+- [num::Float::round_even.1] `round_even()` rounds to the nearest integer, and a value halfway between two integers to the even one.
+- [num::Float::fract.1] `fract()` returns `self - self.floor()`.
+- [num::Float::modulo.1] `modulo()` returns `self - other * (self / other).floor()`.
+- [num::Float::inverse_sqrt.1] `inverse_sqrt()` returns `1 / self.sqrt()`.
+- [num::Float::powi.1] `powi()` returns `self` raised to the integer power `n`.
+- [num::Float::mix.1] `mix()` returns `self * (1 - t) + other * t`.
+- [num::Float::mix.2] `mix()` does not restrict `t` to the range 0 to 1.
+- [num::Float::step.1] `step()` returns 0 when `self` is less than `edge` and 1 otherwise.
+- [num::Float::smoothstep.1] `smoothstep()` returns `t * t * (3 - 2 * t)`, where `t` is `((self - lo) / (hi - lo)).clamp(0, 1)`.
+- [num::Float::saturate.1] `saturate()` returns `self.clamp(0, 1)`.
 
 ### `Vector`
 
-- `DIM` is the number of components.
-- `ZERO` is the vector whose components are all `Scalar::ZERO`.
-- `Mask` is the mask with the same number of components.
-- Indexing with `i` gives component `i`.
-- Indexing panics when the index is not less than `DIM`.
-- `+`, `-`, `*`, `/` and `%` between two vectors are component-wise and apply the scalar operator of the same name.
-- `*`, `/` and `%` between a vector and a scalar apply the scalar operator to each component, with the scalar as the right operand.
-- Each assigning operator leaves the left operand with the value the matching non-assigning operator returns.
-- `from_fn()` returns the vector whose component `i` is `f(i)`.
-- `from_fn()` calls `f` once for each component, in increasing component order.
-- `map()` returns the vector whose component `i` is `f` applied to component `i` of `self`.
-- `zip()` returns the vector whose component `i` is `f` applied to component `i` of `self` and component `i` of `other`.
-- `fold()` starts with `init` and replaces it with `f` applied to it and each component in turn, in increasing component order, and returns the final value.
-- `compare()` returns the mask whose component `i` is `f` applied to component `i` of `self` and component `i` of `other`.
-- `select()` returns the vector whose component `i` is component `i` of `a` where component `i` of `mask` is `true`, and component `i` of `b` otherwise.
-- `splat()` returns the vector whose components are all `n`.
-- `dot()` returns the sum of the products of the matching components of `self` and `other`.
-- `length_squared()` returns `self.dot(self)`.
-- `distance_squared()` returns `(self - other).length_squared()`.
-- `min_element()` and `max_element()` return the smallest and the largest component.
-- `element_sum()` and `element_product()` return the sum and the product of the components.
-- `eq_mask()`, `ne_mask()`, `lt_mask()`, `le_mask()`, `gt_mask()` and `ge_mask()` return `compare()` with the operators `==`, `!=`, `<`, `<=`, `>` and `>=`.
-- `min()`, `max()`, `clamp()`, `abs()`, `sign()`, `copysign()`, `step()`, `smoothstep()`, `saturate()`, `floor()`, `ceil()`, `round()`, `round_even()`, `trunc()`, `fract()`, `modulo()`, `sqrt()`, `inverse_sqrt()`, `recip()`, `powf()`, `exp()`, `exp2()`, `exp_m1()`, `ln()`, `log2()`, `sin()`, `cos()`, `tan()`, `asin()`, `acos()`, `atan()`, `atan2()`, `sinh()`, `cosh()`, `tanh()`, `asinh()`, `acosh()`, `atanh()`, `to_radians()`, `to_degrees()` and `mul_add()` are component-wise and apply the `Scalar`, `Signed` or `Float` method of the same name.
-- `mix()` applies `Float::mix()` to each pair of matching components, with the same `t` for every component.
-- `is_nan()` and `is_finite()` return the mask whose component `i` is the `Float` method of the same name applied to component `i`.
-- `length()` returns `self.length_squared().sqrt()`.
-- `distance()` returns `(self - other).length()`.
-- `normalize()` returns `self / self.length()`.
-- `normalize()` does not panic for a vector of length zero.
-- `try_normalize()` returns `None` when `self.length()` is zero or not finite, and `Some(self.normalize())` otherwise.
-- `reflect()` returns `self - normal * (2 * normal.dot(self))`.
-- `refract()` computes `d = normal.dot(self)` and `k = 1 - eta * eta * (1 - d * d)`, and returns `Vector::ZERO` when `k` is less than zero and `self * eta - normal * (eta * d + k.sqrt())` otherwise.
-- `face_forward()` returns `self` when `reference.dot(incident)` is less than zero and `-self` otherwise.
-- `project_onto()` returns `other * (self.dot(other) / other.dot(other))`.
-- `reject_from()` returns `self - self.project_onto(other)`.
-- `angle_between()` returns `(self.dot(other) / (self.length() * other.length())).clamp(-1, 1).acos()`.
+- [num::Vector::DIM.1] `DIM` is the number of components.
+- [num::Vector::ZERO.1] `ZERO` is the vector whose components are all `Scalar::ZERO`.
+- [num::Vector::Mask.1] `Mask` is the mask with the same number of components.
+- [num::Vector.1] Indexing with `i` gives component `i`.
+- [num::Vector.2] Indexing panics when the index is not less than `DIM`.
+- [num::Vector.3] `+`, `-`, `*`, `/` and `%` between two vectors are component-wise and apply the scalar operator of the same name.
+- [num::Vector.4] `*`, `/` and `%` between a vector and a scalar apply the scalar operator to each component, with the scalar as the right operand.
+- [num::Vector.5] Each assigning operator leaves the left operand with the value the matching non-assigning operator returns.
+- [num::Vector::from_fn.1] `from_fn()` returns the vector whose component `i` is `f(i)`.
+- [num::Vector::from_fn.2] `from_fn()` calls `f` once for each component, in increasing component order.
+- [num::Vector::map.1] `map()` returns the vector whose component `i` is `f` applied to component `i` of `self`.
+- [num::Vector::zip.1] `zip()` returns the vector whose component `i` is `f` applied to component `i` of `self` and component `i` of `other`.
+- [num::Vector::fold.1] `fold()` starts with `init` and replaces it with `f` applied to it and each component in turn, in increasing component order, and returns the final value.
+- [num::Vector::compare.1] `compare()` returns the mask whose component `i` is `f` applied to component `i` of `self` and component `i` of `other`.
+- [num::Vector::select.1] `select()` returns the vector whose component `i` is component `i` of `a` where component `i` of `mask` is `true`, and component `i` of `b` otherwise.
+- [num::Vector::splat.1] `splat()` returns the vector whose components are all `n`.
+- [num::Vector::dot.1] `dot()` returns the sum of the products of the matching components of `self` and `other`.
+- [num::Vector::length_squared.1] `length_squared()` returns `self.dot(self)`.
+- [num::Vector::distance_squared.1] `distance_squared()` returns `(self - other).length_squared()`.
+- [num::Vector::min_element.1] `min_element()` returns the smallest component.
+- [num::Vector::max_element.1] `max_element()` returns the largest component.
+- [num::Vector::element_sum.1] `element_sum()` returns the sum of the components.
+- [num::Vector::element_product.1] `element_product()` returns the product of the components.
+- [num::Vector.6] `eq_mask()`, `ne_mask()`, `lt_mask()`, `le_mask()`, `gt_mask()` and `ge_mask()` return `compare()` with the operators `==`, `!=`, `<`, `<=`, `>` and `>=`.
+- [num::Vector.7] `min()`, `max()`, `clamp()`, `abs()`, `sign()`, `copysign()`, `step()`, `smoothstep()`, `saturate()`, `floor()`, `ceil()`, `round()`, `round_even()`, `trunc()`, `fract()`, `modulo()`, `sqrt()`, `inverse_sqrt()`, `recip()`, `powf()`, `exp()`, `exp2()`, `exp_m1()`, `ln()`, `log2()`, `sin()`, `cos()`, `tan()`, `asin()`, `acos()`, `atan()`, `atan2()`, `sinh()`, `cosh()`, `tanh()`, `asinh()`, `acosh()`, `atanh()`, `to_radians()`, `to_degrees()` and `mul_add()` are component-wise and apply the `Scalar`, `Signed` or `Float` method of the same name.
+- [num::Vector::mix.1] `mix()` applies `Float::mix()` to each pair of matching components, with the same `t` for every component.
+- [num::Vector::is_nan.1] `is_nan()` returns the mask whose component `i` is `Float::is_nan()` applied to component `i`.
+- [num::Vector::is_finite.1] `is_finite()` returns the mask whose component `i` is `Float::is_finite()` applied to component `i`.
+- [num::Vector::length.1] `length()` returns `self.length_squared().sqrt()`.
+- [num::Vector::distance.1] `distance()` returns `(self - other).length()`.
+- [num::Vector::normalize.1] `normalize()` returns `self / self.length()`.
+- [num::Vector::normalize.2] `normalize()` does not panic for a vector of length zero.
+- [num::Vector::try_normalize.1] `try_normalize()` returns `None` when `self.length()` is zero or not finite, and `Some(self.normalize())` otherwise.
+- [num::Vector::reflect.1] `reflect()` returns `self - normal * (2 * normal.dot(self))`.
+- [num::Vector::refract.1] `refract()` computes `d = normal.dot(self)` and `k = 1 - eta * eta * (1 - d * d)`, and returns `Vector::ZERO` when `k` is less than zero and `self * eta - normal * (eta * d + k.sqrt())` otherwise.
+- [num::Vector::face_forward.1] `face_forward()` returns `self` when `reference.dot(incident)` is less than zero and `-self` otherwise.
+- [num::Vector::project_onto.1] `project_onto()` returns `other * (self.dot(other) / other.dot(other))`.
+- [num::Vector::reject_from.1] `reject_from()` returns `self - self.project_onto(other)`.
+- [num::Vector::angle_between.1] `angle_between()` returns `(self.dot(other) / (self.length() * other.length())).clamp(-1, 1).acos()`.
 
 ### `Vec2`
 
-- `Vec2<T>` implements `Vector` for every `T` that implements `Scalar`, with `T` as its `Scalar` and `Vec2<bool>` as its `Mask`.
-- `Vec2<T>` stores `x` followed by `y`, with the layout of a C struct.
-- `Vec2<T>` has the assigning forms of `*`, `/` and `%` with a `T` as the right operand.
-- `Vec2::X` is the vector `(1, 0)` and `Vec2::Y` is the vector `(0, 1)`.
-- `-` applied to a single `Vec2<T>` negates each component, for every `T` that implements `Signed`.
+- [num::Vec2.1] `Vec2<T>` implements `Vector` for every `T` that implements `Scalar`, with `T` as its `Scalar` and `Vec2<bool>` as its `Mask`.
+- [num::Vec2.2] `Vec2<T>` stores `x` followed by `y`, with the layout of a C struct.
+- [num::Vec2.3] `Vec2<T>` has the assigning forms of `*`, `/` and `%` with a `T` as the right operand.
+- [num::Vec2::X.1] `Vec2::X` is the vector `(1, 0)`.
+- [num::Vec2::Y.1] `Vec2::Y` is the vector `(0, 1)`.
+- [num::Vec2.4] `-` applied to a single `Vec2<T>` negates each component, for every `T` that implements `Signed`.
 
 ### `Matrix`
 
-- A matrix has as many columns as rows.
-- `IDENTITY` is the matrix with `Scalar::ONE` on the diagonal and `Scalar::ZERO` everywhere else.
-- `*` between two matrices is the matrix product.
-- `*` between a matrix and a vector treats the vector as a column and returns the product.
-- `+` and `-` between two matrices apply the vector operator of the same name to each pair of matching columns.
-- `*`, `/` and `%` between a matrix and a scalar apply the vector operator of the same name to each column, with the scalar as the right operand.
-- Each assigning operator leaves the left operand with the value the matching non-assigning operator returns.
-- Indexing with `i` gives column `i`.
-- Indexing panics when the index is not less than the number of columns.
-- `from_fn()` returns the matrix whose column `i` is `f(i)`.
-- `from_fn()` calls `f` once for each column, in increasing column order.
-- `column()` returns column `n`.
-- `row()` returns the vector whose component `i` is component `n` of column `i`.
-- `column()` and `row()` panic when `n` is not less than the number of columns.
-- `transpose()` returns the matrix with rows and columns exchanged.
-- `determinant()` returns the determinant.
-- `inverse()` returns `None` when `determinant()` is zero or not finite, and the inverse otherwise.
-- `inverse()` compares the determinant with zero exactly, without a tolerance.
-- `from_diagonal()` returns the matrix whose column `i` has component `i` of `d` as its component `i` and `Scalar::ZERO` as every other component.
-- `diagonal()` returns the vector whose component `i` is component `i` of column `i`.
-- `trace()` returns the sum of the components of `diagonal()`.
-- `mul_elements()` returns the matrix in which each component is the product of the components of `self` and `other` at the same column and row.
-- `outer()` returns the matrix whose column `i` is `column` multiplied by component `i` of `row`.
+- [num::Matrix.1] A matrix has as many columns as rows.
+- [num::Matrix::IDENTITY.1] `IDENTITY` is the matrix with `Scalar::ONE` on the diagonal and `Scalar::ZERO` everywhere else.
+- [num::Matrix.2] `*` between two matrices is the matrix product.
+- [num::Matrix.3] `*` between a matrix and a vector treats the vector as a column and returns the product.
+- [num::Matrix.4] `+` and `-` between two matrices apply the vector operator of the same name to each pair of matching columns.
+- [num::Matrix.5] `*`, `/` and `%` between a matrix and a scalar apply the vector operator of the same name to each column, with the scalar as the right operand.
+- [num::Matrix.6] Each assigning operator leaves the left operand with the value the matching non-assigning operator returns.
+- [num::Matrix.7] Indexing with `i` gives column `i`.
+- [num::Matrix.8] Indexing panics when the index is not less than the number of columns.
+- [num::Matrix::from_fn.1] `from_fn()` returns the matrix whose column `i` is `f(i)`.
+- [num::Matrix::from_fn.2] `from_fn()` calls `f` once for each column, in increasing column order.
+- [num::Matrix::column.1] `column()` returns column `n`.
+- [num::Matrix::row.1] `row()` returns the vector whose component `i` is component `n` of column `i`.
+- [num::Matrix::column.2] `column()` panics when `n` is not less than the number of columns.
+- [num::Matrix::row.2] `row()` panics when `n` is not less than the number of columns.
+- [num::Matrix::transpose.1] `transpose()` returns the matrix with rows and columns exchanged.
+- [num::Matrix::determinant.1] `determinant()` returns the determinant.
+- [num::Matrix::inverse.1] `inverse()` returns `None` when `determinant()` is zero or not finite, and the inverse otherwise.
+- [num::Matrix::inverse.2] `inverse()` compares the determinant with zero exactly, without a tolerance.
+- [num::Matrix::inverse.3] `inverse()` does not reject a matrix whose determinant is close to zero; the components of the result can then be very large or inaccurate.
+- [num::Matrix::from_diagonal.1] `from_diagonal()` returns the matrix whose column `i` has component `i` of `d` as its component `i` and `Scalar::ZERO` as every other component.
+- [num::Matrix::diagonal.1] `diagonal()` returns the vector whose component `i` is component `i` of column `i`.
+- [num::Matrix::trace.1] `trace()` returns the sum of the components of `diagonal()`.
+- [num::Matrix::mul_elements.1] `mul_elements()` returns the matrix in which each component is the product of the components of `self` and `other` at the same column and row.
+- [num::Matrix::outer.1] `outer()` returns the matrix whose column `i` is `column` multiplied by component `i` of `row`.
 
 ### `Mat2x2`
 
-- `Mat2x2<T>` implements `Matrix` for every `T` that implements `Scalar`, with `T` as its `Scalar` and `Vec2<T>` as its `Vector`.
-- `Mat2x2<T>` stores column 0 as `x` followed by column 1 as `y`, with the layout of a C struct.
-- `-` applied to a single `Mat2x2<T>` negates each column, for every `T` that implements `Signed`.
-- `from_angle()` returns the matrix with column 0 equal to `(radians.cos(), radians.sin())` and column 1 equal to `(-radians.sin(), radians.cos())`.
+- [num::Mat2x2.1] `Mat2x2<T>` implements `Matrix` for every `T` that implements `Scalar`, with `T` as its `Scalar` and `Vec2<T>` as its `Vector`.
+- [num::Mat2x2.2] `Mat2x2<T>` stores column 0 as `x` followed by column 1 as `y`, with the layout of a C struct.
+- [num::Mat2x2.3] `-` applied to a single `Mat2x2<T>` negates each column, for every `T` that implements `Signed`.
+- [num::Mat2x2::from_angle.1] `from_angle()` returns the matrix with column 0 equal to `(radians.cos(), radians.sin())` and column 1 equal to `(-radians.sin(), radians.cos())`.
 
 ## External Dependencies
 
 none.
+
+## Open Questions
+
+- [num.1], `Scalar`, `Signed`, `Integer`, `Float`: many statements define a method as "the behavior of the primitive's own method" or start with "for a float" or "for an integer"; what must an implementation for a type that is not a primitive satisfy?

@@ -71,3 +71,5 @@ pub trait Float: Signed {
     fn smoothstep(self, lo: Self, hi: Self) -> Self;
     fn saturate(self) -> Self;
 }
+
+// TODO: implement `Float` for `f32` and `f64` in this file.

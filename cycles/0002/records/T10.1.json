@@ -1,0 +1,165 @@
+{
+  "task": "T10",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/vector_basic.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Vector::splat.1",
+        "test": "splat_all_components_equal_n"
+      },
+      {
+        "statement": "num::Vector::splat.1",
+        "test": "splat_zero_f32"
+      },
+      {
+        "statement": "num::Vector::splat.1",
+        "test": "splat_negative_i32"
+      },
+      {
+        "statement": "num::Vector::dot.1",
+        "test": "dot_sum_of_products"
+      },
+      {
+        "statement": "num::Vector::dot.1",
+        "test": "dot_with_zero_vector"
+      },
+      {
+        "statement": "num::Vector::dot.1",
+        "test": "dot_f32"
+      },
+      {
+        "statement": "num::Vector::dot.1",
+        "test": "dot_is_commutative"
+      },
+      {
+        "statement": "num::Vector::length_squared.1",
+        "test": "length_squared_equals_dot_self"
+      },
+      {
+        "statement": "num::Vector::length_squared.1",
+        "test": "length_squared_value"
+      },
+      {
+        "statement": "num::Vector::length_squared.1",
+        "test": "length_squared_zero_vector"
+      },
+      {
+        "statement": "num::Vector::distance_squared.1",
+        "test": "distance_squared_equals_diff_length_squared"
+      },
+      {
+        "statement": "num::Vector::distance_squared.1",
+        "test": "distance_squared_value"
+      },
+      {
+        "statement": "num::Vector::distance_squared.1",
+        "test": "distance_squared_same_point_is_zero"
+      },
+      {
+        "statement": "num::Vector::min_element.1",
+        "test": "min_element_first_smaller"
+      },
+      {
+        "statement": "num::Vector::min_element.1",
+        "test": "min_element_second_smaller"
+      },
+      {
+        "statement": "num::Vector::min_element.1",
+        "test": "min_element_equal_components"
+      },
+      {
+        "statement": "num::Vector::max_element.1",
+        "test": "max_element_first_larger"
+      },
+      {
+        "statement": "num::Vector::max_element.1",
+        "test": "max_element_second_larger"
+      },
+      {
+        "statement": "num::Vector::max_element.1",
+        "test": "max_element_equal_components"
+      },
+      {
+        "statement": "num::Vector::element_sum.1",
+        "test": "element_sum_adds_all_components"
+      },
+      {
+        "statement": "num::Vector::element_sum.1",
+        "test": "element_sum_zero_vector"
+      },
+      {
+        "statement": "num::Vector::element_sum.1",
+        "test": "element_sum_f32"
+      },
+      {
+        "statement": "num::Vector::element_product.1",
+        "test": "element_product_multiplies_all_components"
+      },
+      {
+        "statement": "num::Vector::element_product.1",
+        "test": "element_product_with_zero"
+      },
+      {
+        "statement": "num::Vector::element_product.1",
+        "test": "element_product_one_vector"
+      },
+      {
+        "statement": "num::Vector.6",
+        "test": "eq_mask_matches_compare_eq"
+      },
+      {
+        "statement": "num::Vector.6",
+        "test": "ne_mask_matches_compare_ne"
+      },
+      {
+        "statement": "num::Vector.6",
+        "test": "lt_mask_matches_compare_lt"
+      },
+      {
+        "statement": "num::Vector.6",
+        "test": "le_mask_matches_compare_le"
+      },
+      {
+        "statement": "num::Vector.6",
+        "test": "gt_mask_matches_compare_gt"
+      },
+      {
+        "statement": "num::Vector.6",
+        "test": "ge_mask_matches_compare_ge"
+      }
+    ],
+    "untestable": [],
+    "concerns": [],
+    "acceptance": "cargo test -p num --test vector_basic: FAILED. 0 passed; 31 failed; 0 ignored (all from todo!() panics \u2014 expected with skeleton). cargo test -p num --release --test vector_basic: same. cargo fmt -p num --check: clean (no diff)."
+  },
+  "stdout_tail": "All 31 tests compile and fail only from `todo!()` panics in both profiles. Formatting passes.\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/num/tests/vector_basic.rs\"],\n  \"tests\": [\n    {\"statement\": \"num::Vector::splat.1\", \"test\": \"splat_all_components_equal_n\"},\n    {\"statement\": \"num::Vector::splat.1\", \"test\": \"splat_zero_f32\"},\n    {\"statement\": \"num::Vector::splat.1\", \"test\": \"splat_negative_i32\"},\n    {\"statement\": \"num::Vector::dot.1\", \"test\": \"dot_sum_of_products\"},\n    {\"statement\": \"num::Vector::dot.1\", \"test\": \"dot_with_zero_vector\"},\n    {\"statement\": \"num::Vector::dot.1\", \"test\": \"dot_f32\"},\n    {\"statement\": \"num::Vector::dot.1\", \"test\": \"dot_is_commutative\"},\n    {\"statement\": \"num::Vector::length_squared.1\", \"test\": \"length_squared_equals_dot_self\"},\n    {\"statement\": \"num::Vector::length_squared.1\", \"test\": \"length_squared_value\"},\n    {\"statement\": \"num::Vector::length_squared.1\", \"test\": \"length_squared_zero_vector\"},\n    {\"statement\": \"num::Vector::distance_squared.1\", \"test\": \"distance_squared_equals_diff_length_squared\"},\n    {\"statement\": \"num::Vector::distance_squared.1\", \"test\": \"distance_squared_value\"},\n    {\"statement\": \"num::Vector::distance_squared.1\", \"test\": \"distance_squared_same_point_is_zero\"},\n    {\"statement\": \"num::Vector::min_element.1\", \"test\": \"min_element_first_smaller\"},\n    {\"statement\": \"num::Vector::min_element.1\", \"test\": \"min_element_second_smaller\"},\n    {\"statement\": \"num::Vector::min_element.1\", \"test\": \"min_element_equal_components\"},\n    {\"statement\": \"num::Vector::max_element.1\", \"test\": \"max_element_first_larger\"},\n    {\"statement\": \"num::Vector::max_element.1\", \"test\": \"max_element_second_larger\"},\n    {\"statement\": \"num::Vector::max_element.1\", \"test\": \"max_element_equal_components\"},\n    {\"statement\": \"num::Vector::element_sum.1\", \"test\": \"element_sum_adds_all_components\"},\n    {\"statement\": \"num::Vector::element_sum.1\", \"test\": \"element_sum_zero_vector\"},\n    {\"statement\": \"num::Vector::element_sum.1\", \"test\": \"element_sum_f32\"},\n    {\"statement\": \"num::Vector::element_product.1\", \"test\": \"element_product_multiplies_all_components\"},\n    {\"statement\": \"num::Vector::element_product.1\", \"test\": \"element_product_with_zero\"},\n    {\"statement\": \"num::Vector::element_product.1\", \"test\": \"element_product_one_vector\"},\n    {\"statement\": \"num::Vector.6\", \"test\": \"eq_mask_matches_compare_eq\"},\n    {\"statement\": \"num::Vector.6\", \"test\": \"ne_mask_matches_compare_ne\"},\n    {\"statement\": \"num::Vector.6\", \"test\": \"lt_mask_matches_compare_lt\"},\n    {\"statement\": \"num::Vector.6\", \"test\": \"le_mask_matches_compare_le\"},\n    {\"statement\": \"num::Vector.6\", \"test\": \"gt_mask_matches_compare_gt\"},\n    {\"statement\": \"num::Vector.6\", \"test\": \"ge_mask_matches_compare_ge\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [],\n  \"acceptance\": \"cargo test -p num --test vector_basic: FAILED. 0 passed; 31 failed; 0 ignored (all from todo!() panics \u2014 expected with skeleton). cargo test -p num --release --test vector_basic: same. cargo fmt -p num --check: clean (no diff).\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 7 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/vector_basic.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test vector_basic --no-run",
+      "exit": 0,
+      "output": "n underscore: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat2x2.rs:35:21\n   |\n35 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:57:18\n   |\n57 |     fn add(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:64:18\n   |\n64 |     fn sub(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:71:18\n   |\n71 |     fn mul(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:78:18\n   |\n78 |     fn mul(self, other: Vec2<T>) -> Vec2<T> {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:85:18\n   |\n85 |     fn mul(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:92:18\n   |\n92 |     fn div(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:99:18\n   |\n99 |     fn rem(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:105:30\n    |\n105 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:111:30\n    |\n111 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:117:30\n    |\n117 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:123:30\n    |\n123 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:129:30\n    |\n129 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:135:30\n    |\n135 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:149:21\n    |\n149 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:155:29\n    |\n155 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 408 warnings (232 duplicates) (run `cargo fix --lib -p num` to apply 113 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n  Executable tests/vector_basic.rs (target/debug/build/num/37a80c9feb09dddc/out/vector_basic-37a80c9feb09dddc)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test vector_basic --no-run",
+      "exit": 0,
+      "output": "entional, prefix it with an underscore: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat2x2.rs:35:21\n   |\n35 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:57:18\n   |\n57 |     fn add(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:64:18\n   |\n64 |     fn sub(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:71:18\n   |\n71 |     fn mul(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:78:18\n   |\n78 |     fn mul(self, other: Vec2<T>) -> Vec2<T> {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:85:18\n   |\n85 |     fn mul(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:92:18\n   |\n92 |     fn div(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:99:18\n   |\n99 |     fn rem(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:105:30\n    |\n105 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:111:30\n    |\n111 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:117:30\n    |\n117 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:123:30\n    |\n123 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:129:30\n    |\n129 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:135:30\n    |\n135 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:149:21\n    |\n149 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:155:29\n    |\n155 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 175 warnings (run `cargo fix --lib -p num` to apply 113 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/vector_basic.rs (target/release/build/num/39be3c10c14ab73a/out/vector_basic-39be3c10c14ab73a)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

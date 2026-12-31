@@ -147,7 +147,7 @@ impl Float for f32 {
     }
     #[inline]
     fn fract(self) -> Self {
-        f32::fract(self)
+        self - self.floor()
     }
     #[inline]
     fn modulo(self, other: Self) -> Self {
@@ -371,7 +371,7 @@ impl Float for f64 {
     }
     #[inline]
     fn fract(self) -> Self {
-        f64::fract(self)
+        self - self.floor()
     }
     #[inline]
     fn modulo(self, other: Self) -> Self {

@@ -1,5 +1,5 @@
 use {
-    crate::{Integer, Signed},
+    crate::{Integer, Scalar, Signed},
     std::cmp::Ordering,
 };
 
@@ -76,8 +76,8 @@ impl Float for f32 {
     type Bits = u32;
 
     const HALF: Self = 0.5;
-    const EPSILON: Self = 1.192_092_9e-7;
-    const MIN_POSITIVE: Self = 1.175_494_4e-38;
+    const EPSILON: Self = f32::EPSILON;
+    const MIN_POSITIVE: Self = f32::MIN_POSITIVE;
     const INFINITY: Self = f32::INFINITY;
     const NEG_INFINITY: Self = f32::NEG_INFINITY;
     const NAN: Self = f32::NAN;
@@ -91,196 +91,208 @@ impl Float for f32 {
     const FRAC_1_PI: Self = std::f32::consts::FRAC_1_PI;
     const FRAC_1_SQRT_2: Self = std::f32::consts::FRAC_1_SQRT_2;
 
+    #[inline]
     fn is_nan(self) -> bool {
-        todo!()
+        f32::is_nan(self)
     }
-
+    #[inline]
     fn is_infinite(self) -> bool {
-        todo!()
+        f32::is_infinite(self)
     }
-
+    #[inline]
     fn is_finite(self) -> bool {
-        todo!()
+        f32::is_finite(self)
     }
-
+    #[inline]
     fn to_bits(self) -> Self::Bits {
-        todo!()
+        f32::to_bits(self)
     }
-
+    #[inline]
     fn from_bits(n: Self::Bits) -> Self {
-        todo!()
+        f32::from_bits(n)
     }
-
+    #[inline]
     fn total_cmp(&self, other: &Self) -> Ordering {
-        todo!()
+        f32::total_cmp(self, other)
     }
-
+    #[inline]
     fn floor(self) -> Self {
-        todo!()
+        f32::floor(self)
     }
-
+    #[inline]
     fn ceil(self) -> Self {
-        todo!()
+        f32::ceil(self)
     }
-
+    #[inline]
     fn round(self) -> Self {
-        todo!()
+        f32::round(self)
     }
-
+    #[inline]
     fn round_even(self) -> Self {
-        todo!()
+        let f = self.floor();
+        let diff = self - f;
+        if diff < Self::HALF {
+            f
+        } else if diff > Self::HALF {
+            f + Self::ONE
+        } else if (f % Self::TWO) == Self::ZERO {
+            f
+        } else {
+            f + Self::ONE
+        }
     }
-
+    #[inline]
     fn trunc(self) -> Self {
-        todo!()
+        f32::trunc(self)
     }
-
+    #[inline]
     fn fract(self) -> Self {
-        todo!()
+        f32::fract(self)
     }
-
+    #[inline]
     fn modulo(self, other: Self) -> Self {
-        todo!()
+        self - other * (self / other).floor()
     }
-
+    #[inline]
     fn sqrt(self) -> Self {
-        todo!()
+        f32::sqrt(self)
     }
-
+    #[inline]
     fn inverse_sqrt(self) -> Self {
-        todo!()
+        Self::ONE / f32::sqrt(self)
     }
-
+    #[inline]
     fn cbrt(self) -> Self {
-        todo!()
+        f32::cbrt(self)
     }
-
+    #[inline]
     fn recip(self) -> Self {
-        todo!()
+        f32::recip(self)
     }
-
+    #[inline]
     fn powi(self, n: i32) -> Self {
-        todo!()
+        f32::powi(self, n)
     }
-
+    #[inline]
     fn powf(self, other: Self) -> Self {
-        todo!()
+        f32::powf(self, other)
     }
-
+    #[inline]
     fn exp(self) -> Self {
-        todo!()
+        f32::exp(self)
     }
-
+    #[inline]
     fn exp2(self) -> Self {
-        todo!()
+        f32::exp2(self)
     }
-
+    #[inline]
     fn exp_m1(self) -> Self {
-        todo!()
+        f32::exp_m1(self)
     }
-
+    #[inline]
     fn ln(self) -> Self {
-        todo!()
+        f32::ln(self)
     }
-
+    #[inline]
     fn log2(self) -> Self {
-        todo!()
+        f32::log2(self)
     }
-
+    #[inline]
     fn log10(self) -> Self {
-        todo!()
+        f32::log10(self)
     }
-
+    #[inline]
     fn ln_1p(self) -> Self {
-        todo!()
+        f32::ln_1p(self)
     }
-
+    #[inline]
     fn sin(self) -> Self {
-        todo!()
+        f32::sin(self)
     }
-
+    #[inline]
     fn cos(self) -> Self {
-        todo!()
+        f32::cos(self)
     }
-
+    #[inline]
     fn tan(self) -> Self {
-        todo!()
+        f32::tan(self)
     }
-
+    #[inline]
     fn asin(self) -> Self {
-        todo!()
+        f32::asin(self)
     }
-
+    #[inline]
     fn acos(self) -> Self {
-        todo!()
+        f32::acos(self)
     }
-
+    #[inline]
     fn atan(self) -> Self {
-        todo!()
+        f32::atan(self)
     }
-
+    #[inline]
     fn atan2(self, other: Self) -> Self {
-        todo!()
+        f32::atan2(self, other)
     }
-
+    #[inline]
     fn sin_cos(self) -> (Self, Self) {
-        todo!()
+        f32::sin_cos(self)
     }
-
+    #[inline]
     fn sinh(self) -> Self {
-        todo!()
+        f32::sinh(self)
     }
-
+    #[inline]
     fn cosh(self) -> Self {
-        todo!()
+        f32::cosh(self)
     }
-
+    #[inline]
     fn tanh(self) -> Self {
-        todo!()
+        f32::tanh(self)
     }
-
+    #[inline]
     fn asinh(self) -> Self {
-        todo!()
+        f32::asinh(self)
     }
-
+    #[inline]
     fn acosh(self) -> Self {
-        todo!()
+        f32::acosh(self)
     }
-
+    #[inline]
     fn atanh(self) -> Self {
-        todo!()
+        f32::atanh(self)
     }
-
+    #[inline]
     fn to_radians(self) -> Self {
-        todo!()
+        f32::to_radians(self)
     }
-
+    #[inline]
     fn to_degrees(self) -> Self {
-        todo!()
+        f32::to_degrees(self)
     }
-
+    #[inline]
     fn mul_add(self, a: Self, b: Self) -> Self {
-        todo!()
+        f32::mul_add(self, a, b)
     }
-
+    #[inline]
     fn hypot(self, other: Self) -> Self {
-        todo!()
+        f32::hypot(self, other)
     }
-
+    #[inline]
     fn mix(self, other: Self, t: Self) -> Self {
-        todo!()
+        self + (other - self) * t
     }
-
+    #[inline]
     fn step(self, edge: Self) -> Self {
-        todo!()
+        if self < edge { Self::ZERO } else { Self::ONE }
     }
-
+    #[inline]
     fn smoothstep(self, lo: Self, hi: Self) -> Self {
-        todo!()
+        let t = ((self - lo) / (hi - lo)).clamp(Self::ZERO, Self::ONE);
+        t * t * ((Self::ONE + Self::TWO) - Self::TWO * t)
     }
-
+    #[inline]
     fn saturate(self) -> Self {
-        todo!()
+        self.clamp(Self::ZERO, Self::ONE)
     }
 }
 
@@ -288,8 +300,8 @@ impl Float for f64 {
     type Bits = u64;
 
     const HALF: Self = 0.5;
-    const EPSILON: Self = 2.220446049250313e-16;
-    const MIN_POSITIVE: Self = 2.2250738585072014e-308;
+    const EPSILON: Self = f64::EPSILON;
+    const MIN_POSITIVE: Self = f64::MIN_POSITIVE;
     const INFINITY: Self = f64::INFINITY;
     const NEG_INFINITY: Self = f64::NEG_INFINITY;
     const NAN: Self = f64::NAN;
@@ -303,195 +315,207 @@ impl Float for f64 {
     const FRAC_1_PI: Self = std::f64::consts::FRAC_1_PI;
     const FRAC_1_SQRT_2: Self = std::f64::consts::FRAC_1_SQRT_2;
 
+    #[inline]
     fn is_nan(self) -> bool {
-        todo!()
+        f64::is_nan(self)
     }
-
+    #[inline]
     fn is_infinite(self) -> bool {
-        todo!()
+        f64::is_infinite(self)
     }
-
+    #[inline]
     fn is_finite(self) -> bool {
-        todo!()
+        f64::is_finite(self)
     }
-
+    #[inline]
     fn to_bits(self) -> Self::Bits {
-        todo!()
+        f64::to_bits(self)
     }
-
+    #[inline]
     fn from_bits(n: Self::Bits) -> Self {
-        todo!()
+        f64::from_bits(n)
     }
-
+    #[inline]
     fn total_cmp(&self, other: &Self) -> Ordering {
-        todo!()
+        f64::total_cmp(self, other)
     }
-
+    #[inline]
     fn floor(self) -> Self {
-        todo!()
+        f64::floor(self)
     }
-
+    #[inline]
     fn ceil(self) -> Self {
-        todo!()
+        f64::ceil(self)
     }
-
+    #[inline]
     fn round(self) -> Self {
-        todo!()
+        f64::round(self)
     }
-
+    #[inline]
     fn round_even(self) -> Self {
-        todo!()
+        let f = self.floor();
+        let diff = self - f;
+        if diff < Self::HALF {
+            f
+        } else if diff > Self::HALF {
+            f + Self::ONE
+        } else if (f % Self::TWO) == Self::ZERO {
+            f
+        } else {
+            f + Self::ONE
+        }
     }
-
+    #[inline]
     fn trunc(self) -> Self {
-        todo!()
+        f64::trunc(self)
     }
-
+    #[inline]
     fn fract(self) -> Self {
-        todo!()
+        f64::fract(self)
     }
-
+    #[inline]
     fn modulo(self, other: Self) -> Self {
-        todo!()
+        self - other * (self / other).floor()
     }
-
+    #[inline]
     fn sqrt(self) -> Self {
-        todo!()
+        f64::sqrt(self)
     }
-
+    #[inline]
     fn inverse_sqrt(self) -> Self {
-        todo!()
+        Self::ONE / f64::sqrt(self)
     }
-
+    #[inline]
     fn cbrt(self) -> Self {
-        todo!()
+        f64::cbrt(self)
     }
-
+    #[inline]
     fn recip(self) -> Self {
-        todo!()
+        f64::recip(self)
     }
-
+    #[inline]
     fn powi(self, n: i32) -> Self {
-        todo!()
+        f64::powi(self, n)
     }
-
+    #[inline]
     fn powf(self, other: Self) -> Self {
-        todo!()
+        f64::powf(self, other)
     }
-
+    #[inline]
     fn exp(self) -> Self {
-        todo!()
+        f64::exp(self)
     }
-
+    #[inline]
     fn exp2(self) -> Self {
-        todo!()
+        f64::exp2(self)
     }
-
+    #[inline]
     fn exp_m1(self) -> Self {
-        todo!()
+        f64::exp_m1(self)
     }
-
+    #[inline]
     fn ln(self) -> Self {
-        todo!()
+        f64::ln(self)
     }
-
+    #[inline]
     fn log2(self) -> Self {
-        todo!()
+        f64::log2(self)
     }
-
+    #[inline]
     fn log10(self) -> Self {
-        todo!()
+        f64::log10(self)
     }
-
+    #[inline]
     fn ln_1p(self) -> Self {
-        todo!()
+        f64::ln_1p(self)
     }
-
+    #[inline]
     fn sin(self) -> Self {
-        todo!()
+        f64::sin(self)
     }
-
+    #[inline]
     fn cos(self) -> Self {
-        todo!()
+        f64::cos(self)
     }
-
+    #[inline]
     fn tan(self) -> Self {
-        todo!()
+        f64::tan(self)
     }
-
+    #[inline]
     fn asin(self) -> Self {
-        todo!()
+        f64::asin(self)
     }
-
+    #[inline]
     fn acos(self) -> Self {
-        todo!()
+        f64::acos(self)
     }
-
+    #[inline]
     fn atan(self) -> Self {
-        todo!()
+        f64::atan(self)
     }
-
+    #[inline]
     fn atan2(self, other: Self) -> Self {
-        todo!()
+        f64::atan2(self, other)
     }
-
+    #[inline]
     fn sin_cos(self) -> (Self, Self) {
-        todo!()
+        f64::sin_cos(self)
     }
-
+    #[inline]
     fn sinh(self) -> Self {
-        todo!()
+        f64::sinh(self)
     }
-
+    #[inline]
     fn cosh(self) -> Self {
-        todo!()
+        f64::cosh(self)
     }
-
+    #[inline]
     fn tanh(self) -> Self {
-        todo!()
+        f64::tanh(self)
     }
-
+    #[inline]
     fn asinh(self) -> Self {
-        todo!()
+        f64::asinh(self)
     }
-
+    #[inline]
     fn acosh(self) -> Self {
-        todo!()
+        f64::acosh(self)
     }
-
+    #[inline]
     fn atanh(self) -> Self {
-        todo!()
+        f64::atanh(self)
     }
-
+    #[inline]
     fn to_radians(self) -> Self {
-        todo!()
+        f64::to_radians(self)
     }
-
+    #[inline]
     fn to_degrees(self) -> Self {
-        todo!()
+        f64::to_degrees(self)
     }
-
+    #[inline]
     fn mul_add(self, a: Self, b: Self) -> Self {
-        todo!()
+        f64::mul_add(self, a, b)
     }
-
+    #[inline]
     fn hypot(self, other: Self) -> Self {
-        todo!()
+        f64::hypot(self, other)
     }
-
+    #[inline]
     fn mix(self, other: Self, t: Self) -> Self {
-        todo!()
+        self + (other - self) * t
     }
-
+    #[inline]
     fn step(self, edge: Self) -> Self {
-        todo!()
+        if self < edge { Self::ZERO } else { Self::ONE }
     }
-
+    #[inline]
     fn smoothstep(self, lo: Self, hi: Self) -> Self {
-        todo!()
+        let t = ((self - lo) / (hi - lo)).clamp(Self::ZERO, Self::ONE);
+        t * t * ((Self::ONE + Self::TWO) - Self::TWO * t)
     }
-
+    #[inline]
     fn saturate(self) -> Self {
-        todo!()
+        self.clamp(Self::ZERO, Self::ONE)
     }
 }

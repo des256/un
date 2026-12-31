@@ -148,8 +148,8 @@ fn vec2_trunc_componentwise() {
 fn vec2_fract_componentwise() {
     let v: Vec2<f32> = Vec2 { x: 1.75, y: -2.25 };
     let r = v.fract();
-    assert_eq!(r.x, f32::fract(v.x));
-    assert_eq!(r.y, f32::fract(v.y));
+    assert_eq!(r.x, <f32 as Float>::fract(v.x));
+    assert_eq!(r.y, <f32 as Float>::fract(v.y));
 }
 
 // [num::Vector.7]

@@ -1,0 +1,153 @@
+{
+  "task": "T13",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/mat2x2.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Mat2x2.1",
+        "test": "mat2x2_implements_matrix_for_scalar"
+      },
+      {
+        "statement": "num::Mat2x2.1",
+        "test": "mat2x2_associated_types"
+      },
+      {
+        "statement": "num::Mat2x2.2",
+        "test": "mat2x2_field_x_is_column_0"
+      },
+      {
+        "statement": "num::Mat2x2.2",
+        "test": "mat2x2_field_y_is_column_1"
+      },
+      {
+        "statement": "num::Matrix.1",
+        "test": "matrix_columns_equal_rows"
+      },
+      {
+        "statement": "num::Matrix::IDENTITY.1",
+        "test": "identity_diagonal_one_rest_zero_f32"
+      },
+      {
+        "statement": "num::Matrix::IDENTITY.1",
+        "test": "identity_diagonal_one_rest_zero_i32"
+      },
+      {
+        "statement": "num::Matrix::from_fn.1",
+        "test": "from_fn_column_i_is_f_of_i"
+      },
+      {
+        "statement": "num::Matrix::from_fn.2",
+        "test": "from_fn_calls_in_order"
+      },
+      {
+        "statement": "num::Matrix::column.1",
+        "test": "column_returns_correct_column"
+      },
+      {
+        "statement": "num::Matrix::column.2",
+        "test": "column_panics_out_of_bounds"
+      },
+      {
+        "statement": "num::Matrix::transpose.1",
+        "test": "transpose_swaps_rows_and_columns"
+      },
+      {
+        "statement": "num::Matrix::transpose.1",
+        "test": "transpose_twice_is_identity"
+      },
+      {
+        "statement": "num::Matrix::determinant.1",
+        "test": "determinant_identity_is_one"
+      },
+      {
+        "statement": "num::Matrix::determinant.1",
+        "test": "determinant_known_value"
+      },
+      {
+        "statement": "num::Matrix::determinant.1",
+        "test": "determinant_singular_is_zero"
+      },
+      {
+        "statement": "num::Matrix::inverse.1",
+        "test": "inverse_some_for_invertible"
+      },
+      {
+        "statement": "num::Matrix::inverse.1",
+        "test": "inverse_product_is_identity"
+      },
+      {
+        "statement": "num::Matrix::inverse.1",
+        "test": "inverse_none_for_zero_determinant"
+      },
+      {
+        "statement": "num::Matrix::inverse.1",
+        "test": "inverse_none_for_nan_determinant"
+      },
+      {
+        "statement": "num::Matrix::inverse.1",
+        "test": "inverse_none_for_infinite_determinant"
+      },
+      {
+        "statement": "num::Matrix::inverse.2",
+        "test": "inverse_exact_zero_returns_none"
+      },
+      {
+        "statement": "num::Matrix::inverse.3",
+        "test": "inverse_near_zero_det_not_rejected"
+      },
+      {
+        "statement": "num::Mat2x2::from_angle.1",
+        "test": "from_angle_zero"
+      },
+      {
+        "statement": "num::Mat2x2::from_angle.1",
+        "test": "from_angle_pi_over_2"
+      },
+      {
+        "statement": "num::Mat2x2::from_angle.1",
+        "test": "from_angle_pi_over_4"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "interface",
+        "statements": [
+          "num::Mat2x2.2"
+        ],
+        "note": "The claim 'with the layout of a C struct' (i.e. #[repr(C)]) cannot be verified at the value level without unsafe pointer arithmetic. The tests only verify the semantic field order (x == column 0, y == column 1); byte-level layout is left unchecked because unsafe is not explicitly permitted by the task principles."
+      }
+    ],
+    "acceptance": "cargo test -p num --test mat2x2: 3 passed; 23 failed (all todo!() panics) in both debug and release. cargo fmt -p num --check: clean (exit 0)."
+  },
+  "stdout_tail": "All three acceptance commands behave as expected. Now the final JSON:\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/num/tests/mat2x2.rs\"],\n  \"tests\": [\n    {\"statement\": \"num::Mat2x2.1\", \"test\": \"mat2x2_implements_matrix_for_scalar\"},\n    {\"statement\": \"num::Mat2x2.1\", \"test\": \"mat2x2_associated_types\"},\n    {\"statement\": \"num::Mat2x2.2\", \"test\": \"mat2x2_field_x_is_column_0\"},\n    {\"statement\": \"num::Mat2x2.2\", \"test\": \"mat2x2_field_y_is_column_1\"},\n    {\"statement\": \"num::Matrix.1\", \"test\": \"matrix_columns_equal_rows\"},\n    {\"statement\": \"num::Matrix::IDENTITY.1\", \"test\": \"identity_diagonal_one_rest_zero_f32\"},\n    {\"statement\": \"num::Matrix::IDENTITY.1\", \"test\": \"identity_diagonal_one_rest_zero_i32\"},\n    {\"statement\": \"num::Matrix::from_fn.1\", \"test\": \"from_fn_column_i_is_f_of_i\"},\n    {\"statement\": \"num::Matrix::from_fn.2\", \"test\": \"from_fn_calls_in_order\"},\n    {\"statement\": \"num::Matrix::column.1\", \"test\": \"column_returns_correct_column\"},\n    {\"statement\": \"num::Matrix::column.2\", \"test\": \"column_panics_out_of_bounds\"},\n    {\"statement\": \"num::Matrix::transpose.1\", \"test\": \"transpose_swaps_rows_and_columns\"},\n    {\"statement\": \"num::Matrix::transpose.1\", \"test\": \"transpose_twice_is_identity\"},\n    {\"statement\": \"num::Matrix::determinant.1\", \"test\": \"determinant_identity_is_one\"},\n    {\"statement\": \"num::Matrix::determinant.1\", \"test\": \"determinant_known_value\"},\n    {\"statement\": \"num::Matrix::determinant.1\", \"test\": \"determinant_singular_is_zero\"},\n    {\"statement\": \"num::Matrix::inverse.1\", \"test\": \"inverse_some_for_invertible\"},\n    {\"statement\": \"num::Matrix::inverse.1\", \"test\": \"inverse_product_is_identity\"},\n    {\"statement\": \"num::Matrix::inverse.1\", \"test\": \"inverse_none_for_zero_determinant\"},\n    {\"statement\": \"num::Matrix::inverse.1\", \"test\": \"inverse_none_for_nan_determinant\"},\n    {\"statement\": \"num::Matrix::inverse.1\", \"test\": \"inverse_none_for_infinite_determinant\"},\n    {\"statement\": \"num::Matrix::inverse.2\", \"test\": \"inverse_exact_zero_returns_none\"},\n    {\"statement\": \"num::Matrix::inverse.3\", \"test\": \"inverse_near_zero_det_not_rejected\"},\n    {\"statement\": \"num::Mat2x2::from_angle.1\", \"test\": \"from_angle_zero\"},\n    {\"statement\": \"num::Mat2x2::from_angle.1\", \"test\": \"from_angle_pi_over_2\"},\n    {\"statement\": \"num::Mat2x2::from_angle.1\", \"test\": \"from_angle_pi_over_4\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"interface\",\n      \"statements\": [\"num::Mat2x2.2\"],\n      \"note\": \"The claim 'with the layout of a C struct' (i.e. #[repr(C)]) cannot be verified at the value level without unsafe pointer arithmetic. The tests only verify the semantic field order (x == column 0, y == column 1); byte-level layout is left unchecked because unsafe is not explicitly permitted by the task principles.\"\n    }\n  ],\n  \"acceptance\": \"cargo test -p num --test mat2x2: 3 passed; 23 failed (all todo!() panics) in both debug and release. cargo fmt -p num --check: clean (exit 0).\"\n}\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 7 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/mat2x2.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test mat2x2 --no-run",
+      "exit": 0,
+      "output": "-> crates/num/src/mat2x2.rs:57:18\n   |\n57 |     fn add(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:64:18\n   |\n64 |     fn sub(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:71:18\n   |\n71 |     fn mul(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:78:18\n   |\n78 |     fn mul(self, other: Vec2<T>) -> Vec2<T> {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:85:18\n   |\n85 |     fn mul(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:92:18\n   |\n92 |     fn div(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:99:18\n   |\n99 |     fn rem(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:105:30\n    |\n105 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:111:30\n    |\n111 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:117:30\n    |\n117 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:123:30\n    |\n123 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:129:30\n    |\n129 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:135:30\n    |\n135 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:149:21\n    |\n149 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:155:29\n    |\n155 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 408 warnings (232 duplicates) (run `cargo fix --lib -p num` to apply 113 suggestions)\nwarning: unused import: `Float`\n --> crates/num/tests/mat2x2.rs:1:11\n  |\n1 | use num::{Float, Mat2x2, Matrix, Scalar, Vec2, Vector};\n  |           ^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `num` (test \"mat2x2\") generated 1 warning\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/mat2x2.rs (target/debug/build/num/1e26b8da0a22b914/out/mat2x2-1e26b8da0a22b914)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test mat2x2 --no-run",
+      "exit": 0,
+      "output": "used variable: `other`\n  --> crates/num/src/mat2x2.rs:57:18\n   |\n57 |     fn add(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:64:18\n   |\n64 |     fn sub(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:71:18\n   |\n71 |     fn mul(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:78:18\n   |\n78 |     fn mul(self, other: Vec2<T>) -> Vec2<T> {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:85:18\n   |\n85 |     fn mul(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:92:18\n   |\n92 |     fn div(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:99:18\n   |\n99 |     fn rem(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:105:30\n    |\n105 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:111:30\n    |\n111 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:117:30\n    |\n117 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:123:30\n    |\n123 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:129:30\n    |\n129 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:135:30\n    |\n135 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:149:21\n    |\n149 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:155:29\n    |\n155 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 175 warnings (run `cargo fix --lib -p num` to apply 113 suggestions)\nwarning: unused import: `Float`\n --> crates/num/tests/mat2x2.rs:1:11\n  |\n1 | use num::{Float, Mat2x2, Matrix, Scalar, Vec2, Vector};\n  |           ^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `num` (test \"mat2x2\") generated 1 warning\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/mat2x2.rs (target/release/build/num/d481e8bf2a72e726/out/mat2x2-d481e8bf2a72e726)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

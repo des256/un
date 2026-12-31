@@ -1,0 +1,109 @@
+{
+  "task": "T2",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/scalar.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Scalar.1",
+        "test": "all_primitives_implement_scalar"
+      },
+      {
+        "statement": "num::Scalar::ZERO.1",
+        "test": "zero_is_zero"
+      },
+      {
+        "statement": "num::Scalar::ONE.1",
+        "test": "one_is_one"
+      },
+      {
+        "statement": "num::Scalar::TWO.1",
+        "test": "two_is_two"
+      },
+      {
+        "statement": "num::Scalar::MIN.1",
+        "test": "min_const_is_smallest_finite"
+      },
+      {
+        "statement": "num::Scalar::MAX.1",
+        "test": "max_const_is_largest_finite"
+      },
+      {
+        "statement": "num::Scalar::min.1",
+        "test": "min_returns_smaller"
+      },
+      {
+        "statement": "num::Scalar::max.1",
+        "test": "max_returns_larger"
+      },
+      {
+        "statement": "num::Scalar::min.2",
+        "test": "min_nan_f32_returns_other"
+      },
+      {
+        "statement": "num::Scalar::min.2",
+        "test": "min_nan_f64_returns_other"
+      },
+      {
+        "statement": "num::Scalar::max.2",
+        "test": "max_nan_f32_returns_other"
+      },
+      {
+        "statement": "num::Scalar::max.2",
+        "test": "max_nan_f64_returns_other"
+      },
+      {
+        "statement": "num::Scalar::clamp.1",
+        "test": "clamp_returns_max_lo_min_hi"
+      },
+      {
+        "statement": "num::Scalar::clamp.2",
+        "test": "clamp_no_panic_when_lo_gt_hi"
+      },
+      {
+        "statement": "num.2",
+        "test": "operators_behave_as_primitive_operators"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "other",
+        "statements": [
+          "num::Scalar.1"
+        ],
+        "note": "all_primitives_implement_scalar has no runtime assertions; it is a compile-time check that fails to compile when any primitive lacks the Scalar impl. It always passes as a runtime test."
+      }
+    ],
+    "acceptance": "cargo test -p num --test scalar: FAILED. 7 passed; 8 failed (all 8 are todo!() on min/max/clamp method bodies). cargo test -p num --release --test scalar: same result. cargo fmt -p num --check: clean (no output, exit 0)."
+  },
+  "stdout_tail": "Both profiles: 7 pass / 8 fail (all failures are `todo!()`). Format check passes (no output). The tests are correct. Let me produce the final result.\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/num/tests/scalar.rs\"],\n  \"tests\": [\n    {\"statement\": \"num::Scalar.1\",        \"test\": \"all_primitives_implement_scalar\"},\n    {\"statement\": \"num::Scalar::ZERO.1\",  \"test\": \"zero_is_zero\"},\n    {\"statement\": \"num::Scalar::ONE.1\",   \"test\": \"one_is_one\"},\n    {\"statement\": \"num::Scalar::TWO.1\",   \"test\": \"two_is_two\"},\n    {\"statement\": \"num::Scalar::MIN.1\",   \"test\": \"min_const_is_smallest_finite\"},\n    {\"statement\": \"num::Scalar::MAX.1\",   \"test\": \"max_const_is_largest_finite\"},\n    {\"statement\": \"num::Scalar::min.1\",   \"test\": \"min_returns_smaller\"},\n    {\"statement\": \"num::Scalar::max.1\",   \"test\": \"max_returns_larger\"},\n    {\"statement\": \"num::Scalar::min.2\",   \"test\": \"min_nan_f32_returns_other\"},\n    {\"statement\": \"num::Scalar::min.2\",   \"test\": \"min_nan_f64_returns_other\"},\n    {\"statement\": \"num::Scalar::max.2\",   \"test\": \"max_nan_f32_returns_other\"},\n    {\"statement\": \"num::Scalar::max.2\",   \"test\": \"max_nan_f64_returns_other\"},\n    {\"statement\": \"num::Scalar::clamp.1\", \"test\": \"clamp_returns_max_lo_min_hi\"},\n    {\"statement\": \"num::Scalar::clamp.2\", \"test\": \"clamp_no_panic_when_lo_gt_hi\"},\n    {\"statement\": \"num.2\",                \"test\": \"operators_behave_as_primitive_operators\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"other\",\n      \"statements\": [\"num::Scalar.1\"],\n      \"note\": \"all_primitives_implement_scalar has no runtime assertions; it is a compile-time check that fails to compile when any primitive lacks the Scalar impl. It always passes as a runtime test.\"\n    }\n  ],\n  \"acceptance\": \"cargo test -p num --test scalar: FAILED. 7 passed; 8 failed (all 8 are todo!() on min/max/clamp method bodies). cargo test -p num --release --test scalar: same result. cargo fmt -p num --check: clean (no output, exit 0).\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 7 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/scalar.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test scalar --no-run",
+      "exit": 0,
+      "output": "ix it with an underscore: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat2x2.rs:35:21\n   |\n35 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:57:18\n   |\n57 |     fn add(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:64:18\n   |\n64 |     fn sub(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:71:18\n   |\n71 |     fn mul(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:78:18\n   |\n78 |     fn mul(self, other: Vec2<T>) -> Vec2<T> {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:85:18\n   |\n85 |     fn mul(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:92:18\n   |\n92 |     fn div(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:99:18\n   |\n99 |     fn rem(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:105:30\n    |\n105 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:111:30\n    |\n111 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:117:30\n    |\n117 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:123:30\n    |\n123 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:129:30\n    |\n129 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:135:30\n    |\n135 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:149:21\n    |\n149 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:155:29\n    |\n155 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 408 warnings (232 duplicates) (run `cargo fix --lib -p num` to apply 113 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/scalar.rs (target/debug/build/num/7d09a591b856bea9/out/scalar-7d09a591b856bea9)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test scalar --no-run",
+      "exit": 0,
+      "output": " this is intentional, prefix it with an underscore: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat2x2.rs:35:21\n   |\n35 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:57:18\n   |\n57 |     fn add(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:64:18\n   |\n64 |     fn sub(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:71:18\n   |\n71 |     fn mul(self, other: Self) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:78:18\n   |\n78 |     fn mul(self, other: Vec2<T>) -> Vec2<T> {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:85:18\n   |\n85 |     fn mul(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:92:18\n   |\n92 |     fn div(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/mat2x2.rs:99:18\n   |\n99 |     fn rem(self, other: T) -> Self {\n   |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:105:30\n    |\n105 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:111:30\n    |\n111 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:117:30\n    |\n117 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:123:30\n    |\n123 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:129:30\n    |\n129 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat2x2.rs:135:30\n    |\n135 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:149:21\n    |\n149 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat2x2.rs:155:29\n    |\n155 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 175 warnings (run `cargo fix --lib -p num` to apply 113 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/scalar.rs (target/release/build/num/e43520d694d58814/out/scalar-e43520d694d58814)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "task": "T5",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/vector_componentwise.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_clamp_gl_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_fract_gl_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_abs_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_abs_integer_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_sign_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_copysign_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_step_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_smoothstep_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_saturate_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_floor_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_ceil_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_round_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_round_even_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_trunc_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_fract_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_modulo_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_sqrt_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_inverse_sqrt_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_recip_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_powf_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_exp_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_exp2_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_exp_m1_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_ln_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_log2_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_sin_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_cos_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_tan_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_asin_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_acos_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_atan_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_atan2_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_sinh_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_cosh_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_tanh_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_asinh_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_acosh_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_atanh_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_to_radians_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_to_degrees_componentwise"
+      },
+      {
+        "statement": "num::Vector.7",
+        "test": "vec2_mul_add_componentwise"
+      },
+      {
+        "statement": "num::Vector::min.1",
+        "test": "min_other_component_when_other_less"
+      },
+      {
+        "statement": "num::Vector::min.1",
+        "test": "min_self_component_when_other_not_less"
+      },
+      {
+        "statement": "num::Vector::min.1",
+        "test": "min_nan_self_returns_self"
+      },
+      {
+        "statement": "num::Vector::max.1",
+        "test": "max_other_component_when_self_less"
+      },
+      {
+        "statement": "num::Vector::max.1",
+        "test": "max_self_component_when_self_not_less"
+      },
+      {
+        "statement": "num::Vector::max.1",
+        "test": "max_nan_self_returns_self"
+      },
+      {
+        "statement": "num::Vector::clamp.1",
+        "test": "clamp_equals_clamp_gl_when_lo_le_hi"
+      },
+      {
+        "statement": "num::Vector::clamp.1",
+        "test": "clamp_equals_clamp_gl_when_lo_equals_hi"
+      },
+      {
+        "statement": "num::Vector::clamp.2",
+        "test": "clamp_panics_when_lo_x_greater_than_hi_x"
+      },
+      {
+        "statement": "num::Vector::clamp.2",
+        "test": "clamp_panics_when_lo_y_greater_than_hi_y"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "other",
+        "statements": [
+          "num::Vector::min.1",
+          "num::Vector::max.1"
+        ],
+        "note": "The existing vector.rs implementation uses `if a < b { a } else { b }` for min (and `if a > b` for max), where a=self and b=other. For non-NaN values this produces the minimum/maximum correctly. However the new spec uses `other[i] < self[i]` for min and `self[i] < other[i]` for max, which differs for NaN: the existing impl returns `other` when neither comparison is true (NaN case), but the new spec returns `self`. The NaN tests `min_nan_self_returns_self` and `max_nan_self_returns_self` fail against the current implementation and will pass once the implementation is updated to the new spec."
+      },
+      {
+        "cause": "other",
+        "statements": [
+          "num::Vector::clamp.2"
+        ],
+        "note": "The existing clamp implementation is `self.max(lo).min(hi)`, which never panics, so the two `#[should_panic]` tests fail on the current code. This is the bug the tests are designed to catch."
+      }
+    ],
+    "acceptance": "debug: test result: FAILED. 49 passed; 8 failed (all expected \u2014 4 todo!() bodies, 4 current-impl bugs); release: same; cargo fmt --check: clean (no output)"
+  },
+  "stdout_tail": "entwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_modulo_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_sqrt_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_inverse_sqrt_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_recip_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_powf_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_exp_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_exp2_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_exp_m1_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_ln_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_log2_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_sin_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_cos_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_tan_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_asin_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_acos_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_atan_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_atan2_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_sinh_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_cosh_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_tanh_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_asinh_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_acosh_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_atanh_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_to_radians_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_to_degrees_componentwise\"},\n    {\"statement\": \"num::Vector.7\", \"test\": \"vec2_mul_add_componentwise\"},\n    {\"statement\": \"num::Vector::min.1\", \"test\": \"min_other_component_when_other_less\"},\n    {\"statement\": \"num::Vector::min.1\", \"test\": \"min_self_component_when_other_not_less\"},\n    {\"statement\": \"num::Vector::min.1\", \"test\": \"min_nan_self_returns_self\"},\n    {\"statement\": \"num::Vector::max.1\", \"test\": \"max_other_component_when_self_less\"},\n    {\"statement\": \"num::Vector::max.1\", \"test\": \"max_self_component_when_self_not_less\"},\n    {\"statement\": \"num::Vector::max.1\", \"test\": \"max_nan_self_returns_self\"},\n    {\"statement\": \"num::Vector::clamp.1\", \"test\": \"clamp_equals_clamp_gl_when_lo_le_hi\"},\n    {\"statement\": \"num::Vector::clamp.1\", \"test\": \"clamp_equals_clamp_gl_when_lo_equals_hi\"},\n    {\"statement\": \"num::Vector::clamp.2\", \"test\": \"clamp_panics_when_lo_x_greater_than_hi_x\"},\n    {\"statement\": \"num::Vector::clamp.2\", \"test\": \"clamp_panics_when_lo_y_greater_than_hi_y\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"other\",\n      \"statements\": [\"num::Vector::min.1\", \"num::Vector::max.1\"],\n      \"note\": \"The existing vector.rs implementation uses `if a < b { a } else { b }` for min (and `if a > b` for max), where a=self and b=other. For non-NaN values this produces the minimum/maximum correctly. However the new spec uses `other[i] < self[i]` for min and `self[i] < other[i]` for max, which differs for NaN: the existing impl returns `other` when neither comparison is true (NaN case), but the new spec returns `self`. The NaN tests `min_nan_self_returns_self` and `max_nan_self_returns_self` fail against the current implementation and will pass once the implementation is updated to the new spec.\"\n    },\n    {\n      \"cause\": \"other\",\n      \"statements\": [\"num::Vector::clamp.2\"],\n      \"note\": \"The existing clamp implementation is `self.max(lo).min(hi)`, which never panics, so the two `#[should_panic]` tests fail on the current code. This is the bug the tests are designed to catch.\"\n    }\n  ],\n  \"acceptance\": \"debug: test result: FAILED. 49 passed; 8 failed (all expected \u2014 4 todo!() bodies, 4 current-impl bugs); release: same; cargo fmt --check: clean (no output)\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 7 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/vector_componentwise.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test vector_componentwise --no-run",
+      "exit": 0,
+      "output": "64 usize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/scalar.rs:46:31\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n51 | scalar!(u8 u16 u32 u64 usize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `lo` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:31\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n51 | scalar!(u8 u16 u32 u64 usize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/scalar.rs:46:31\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `lo` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:31\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `hi`\n  --> crates/num/src/scalar.rs:46:41\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `hi` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:41\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/scalar.rs:46:31\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n   |\nhelp: `lo` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:31\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n\nwarning: unused variable: `hi`\n  --> crates/num/src/scalar.rs:46:41\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n   |\nhelp: `hi` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:41\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/vector.rs:76:23\n   |\n76 |     fn clamp_gl(self, lo: Self, hi: Self) -> Self {\n   |                       ^^ help: if this is intentional, prefix it with an underscore: `_lo`\n\nwarning: unused variable: `hi`\n  --> crates/num/src/vector.rs:76:33\n   |\n76 |     fn clamp_gl(self, lo: Self, hi: Self) -> Self {\n   |                                 ^^ help: if this is intentional, prefix it with an underscore: `_hi`\n\nwarning: `num` (lib) generated 26 warnings (17 duplicates) (run `cargo fix --lib -p num` to apply 2 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/vector_componentwise.rs (target/debug/build/num/5ee8529270405c10/out/vector_componentwise-5ee8529270405c10)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test vector_componentwise --no-run",
+      "exit": 0,
+      "output": " note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused variable: `hi`\n  --> crates/num/src/scalar.rs:46:41\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n51 | scalar!(u8 u16 u32 u64 usize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `hi` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:41\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n51 | scalar!(u8 u16 u32 u64 usize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/scalar.rs:46:31\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `lo` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:31\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `hi`\n  --> crates/num/src/scalar.rs:46:41\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n   |\nhelp: `hi` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:41\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n52 | scalar!(i8 i16 i32 i64 isize);\n   | ----------------------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/scalar.rs:46:31\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n   |\nhelp: `lo` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:31\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                               ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n\nwarning: unused variable: `hi`\n  --> crates/num/src/scalar.rs:46:41\n   |\n37 | macro_rules! scalar {\n...\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n   |\nhelp: `hi` is captured in macro and introduced a unused variable\n  --> crates/num/src/scalar.rs:46:41\n   |\n46 |             fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }\n   |                                         ^^\n...\n53 | scalar!(f32 f64);\n   | ---------------- in this macro invocation\n\nwarning: unused variable: `lo`\n  --> crates/num/src/vector.rs:76:23\n   |\n76 |     fn clamp_gl(self, lo: Self, hi: Self) -> Self {\n   |                       ^^ help: if this is intentional, prefix it with an underscore: `_lo`\n\nwarning: unused variable: `hi`\n  --> crates/num/src/vector.rs:76:33\n   |\n76 |     fn clamp_gl(self, lo: Self, hi: Self) -> Self {\n   |                                 ^^ help: if this is intentional, prefix it with an underscore: `_hi`\n\nwarning: `num` (lib) generated 8 warnings (run `cargo fix --lib -p num` to apply 2 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/vector_componentwise.rs (target/release/build/num/c21baa43828a0ad4/out/vector_componentwise-c21baa43828a0ad4)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

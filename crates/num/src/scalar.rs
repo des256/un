@@ -43,7 +43,10 @@ macro_rules! scalar {
             const MIN: Self = <$t>::MIN;
             const MAX: Self = <$t>::MAX;
 
-            fn clamp_gl(self, lo: Self, hi: Self) -> Self { todo!() }
+            fn clamp_gl(self, lo: Self, hi: Self) -> Self {
+                let a = if self < lo { lo } else { self };
+                if hi < a { hi } else { a }
+            }
         }
     )*};
 }

@@ -51,7 +51,7 @@ pub trait Integer:
 }
 
 macro_rules! integer {
-    ($($t:ty)*) => {$(
+    ($sign:expr, $($t:ty)*) => {$(
         impl Integer for $t {
             const BITS: u32 = <$t>::BITS;
 
@@ -63,10 +63,23 @@ macro_rules! integer {
             fn rotate_left(self, n: u32) -> Self { <$t>::rotate_left(self, n) }
             fn rotate_right(self, n: u32) -> Self { <$t>::rotate_right(self, n) }
             fn extract_bits(self, offset: u32, count: u32) -> Self {
+                assert!(offset + count <= Self::BITS);
+                if count == 0 {
+                    return Self::ZERO;
+                }
                 let mask = if count >= Self::BITS { !Self::ZERO } else { !(!Self::ZERO << count) };
-                (self >> offset) & mask
+                let extracted = (self >> offset) & mask;
+                if $sign && count < Self::BITS && (extracted >> (count - 1)) & Self::ONE != Self::ZERO {
+                    extracted | !mask
+                } else {
+                    extracted
+                }
             }
             fn insert_bits(self, other: Self, offset: u32, count: u32) -> Self {
+                assert!(offset + count <= Self::BITS);
+                if count == 0 {
+                    return self;
+                }
                 let mask = if count >= Self::BITS { !Self::ZERO } else { !(!Self::ZERO << count) };
                 (self & !(mask << offset)) | ((other & mask) << offset)
             }
@@ -93,5 +106,5 @@ macro_rules! integer {
     )*};
 }
 
-integer!(u8 u16 u32 u64 usize);
-integer!(i8 i16 i32 i64 isize);
+integer!(false, u8 u16 u32 u64 usize);
+integer!(true, i8 i16 i32 i64 isize);

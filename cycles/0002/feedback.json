@@ -1,0 +1,158 @@
+{
+  "findings": [
+    {
+      "cause": "interface",
+      "tasks": [
+        "T11",
+        "T16",
+        "T20",
+        "T21",
+        "T25"
+      ],
+      "statements": [
+        "num::Float::fract.1",
+        "num::Scalar::clamp.1",
+        "num::Scalar::clamp.2",
+        "num::Scalar::min.1",
+        "num::Scalar::max.1",
+        "num::Vector.7"
+      ],
+      "file": "genus/feedback/names-shared-with-primitives.md",
+      "summary": "Trait methods share names with the primitives' own methods. Float::fract and Scalar::clamp behave differently from them and are shadowed by the inherent method in non-generic code; min/max/clamp on integers are ambiguous with Ord. T20 implemented fract with f32::fract, T11 tested Vector::fract against f32::fract, and T25 was BLOCKED on that test (the only non-DONE task; the first integration run failed in both profiles because of it)."
+    },
+    {
+      "cause": "ambiguous",
+      "tasks": [
+        "T6",
+        "T7",
+        "T11",
+        "T20"
+      ],
+      "statements": [
+        "num::Float.3",
+        "num::Float.5",
+        "num::Float::mix.1",
+        "num::Vector.7"
+      ],
+      "file": "genus/feedback/float-result-exactness.md",
+      "summary": "No statement says how exactly a float result must match. Tests use bit-equality with the primitive's method; a plain delegation fails cosh in release by one unit in the last place, and T20 made it pass with #[inline] on 96 methods (reproduced by removing them). T7 could not tell two algebraically equal forms of mix apart."
+    },
+    {
+      "cause": "interface",
+      "tasks": [
+        "T16",
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "statements": [
+        "num::Scalar::min.1",
+        "num::Scalar::min.2",
+        "num::Scalar::max.1",
+        "num::Scalar::max.2",
+        "num::Scalar::clamp.1",
+        "num::Signed::sign.2",
+        "num::Signed::copysign.1",
+        "num::Signed::copysign.2",
+        "num::Integer::extract_bits.2",
+        "num::Integer::extract_bits.3"
+      ],
+      "file": "genus/feedback/one-macro-for-integers-and-floats.md",
+      "summary": "The skeleton's scalar!, signed! and integer! macros each cover kinds of primitive for which the statements differ. Workers restructured all three: scalar_int!/scalar_float! (T16, reported), signed_int!/signed_float! (T17, not reported) and a signedness flag on integer! (T18/T19, not reported). The three implementation files no longer match their skeleton files."
+    },
+    {
+      "cause": "missing",
+      "tasks": [],
+      "statements": [
+        "num.1"
+      ],
+      "file": null,
+      "summary": "Unassigned: what a non-primitive implementation of the scalar traits must satisfy. Already recorded under Open Questions in genus/crates/num/crate.md and left open on purpose, so no feedback file was written."
+    },
+    {
+      "cause": "decomposition",
+      "tasks": [
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T27",
+        "T28"
+      ],
+      "statements": [],
+      "file": null,
+      "summary": "Where two impl tasks shared a source file, the first one completed every todo!() in it, including the methods of the second task, for which it had neither statements nor tests. T18 wrote extract_bits/insert_bits, T20 the shader float methods ('implemented with the natural standard semantics'), T22 the Vec2 operators, T27 the Mat2x2 operators. T23 and T28 changed nothing; T21 had to correct fract. prompts/task.md tells workers to complete a todo!() where the skeleton has one, and the context showed the whole file but only the task's own statements. Plan one impl task per source file, or give every task the statements for the whole file, or restrict the instruction to the listed statements."
+    },
+    {
+      "cause": "decomposition",
+      "tasks": [
+        "T2",
+        "T6",
+        "T9",
+        "T12",
+        "T30",
+        "T31"
+      ],
+      "statements": [
+        "num::Scalar.1",
+        "num::Float.2",
+        "num::Float::HALF.1",
+        "num::Vector.2",
+        "num::Vector::normalize.2",
+        "log.2",
+        "log.3"
+      ],
+      "file": null,
+      "summary": "Several tests were not red for the right reason before implementation. Constants are written out in the skeleton, so their tests passed at once (T6); should_panic tests passed against todo!() (T9), and a does-not-panic test failed because of it (T12); T2 has a compile-only test; the log code already existed (T30, T31 changed nothing). The runner cannot tell a test that fails for the specified reason from one that fails on todo!()."
+    },
+    {
+      "cause": "decomposition",
+      "tasks": [
+        "T25",
+        "T26"
+      ],
+      "statements": [
+        "num::Vector.7"
+      ],
+      "file": null,
+      "summary": "A BLOCKED report with cause 'test' has no path in the pipeline: nobody may edit the test, dependents are skipped (T26), and run-cycle.py can only run a whole plan. The test was corrected by hand and T25/T26 were rerun with an ad hoc driver around the runner's functions (records T25.2, T26.1); both integration profiles then passed."
+    },
+    {
+      "cause": "implementation",
+      "tasks": [
+        "T13",
+        "T8"
+      ],
+      "statements": [
+        "num::Mat2x2.2",
+        "num::Vec2.2"
+      ],
+      "file": null,
+      "summary": "T13 reported the C layout of Mat2x2 as untestable without unsafe and tested only field order. T8 tested the same claim for Vec2 with the safe std::mem::offset_of! and size_of. The layout part of [num::Mat2x2.2] has no test."
+    },
+    {
+      "cause": "implementation",
+      "tasks": [
+        "T4",
+        "T30"
+      ],
+      "statements": [
+        "num::Integer.2",
+        "log.2"
+      ],
+      "file": null,
+      "summary": "Concerns that need no change: T4 noted that the primitives have more checked_/wrapping_ methods than the Integer trait (the skeleton fixes the set), and T30 explained how fatal! is covered. T4 followed [num.4] and tested pow() without overflow, so the context-only statements [num.3], [num.4] were respected."
+    },
+    {
+      "cause": "decomposition",
+      "tasks": [
+        "T1"
+      ],
+      "statements": [],
+      "file": null,
+      "summary": "Measurement: 31 tasks, 30 DONE on the first attempt, 1 BLOCKED, no retries; 3 impl tasks changed no files (T23, T28, T31). T1 copied the skeleton by file with cmp as acceptance and succeeded. Contexts were assembled verbatim by script; no worker reported a paraphrase or missing definition. Final integration: both profiles pass."
+    }
+  ]
+}

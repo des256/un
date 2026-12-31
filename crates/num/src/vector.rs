@@ -62,15 +62,15 @@ pub trait Vector:
     }
 
     fn min(self, other: Self) -> Self {
-        todo!()
+        self.zip(other, |a, b| a.min(b))
     }
 
     fn max(self, other: Self) -> Self {
-        todo!()
+        self.zip(other, |a, b| a.max(b))
     }
 
     fn clamp(self, lo: Self, hi: Self) -> Self {
-        todo!()
+        Self::from_fn(|i| self[i].clamp(lo[i], hi[i]))
     }
 
     fn min_element(self) -> Self::Scalar {
@@ -118,21 +118,21 @@ pub trait Vector:
     where
         Self::Scalar: Signed,
     {
-        todo!()
+        self.map(|a| a.abs())
     }
 
     fn sign(self) -> Self
     where
         Self::Scalar: Signed,
     {
-        todo!()
+        self.map(|a| a.sign())
     }
 
     fn copysign(self, other: Self) -> Self
     where
         Self::Scalar: Signed,
     {
-        todo!()
+        self.zip(other, |a, b| a.copysign(b))
     }
 
     // float scalar
@@ -140,335 +140,350 @@ pub trait Vector:
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.length_squared().sqrt()
     }
 
     fn distance(self, other: Self) -> Self::Scalar
     where
         Self::Scalar: Float,
     {
-        todo!()
+        (self - other).length()
     }
 
     fn normalize(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self * self.length().recip()
     }
 
     fn try_normalize(self) -> Option<Self>
     where
         Self::Scalar: Float,
     {
-        todo!()
+        let len = self.length();
+        if len > Self::Scalar::ZERO {
+            Some(self * len.recip())
+        } else {
+            None
+        }
     }
 
     fn reflect(self, normal: Self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self - normal * (Self::Scalar::TWO * self.dot(normal))
     }
 
     fn refract(self, normal: Self, eta: Self::Scalar) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        let dot_ni = normal.dot(self);
+        let k = Self::Scalar::ONE - eta * eta * (Self::Scalar::ONE - dot_ni * dot_ni);
+        if k < Self::Scalar::ZERO {
+            Self::ZERO
+        } else {
+            self * eta - normal * (eta * dot_ni + k.sqrt())
+        }
     }
 
     fn face_forward(self, incident: Self, reference: Self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        if reference.dot(incident) < Self::Scalar::ZERO {
+            self
+        } else {
+            self * <Self::Scalar as Signed>::NEG_ONE
+        }
     }
 
     fn project_onto(self, other: Self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        other * (self.dot(other) / other.dot(other))
     }
 
     fn reject_from(self, other: Self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self - self.project_onto(other)
     }
 
     fn angle_between(self, other: Self) -> Self::Scalar
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.normalize().dot(other.normalize()).acos()
     }
 
     fn mix(self, other: Self, t: Self::Scalar) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.zip(other, |a, b| a.mix(b, t))
     }
 
     fn step(self, edge: Self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.zip(edge, |a, b| a.step(b))
     }
 
     fn smoothstep(self, lo: Self, hi: Self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        Self::from_fn(|i| self[i].smoothstep(lo[i], hi[i]))
     }
 
     fn saturate(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.saturate())
     }
 
     fn floor(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.floor())
     }
 
     fn ceil(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.ceil())
     }
 
     fn round(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.round())
     }
 
     fn round_even(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.round_even())
     }
 
     fn trunc(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.trunc())
     }
 
     fn fract(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.fract())
     }
 
     fn modulo(self, other: Self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.zip(other, |a, b| a.modulo(b))
     }
 
     fn sqrt(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.sqrt())
     }
 
     fn inverse_sqrt(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.inverse_sqrt())
     }
 
     fn recip(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.recip())
     }
 
     fn powf(self, other: Self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.zip(other, |a, b| a.powf(b))
     }
 
     fn exp(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.exp())
     }
 
     fn exp2(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.exp2())
     }
 
     fn exp_m1(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.exp_m1())
     }
 
     fn ln(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.ln())
     }
 
     fn log2(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.log2())
     }
 
     fn sin(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.sin())
     }
 
     fn cos(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.cos())
     }
 
     fn tan(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.tan())
     }
 
     fn asin(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.asin())
     }
 
     fn acos(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.acos())
     }
 
     fn atan(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.atan())
     }
 
     fn atan2(self, other: Self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.zip(other, |a, b| a.atan2(b))
     }
 
     fn sinh(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.sinh())
     }
 
     fn cosh(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.cosh())
     }
 
     fn tanh(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.tanh())
     }
 
     fn asinh(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.asinh())
     }
 
     fn acosh(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.acosh())
     }
 
     fn atanh(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.atanh())
     }
 
     fn to_radians(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.to_radians())
     }
 
     fn to_degrees(self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.map(|a| a.to_degrees())
     }
 
     fn mul_add(self, a: Self, b: Self) -> Self
     where
         Self::Scalar: Float,
     {
-        todo!()
+        Self::from_fn(|i| self[i].mul_add(a[i], b[i]))
     }
 
     fn is_nan(self) -> Self::Mask
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.compare(self, |a, _| a.is_nan())
     }
 
     fn is_finite(self) -> Self::Mask
     where
         Self::Scalar: Float,
     {
-        todo!()
+        self.compare(self, |a, _| a.is_finite())
     }
 }

@@ -32,17 +32,29 @@ impl<T: Scalar> Vec3<T> {
     };
 
     pub fn extend(self, w: T) -> Vec4<T> {
-        todo!()
+        Vec4 {
+            x: self.x,
+            y: self.y,
+            z: self.z,
+            w,
+        }
     }
 
     pub fn truncate(self) -> Vec2<T> {
-        todo!()
+        Vec2 {
+            x: self.x,
+            y: self.y,
+        }
     }
 }
 
 impl<T: Signed> Vec3<T> {
     pub fn cross(self, other: Self) -> Self {
-        todo!()
+        Vec3 {
+            x: self.y * other.z - self.z * other.y,
+            y: self.z * other.x - self.x * other.z,
+            z: self.x * other.y - self.y * other.x,
+        }
     }
 }
 
@@ -56,146 +68,230 @@ impl<T: Scalar> Vector for Vec3<T> {
         z: T::ZERO,
     };
 
-    fn from_fn(f: impl FnMut(usize) -> T) -> Self {
-        todo!()
+    fn from_fn(mut f: impl FnMut(usize) -> T) -> Self {
+        Vec3 {
+            x: f(0),
+            y: f(1),
+            z: f(2),
+        }
     }
-    fn map(self, f: impl FnMut(T) -> T) -> Self {
-        todo!()
+    fn map(self, mut f: impl FnMut(T) -> T) -> Self {
+        Vec3 {
+            x: f(self.x),
+            y: f(self.y),
+            z: f(self.z),
+        }
     }
-    fn zip(self, other: Self, f: impl FnMut(T, T) -> T) -> Self {
-        todo!()
+    fn zip(self, other: Self, mut f: impl FnMut(T, T) -> T) -> Self {
+        Vec3 {
+            x: f(self.x, other.x),
+            y: f(self.y, other.y),
+            z: f(self.z, other.z),
+        }
     }
-    fn fold<A>(self, init: A, f: impl FnMut(A, T) -> A) -> A {
-        todo!()
+    fn fold<A>(self, init: A, mut f: impl FnMut(A, T) -> A) -> A {
+        let acc = f(init, self.x);
+        let acc = f(acc, self.y);
+        f(acc, self.z)
     }
-    fn compare(self, other: Self, f: impl FnMut(T, T) -> bool) -> Self::Mask {
-        todo!()
+    fn compare(self, other: Self, mut f: impl FnMut(T, T) -> bool) -> Self::Mask {
+        Vec3 {
+            x: f(self.x, other.x),
+            y: f(self.y, other.y),
+            z: f(self.z, other.z),
+        }
     }
     fn select(mask: Self::Mask, a: Self, b: Self) -> Self {
-        todo!()
+        Vec3 {
+            x: if mask.x { a.x } else { b.x },
+            y: if mask.y { a.y } else { b.y },
+            z: if mask.z { a.z } else { b.z },
+        }
     }
 }
 
 impl<T: Scalar> Add for Vec3<T> {
     type Output = Self;
     fn add(self, other: Self) -> Self {
-        todo!()
+        Vec3 {
+            x: self.x + other.x,
+            y: self.y + other.y,
+            z: self.z + other.z,
+        }
     }
 }
 
 impl<T: Scalar> Sub for Vec3<T> {
     type Output = Self;
     fn sub(self, other: Self) -> Self {
-        todo!()
+        Vec3 {
+            x: self.x - other.x,
+            y: self.y - other.y,
+            z: self.z - other.z,
+        }
     }
 }
 
 impl<T: Scalar> Mul for Vec3<T> {
     type Output = Self;
     fn mul(self, other: Self) -> Self {
-        todo!()
+        Vec3 {
+            x: self.x * other.x,
+            y: self.y * other.y,
+            z: self.z * other.z,
+        }
     }
 }
 
 impl<T: Scalar> Div for Vec3<T> {
     type Output = Self;
     fn div(self, other: Self) -> Self {
-        todo!()
+        Vec3 {
+            x: self.x / other.x,
+            y: self.y / other.y,
+            z: self.z / other.z,
+        }
     }
 }
 
 impl<T: Scalar> Rem for Vec3<T> {
     type Output = Self;
     fn rem(self, other: Self) -> Self {
-        todo!()
+        Vec3 {
+            x: self.x % other.x,
+            y: self.y % other.y,
+            z: self.z % other.z,
+        }
     }
 }
 
 impl<T: Scalar> AddAssign for Vec3<T> {
     fn add_assign(&mut self, other: Self) {
-        todo!()
+        self.x += other.x;
+        self.y += other.y;
+        self.z += other.z;
     }
 }
 
 impl<T: Scalar> SubAssign for Vec3<T> {
     fn sub_assign(&mut self, other: Self) {
-        todo!()
+        self.x -= other.x;
+        self.y -= other.y;
+        self.z -= other.z;
     }
 }
 
 impl<T: Scalar> MulAssign for Vec3<T> {
     fn mul_assign(&mut self, other: Self) {
-        todo!()
+        self.x *= other.x;
+        self.y *= other.y;
+        self.z *= other.z;
     }
 }
 
 impl<T: Scalar> DivAssign for Vec3<T> {
     fn div_assign(&mut self, other: Self) {
-        todo!()
+        self.x /= other.x;
+        self.y /= other.y;
+        self.z /= other.z;
     }
 }
 
 impl<T: Scalar> RemAssign for Vec3<T> {
     fn rem_assign(&mut self, other: Self) {
-        todo!()
+        self.x %= other.x;
+        self.y %= other.y;
+        self.z %= other.z;
     }
 }
 
 impl<T: Scalar> Mul<T> for Vec3<T> {
     type Output = Self;
     fn mul(self, other: T) -> Self {
-        todo!()
+        Vec3 {
+            x: self.x * other,
+            y: self.y * other,
+            z: self.z * other,
+        }
     }
 }
 
 impl<T: Scalar> Div<T> for Vec3<T> {
     type Output = Self;
     fn div(self, other: T) -> Self {
-        todo!()
+        Vec3 {
+            x: self.x / other,
+            y: self.y / other,
+            z: self.z / other,
+        }
     }
 }
 
 impl<T: Scalar> Rem<T> for Vec3<T> {
     type Output = Self;
     fn rem(self, other: T) -> Self {
-        todo!()
+        Vec3 {
+            x: self.x % other,
+            y: self.y % other,
+            z: self.z % other,
+        }
     }
 }
 
 impl<T: Scalar> MulAssign<T> for Vec3<T> {
     fn mul_assign(&mut self, other: T) {
-        todo!()
+        self.x *= other;
+        self.y *= other;
+        self.z *= other;
     }
 }
 
 impl<T: Scalar> DivAssign<T> for Vec3<T> {
     fn div_assign(&mut self, other: T) {
-        todo!()
+        self.x /= other;
+        self.y /= other;
+        self.z /= other;
     }
 }
 
 impl<T: Scalar> RemAssign<T> for Vec3<T> {
     fn rem_assign(&mut self, other: T) {
-        todo!()
+        self.x %= other;
+        self.y %= other;
+        self.z %= other;
     }
 }
 
 impl<T> Index<usize> for Vec3<T> {
     type Output = T;
     fn index(&self, index: usize) -> &Self::Output {
-        todo!()
+        match index {
+            0 => &self.x,
+            1 => &self.y,
+            2 => &self.z,
+            _ => panic!("index {index} out of bounds for Vec3"),
+        }
     }
 }
 
 impl<T> IndexMut<usize> for Vec3<T> {
     fn index_mut(&mut self, index: usize) -> &mut Self::Output {
-        todo!()
+        match index {
+            0 => &mut self.x,
+            1 => &mut self.y,
+            2 => &mut self.z,
+            _ => panic!("index {index} out of bounds for Vec3"),
+        }
     }
 }
 
 impl<T: Signed> Neg for Vec3<T> {
     type Output = Self;
     fn neg(self) -> Self {
-        todo!()
+        Vec3 {
+            x: -self.x,
+            y: -self.y,
+            z: -self.z,
+        }
     }
 }

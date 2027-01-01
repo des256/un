@@ -334,3 +334,60 @@ fn angle_between_parallel_is_zero() {
     };
     assert!(approx_eq(a.angle_between(b), 0.0_f32));
 }
+
+// [num.7]
+#[test]
+fn reflect_expression_order_f32() {
+    // spec: self - normal * (2 * normal.dot(self))
+    let v = Vec2 {
+        x: 3.0_f32,
+        y: -4.0_f32,
+    };
+    let n = Vec2 {
+        x: 0.6_f32,
+        y: 0.8_f32,
+    };
+    let dot = n.dot(v);
+    assert_eq!(v.reflect(n), v - n * (2.0_f32 * dot));
+}
+
+// [num.7]
+#[test]
+fn refract_expression_k_nonneg_general_f32() {
+    // spec: self * eta - normal * (eta * d + k.sqrt()), k = 1 - eta^2 * (1 - d^2)
+    let v = Vec2 {
+        x: 0.6_f32,
+        y: -0.8_f32,
+    };
+    let n = Vec2 {
+        x: 0.0_f32,
+        y: 1.0_f32,
+    };
+    let eta = 0.75_f32;
+    let d = n.dot(v);
+    let k = 1.0_f32 - eta * eta * (1.0_f32 - d * d);
+    assert!(k >= 0.0_f32, "precondition: k must be non-negative");
+    assert_eq!(v.refract(n, eta), v * eta - n * (eta * d + k.sqrt()));
+}
+
+// [num.8]
+#[test]
+fn angle_between_within_transcendental_tolerance_f32() {
+    // acos is transcendental; result must satisfy |r - p| <= 4*EPSILON*|p| [num::Float.7]
+    // The non-transcendental inner expression must be exact [num.7].
+    let a = Vec2 {
+        x: 1.0_f32,
+        y: 1.0_f32,
+    };
+    let b = Vec2 {
+        x: 1.0_f32,
+        y: 0.0_f32,
+    };
+    let inner = (a.dot(b) / (a.length() * b.length())).clamp(-1.0_f32, 1.0_f32);
+    let p = inner.acos(); // primitive acos = reference
+    let result = a.angle_between(b);
+    assert!(
+        (result - p).abs() <= 4.0_f32 * f32::EPSILON * p.abs(),
+        "angle_between result {result} outside tolerance of {p}"
+    );
+}

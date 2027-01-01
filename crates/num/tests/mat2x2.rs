@@ -342,3 +342,48 @@ fn from_angle_pi_over_4() {
     assert!((col1[0] - (-s)).abs() < 1e-6, "col1.x = -sin");
     assert!((col1[1] - c).abs() < 1e-6, "col1.y = cos");
 }
+
+// [num.8]
+#[test]
+fn from_angle_transcendental_tolerance_f32() {
+    // Each cos/sin call may return any value r where |r - p| <= 4*EPSILON*|p| [num::Float.7].
+    // The negation in col1.x is the "rest of the expression" and must be exact [num.7/num.8].
+    let angle = std::f32::consts::FRAC_PI_4;
+    let pc = angle.cos();
+    let ps = angle.sin();
+    let m = Mat2x2::<f32>::from_angle(angle);
+    let tol_c = 4.0_f32 * f32::EPSILON * pc.abs();
+    let tol_s = 4.0_f32 * f32::EPSILON * ps.abs();
+    assert!(
+        (m.x.x - pc).abs() <= tol_c,
+        "col0.x outside tolerance: {} vs {pc}",
+        m.x.x
+    );
+    assert!(
+        (m.x.y - ps).abs() <= tol_s,
+        "col0.y outside tolerance: {} vs {ps}",
+        m.x.y
+    );
+    assert!(
+        (m.y.x - (-ps)).abs() <= tol_s,
+        "col1.x outside tolerance: {} vs {}",
+        m.y.x,
+        -ps
+    );
+    assert!(
+        (m.y.y - pc).abs() <= tol_c,
+        "col1.y outside tolerance: {} vs {pc}",
+        m.y.y
+    );
+}
+
+// [num.8]
+#[test]
+fn from_angle_sin_zero_exact_f32() {
+    // sin(0) = 0 exactly: num::Float.8 requires zero → same value returned.
+    let m = Mat2x2::<f32>::from_angle(0.0_f32);
+    // col0.y = sin(0) must be exactly 0
+    assert_eq!(m.x.y, 0.0_f32, "col0.y = sin(0) must be 0");
+    // col1.x = -sin(0) must also be exactly 0 (or -0, which == 0 under ==)
+    assert_eq!(m.y.x, -0.0_f32, "col1.x = -sin(0) must be -0 or 0");
+}

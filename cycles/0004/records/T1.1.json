@@ -1,0 +1,494 @@
+{
+  "task": "T1",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/float.rs",
+      "crates/num/tests/vector_componentwise.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Float.6",
+        "test": "is_nan_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "is_nan_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "is_infinite_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "is_infinite_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "is_finite_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "is_finite_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "to_bits_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "to_bits_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "from_bits_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "from_bits_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "total_cmp_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "total_cmp_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "floor_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "floor_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "ceil_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "ceil_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "round_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "round_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "trunc_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "trunc_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "sqrt_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "sqrt_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "recip_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "recip_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "to_radians_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "to_radians_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "to_degrees_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "to_degrees_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "mul_add_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "mul_add_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "min_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "min_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "max_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "max_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "clamp_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "clamp_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "fract_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "fract_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.6",
+        "test": "vec2_sqrt_componentwise_exact"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "cbrt_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "cbrt_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "powi_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "powi_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "powf_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "powf_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "exp_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "exp_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "exp2_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "exp2_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "exp_m1_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "exp_m1_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "ln_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "ln_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "log2_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "log2_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "log10_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "log10_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "ln_1p_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "ln_1p_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "sin_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "sin_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "cos_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "cos_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "tan_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "tan_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "asin_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "asin_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "acos_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "acos_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "atan_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "atan_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "atan2_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "atan2_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "sin_cos_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "sin_cos_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "sinh_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "sinh_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "cosh_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "cosh_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "tanh_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "tanh_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "asinh_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "asinh_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "acosh_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "acosh_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "atanh_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "atanh_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "hypot_within_tolerance_f32"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "hypot_within_tolerance_f64"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "vec2_powf_componentwise"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "vec2_exp_componentwise"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "vec2_sin_componentwise"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "vec2_cos_componentwise"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "vec2_tan_componentwise"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "vec2_sinh_componentwise"
+      },
+      {
+        "statement": "num::Float.7",
+        "test": "vec2_atanh_componentwise"
+      },
+      {
+        "statement": "num::Float.8",
+        "test": "transcendental_nan_input_produces_nan_f32"
+      },
+      {
+        "statement": "num::Float.8",
+        "test": "transcendental_nan_input_produces_nan_f64"
+      },
+      {
+        "statement": "num::Float.8",
+        "test": "transcendental_domain_nan_f32"
+      },
+      {
+        "statement": "num::Float.8",
+        "test": "transcendental_zero_output_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.8",
+        "test": "transcendental_zero_output_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.8",
+        "test": "transcendental_infinity_output_matches_primitive_f32"
+      },
+      {
+        "statement": "num::Float.8",
+        "test": "transcendental_infinity_output_matches_primitive_f64"
+      },
+      {
+        "statement": "num::Float.8",
+        "test": "vec2_transcendental_nan_input_produces_nan"
+      },
+      {
+        "statement": "num::Float.8",
+        "test": "vec2_transcendental_zero_output_matches_primitive"
+      },
+      {
+        "statement": "num::Float.8",
+        "test": "vec2_transcendental_infinity_output_matches_primitive"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "test",
+        "statements": [
+          "num::Float.6",
+          "num::Float.7",
+          "num::Float.8"
+        ],
+        "note": "The crates/num/src/ files already contain full implementations (zero todo!() calls), so all tests pass immediately. This is expected for a 'modify' task adding tests after a spec change, but means the tests cannot currently be observed to fail."
+      },
+      {
+        "cause": "other",
+        "statements": [
+          "num::Float.7"
+        ],
+        "note": "The check_transcendental helper encodes both Float.7 (tolerance formula) and Float.8 (NaN/zero/infinity special cases) in one function, since Float.8 is logically the special-case refinement of Float.7. This is intentional and sound."
+      }
+    ],
+    "acceptance": "cargo test -p num --test float: 114 passed; cargo test -p num --release --test float: 114 passed; cargo test -p num --test vector_componentwise: 60 passed; cargo test -p num --release --test vector_componentwise: 60 passed; cargo fmt -p num --check: clean"
+  },
+  "stdout_tail": "in_within_tolerance_f64\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"acos_within_tolerance_f32\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"acos_within_tolerance_f64\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"atan_within_tolerance_f32\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"atan_within_tolerance_f64\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"atan2_within_tolerance_f32\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"atan2_within_tolerance_f64\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"sin_cos_within_tolerance_f32\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"sin_cos_within_tolerance_f64\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"sinh_within_tolerance_f32\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"sinh_within_tolerance_f64\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"cosh_within_tolerance_f32\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"cosh_within_tolerance_f64\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"tanh_within_tolerance_f32\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"tanh_within_tolerance_f64\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"asinh_within_tolerance_f32\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"asinh_within_tolerance_f64\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"acosh_within_tolerance_f32\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"acosh_within_tolerance_f64\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"atanh_within_tolerance_f32\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"atanh_within_tolerance_f64\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"hypot_within_tolerance_f32\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"hypot_within_tolerance_f64\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"vec2_powf_componentwise\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"vec2_exp_componentwise\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"vec2_sin_componentwise\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"vec2_cos_componentwise\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"vec2_tan_componentwise\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"vec2_sinh_componentwise\"},\n   {\"statement\": \"num::Float.7\", \"test\": \"vec2_atanh_componentwise\"},\n   {\"statement\": \"num::Float.8\", \"test\": \"transcendental_nan_input_produces_nan_f32\"},\n   {\"statement\": \"num::Float.8\", \"test\": \"transcendental_nan_input_produces_nan_f64\"},\n   {\"statement\": \"num::Float.8\", \"test\": \"transcendental_domain_nan_f32\"},\n   {\"statement\": \"num::Float.8\", \"test\": \"transcendental_zero_output_matches_primitive_f32\"},\n   {\"statement\": \"num::Float.8\", \"test\": \"transcendental_zero_output_matches_primitive_f64\"},\n   {\"statement\": \"num::Float.8\", \"test\": \"transcendental_infinity_output_matches_primitive_f32\"},\n   {\"statement\": \"num::Float.8\", \"test\": \"transcendental_infinity_output_matches_primitive_f64\"},\n   {\"statement\": \"num::Float.8\", \"test\": \"vec2_transcendental_nan_input_produces_nan\"},\n   {\"statement\": \"num::Float.8\", \"test\": \"vec2_transcendental_zero_output_matches_primitive\"},\n   {\"statement\": \"num::Float.8\", \"test\": \"vec2_transcendental_infinity_output_matches_primitive\"}\n ],\n \"untestable\": [],\n \"concerns\": [\n   {\n     \"cause\": \"test\",\n     \"statements\": [\"num::Float.6\", \"num::Float.7\", \"num::Float.8\"],\n     \"note\": \"The crates/num/src/ files already contain full implementations (zero todo!() calls), so all tests pass immediately. This is expected for a 'modify' task adding tests after a spec change, but means the tests cannot currently be observed to fail.\"\n   },\n   {\n     \"cause\": \"other\",\n     \"statements\": [\"num::Float.7\"],\n     \"note\": \"The check_transcendental helper encodes both Float.7 (tolerance formula) and Float.8 (NaN/zero/infinity special cases) in one function, since Float.8 is logically the special-case refinement of Float.7. This is intentional and sound.\"\n   }\n ],\n \"acceptance\": \"cargo test -p num --test float: 114 passed; cargo test -p num --release --test float: 114 passed; cargo test -p num --test vector_componentwise: 60 passed; cargo test -p num --release --test vector_componentwise: 60 passed; cargo fmt -p num --check: clean\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/float.rs",
+    "crates/num/tests/vector_componentwise.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test float --no-run",
+      "exit": 0,
+      "output": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/float.rs (target/debug/build/num/c6838642a7f2fca4/out/float-c6838642a7f2fca4)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test float --no-run",
+      "exit": 0,
+      "output": "    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/float.rs (target/release/build/num/8fc561f1b0fae312/out/float-8fc561f1b0fae312)\n"
+    },
+    {
+      "cmd": "cargo test -p num --test vector_componentwise --no-run",
+      "exit": 0,
+      "output": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/vector_componentwise.rs (target/debug/build/num/5ee8529270405c10/out/vector_componentwise-5ee8529270405c10)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test vector_componentwise --no-run",
+      "exit": 0,
+      "output": "    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/vector_componentwise.rs (target/release/build/num/c21baa43828a0ad4/out/vector_componentwise-c21baa43828a0ad4)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

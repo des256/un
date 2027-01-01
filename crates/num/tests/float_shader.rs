@@ -280,3 +280,52 @@ fn saturate_clamp_zero_one_f64() {
     assert_eq!(Float::saturate(1.0_f64), 1.0_f64);
     assert_eq!(Float::saturate(2.0_f64), 1.0_f64);
 }
+
+// [num.7]
+#[test]
+fn mix_expression_evaluated_as_written_f32() {
+    // The spec formula is a*(1-t)+b*t — not e.g. a+t*(b-a).
+    // These can yield different f32 results due to rounding order.
+    for &(a, b, t) in &[
+        (0.1_f32, 0.9, 0.3),
+        (3.0, 7.0, 1.0_f32 / 3.0),
+        (-1.0, 1.0, 0.7_f32),
+    ] {
+        assert_eq!(
+            Float::mix(a, b, t),
+            a * (1.0_f32 - t) + b * t,
+            "mix({a},{b},{t})"
+        );
+    }
+}
+
+// [num.7]
+#[test]
+fn mix_expression_evaluated_as_written_f64() {
+    for &(a, b, t) in &[(0.1_f64, 0.9, 0.3), (3.0, 7.0, 1.0_f64 / 3.0)] {
+        assert_eq!(
+            Float::mix(a, b, t),
+            a * (1.0_f64 - t) + b * t,
+            "mix({a},{b},{t})"
+        );
+    }
+}
+
+// [num.7]
+#[test]
+fn smoothstep_expression_uses_clamp_f64() {
+    // The spec says t = ((self - lo) / (hi - lo)).clamp(0, 1); result = t*t*(3-2*t).
+    for &(x, lo, hi) in &[
+        (0.6_f64, 0.0, 1.0),
+        (0.3, 0.2, 0.8),
+        (-0.5, 0.0, 1.0),
+        (1.5, 0.0, 1.0),
+    ] {
+        let t = ((x - lo) / (hi - lo)).clamp(0.0_f64, 1.0_f64);
+        assert_eq!(
+            Float::smoothstep(x, lo, hi),
+            t * t * (3.0_f64 - 2.0_f64 * t),
+            "smoothstep({x},{lo},{hi})"
+        );
+    }
+}

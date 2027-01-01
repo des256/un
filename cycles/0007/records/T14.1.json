@@ -1,0 +1,176 @@
+{
+  "task": "T14",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/graph_ops.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::Buffer::value.1",
+        "test": "buffer_value_returns_parameter_value_ids"
+      },
+      {
+        "statement": "compute::Buffer::value.1",
+        "test": "buffer_value_returns_step_output_value_id"
+      },
+      {
+        "statement": "compute::Buffer::shape.1",
+        "test": "buffer_shape_matches_input_shape"
+      },
+      {
+        "statement": "compute::Buffer::shape.1",
+        "test": "buffer_shape_rank0_input"
+      },
+      {
+        "statement": "compute::Buffer::map.1",
+        "test": "buffer_map_adds_op_map_with_kernel_function"
+      },
+      {
+        "statement": "compute::Buffer::map.1",
+        "test": "buffer_map_returns_buffer_of_output"
+      },
+      {
+        "statement": "compute::Buffer::conv.1",
+        "test": "buffer_conv_adds_op_conv_step"
+      },
+      {
+        "statement": "compute::Buffer::conv.1",
+        "test": "buffer_conv_step_uses_self_then_weights_as_inputs"
+      },
+      {
+        "statement": "compute::Buffer::conv.2",
+        "test": "buffer_conv_foreign_weights_returns_foreign_buffer"
+      },
+      {
+        "statement": "compute::Buffer::conv.3",
+        "test": "buffer_conv_weight_rank_mismatch_returns_shape_mismatch"
+      },
+      {
+        "statement": "compute::Buffer::conv.3",
+        "test": "buffer_conv_stride_rank_mismatch_returns_shape_mismatch"
+      },
+      {
+        "statement": "compute::Buffer::conv.3",
+        "test": "buffer_conv_padding_rank_mismatch_returns_shape_mismatch"
+      },
+      {
+        "statement": "compute::Buffer::conv.3",
+        "test": "buffer_conv_dim_bounds_none_returns_shape_mismatch"
+      },
+      {
+        "statement": "compute::Buffer::conv.4",
+        "test": "buffer_conv_result_dim_formula_1d"
+      },
+      {
+        "statement": "compute::Buffer::conv.4",
+        "test": "buffer_conv_result_dim_formula_2d"
+      },
+      {
+        "statement": "compute::Graph::branch.1",
+        "test": "graph_branch_calls_each_closure_exactly_once"
+      },
+      {
+        "statement": "compute::Graph::branch.1",
+        "test": "graph_branch_adds_op_if_step_with_two_owned_functions"
+      },
+      {
+        "statement": "compute::Graph::branch.2",
+        "test": "graph_branch_condition_nonzero_rank_returns_shape_mismatch"
+      },
+      {
+        "statement": "compute::Graph::branch.2",
+        "test": "graph_branch_then_otherwise_shape_mismatch_returns_error"
+      },
+      {
+        "statement": "compute::Graph::repeat.1",
+        "test": "graph_repeat_calls_body_exactly_once"
+      },
+      {
+        "statement": "compute::Graph::repeat.1",
+        "test": "graph_repeat_adds_op_loop_step_with_one_function"
+      },
+      {
+        "statement": "compute::Graph::repeat.1",
+        "test": "graph_repeat_loop_function_returns_true"
+      },
+      {
+        "statement": "compute::Graph::repeat.2",
+        "test": "graph_repeat_count_nonzero_rank_returns_shape_mismatch"
+      },
+      {
+        "statement": "compute::Graph::repeat.2",
+        "test": "graph_repeat_body_shape_mismatch_returns_error"
+      },
+      {
+        "statement": "compute::Graph.2",
+        "test": "graph_branch_outer_value_becomes_step_input_and_param"
+      },
+      {
+        "statement": "compute::Graph.2",
+        "test": "graph_repeat_outer_value_becomes_step_input_and_param"
+      },
+      {
+        "statement": "compute::Graph::branch.3",
+        "test": "graph_branch_foreign_condition_returns_foreign_buffer"
+      },
+      {
+        "statement": "compute::Graph::branch.3",
+        "test": "graph_repeat_foreign_count_returns_foreign_buffer"
+      },
+      {
+        "statement": "compute::Graph::branch.3",
+        "test": "graph_repeat_foreign_initial_returns_foreign_buffer"
+      },
+      {
+        "statement": "compute::Graph.3",
+        "test": "graph_method_panics_with_escaped_inner_scope_buffer"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "ambiguous",
+        "statements": [
+          "compute::Buffer::conv.3"
+        ],
+        "note": "The sub-condition 'Dim::bounds() has a smallest value of 0' appears unreachable for the formula (n + 2p - k) / s + 1: whenever n_min + 2*p_min < k the intermediate subtraction underflows and bounds() returns None instead of Some((0, ...)); when n_min + 2*p_min >= k the minimum result is always >= 1. Only the None case is covered by the test. If there is a construction that reaches smallest-value-0 that was not obvious from the spec, a test for it is missing."
+      },
+      {
+        "cause": "test",
+        "statements": [
+          "compute::Graph.3"
+        ],
+        "note": "In the skeleton the #[should_panic] test passes because Buffer::clone() is todo!() and panics inside the 'then' closure before branch() returns. In a correct implementation it passes for the intended reason (using an inner-scope buffer after its scope is popped). Both outcomes satisfy should_panic, so the test is structurally sound but cannot distinguish the two failure modes during the skeleton phase."
+      }
+    ],
+    "acceptance": "cargo fmt -p compute --check: OK; cargo test -p compute --test graph_ops: FAILED 1 passed 29 failed (all failures are todo!() in the skeleton); cargo test -p compute --release --test graph_ops: FAILED 1 passed 29 failed"
+  },
+  "stdout_tail": "ernel_function\"},\n    {\"statement\": \"compute::Buffer::map.1\", \"test\": \"buffer_map_returns_buffer_of_output\"},\n    {\"statement\": \"compute::Buffer::conv.1\", \"test\": \"buffer_conv_adds_op_conv_step\"},\n    {\"statement\": \"compute::Buffer::conv.1\", \"test\": \"buffer_conv_step_uses_self_then_weights_as_inputs\"},\n    {\"statement\": \"compute::Buffer::conv.2\", \"test\": \"buffer_conv_foreign_weights_returns_foreign_buffer\"},\n    {\"statement\": \"compute::Buffer::conv.3\", \"test\": \"buffer_conv_weight_rank_mismatch_returns_shape_mismatch\"},\n    {\"statement\": \"compute::Buffer::conv.3\", \"test\": \"buffer_conv_stride_rank_mismatch_returns_shape_mismatch\"},\n    {\"statement\": \"compute::Buffer::conv.3\", \"test\": \"buffer_conv_padding_rank_mismatch_returns_shape_mismatch\"},\n    {\"statement\": \"compute::Buffer::conv.3\", \"test\": \"buffer_conv_dim_bounds_none_returns_shape_mismatch\"},\n    {\"statement\": \"compute::Buffer::conv.4\", \"test\": \"buffer_conv_result_dim_formula_1d\"},\n    {\"statement\": \"compute::Buffer::conv.4\", \"test\": \"buffer_conv_result_dim_formula_2d\"},\n    {\"statement\": \"compute::Graph::branch.1\", \"test\": \"graph_branch_calls_each_closure_exactly_once\"},\n    {\"statement\": \"compute::Graph::branch.1\", \"test\": \"graph_branch_adds_op_if_step_with_two_owned_functions\"},\n    {\"statement\": \"compute::Graph::branch.2\", \"test\": \"graph_branch_condition_nonzero_rank_returns_shape_mismatch\"},\n    {\"statement\": \"compute::Graph::branch.2\", \"test\": \"graph_branch_then_otherwise_shape_mismatch_returns_error\"},\n    {\"statement\": \"compute::Graph::repeat.1\", \"test\": \"graph_repeat_calls_body_exactly_once\"},\n    {\"statement\": \"compute::Graph::repeat.1\", \"test\": \"graph_repeat_adds_op_loop_step_with_one_function\"},\n    {\"statement\": \"compute::Graph::repeat.1\", \"test\": \"graph_repeat_loop_function_returns_true\"},\n    {\"statement\": \"compute::Graph::repeat.2\", \"test\": \"graph_repeat_count_nonzero_rank_returns_shape_mismatch\"},\n    {\"statement\": \"compute::Graph::repeat.2\", \"test\": \"graph_repeat_body_shape_mismatch_returns_error\"},\n    {\"statement\": \"compute::Graph.2\", \"test\": \"graph_branch_outer_value_becomes_step_input_and_param\"},\n    {\"statement\": \"compute::Graph.2\", \"test\": \"graph_repeat_outer_value_becomes_step_input_and_param\"},\n    {\"statement\": \"compute::Graph::branch.3\", \"test\": \"graph_branch_foreign_condition_returns_foreign_buffer\"},\n    {\"statement\": \"compute::Graph::branch.3\", \"test\": \"graph_repeat_foreign_count_returns_foreign_buffer\"},\n    {\"statement\": \"compute::Graph::branch.3\", \"test\": \"graph_repeat_foreign_initial_returns_foreign_buffer\"},\n    {\"statement\": \"compute::Graph.3\", \"test\": \"graph_method_panics_with_escaped_inner_scope_buffer\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"ambiguous\",\n      \"statements\": [\"compute::Buffer::conv.3\"],\n      \"note\": \"The sub-condition 'Dim::bounds() has a smallest value of 0' appears unreachable for the formula (n + 2p - k) / s + 1: whenever n_min + 2*p_min < k the intermediate subtraction underflows and bounds() returns None instead of Some((0, ...)); when n_min + 2*p_min >= k the minimum result is always >= 1. Only the None case is covered by the test. If there is a construction that reaches smallest-value-0 that was not obvious from the spec, a test for it is missing.\"\n    },\n    {\n      \"cause\": \"test\",\n      \"statements\": [\"compute::Graph.3\"],\n      \"note\": \"In the skeleton the #[should_panic] test passes because Buffer::clone() is todo!() and panics inside the 'then' closure before branch() returns. In a correct implementation it passes for the intended reason (using an inner-scope buffer after its scope is popped). Both outcomes satisfy should_panic, so the test is structurally sound but cannot distinguish the two failure modes during the skeleton phase.\"\n    }\n  ],\n  \"acceptance\": \"cargo fmt -p compute --check: OK; cargo test -p compute --test graph_ops: FAILED 1 passed 29 failed (all failures are todo!() in the skeleton); cargo test -p compute --release --test graph_ops: FAILED 1 passed 29 failed\"\n}\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/graph_ops.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test graph_ops --no-run",
+      "exit": 0,
+      "output": "is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\nwarning: unused import: `Dim`\n --> crates/compute/tests/graph_ops.rs:4:13\n  |\n4 |     Buffer, Dim, Element, Error, Graph, Shape,\n  |             ^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `compute` (test \"graph_ops\") generated 1 warning (run `cargo fix --test \"graph_ops\" -p compute` to apply 1 suggestion)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n  Executable tests/graph_ops.rs (target/debug/build/compute/3ac0378060358570/out/graph_ops-3ac0378060358570)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test graph_ops --no-run",
+      "exit": 0,
+      "output": "ntrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\nwarning: unused import: `Dim`\n --> crates/compute/tests/graph_ops.rs:4:13\n  |\n4 |     Buffer, Dim, Element, Error, Graph, Shape,\n  |             ^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `compute` (test \"graph_ops\") generated 1 warning (run `cargo fix --test \"graph_ops\" -p compute` to apply 1 suggestion)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/graph_ops.rs (target/release/build/compute/8d1c465295429119/out/graph_ops-8d1c465295429119)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

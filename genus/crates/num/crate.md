@@ -13,6 +13,8 @@ A method that has the name of a method of the Rust primitives behaves as that me
 - **component**: One of the scalars a vector is made of. Components are numbered from 0 in field order, so `x`, `y`, `z` and `w` are components 0, 1, 2 and 3.
 - **component-wise**: An operation on vectors is component-wise when component `i` of the result is computed from component `i` of each operand and from nothing else.
 - **transcendental method**: One of the `Float` methods `cbrt()`, `powi()`, `powf()`, `exp()`, `exp2()`, `exp_m1()`, `ln()`, `log2()`, `log10()`, `ln_1p()`, `sin()`, `cos()`, `tan()`, `asin()`, `acos()`, `atan()`, `atan2()`, `sin_cos()`, `sinh()`, `cosh()`, `tanh()`, `asinh()`, `acosh()`, `atanh()` and `hypot()`.
+- **view space**: The coordinate system of the viewer, in which the arguments of `Mat4x4::perspective()` and `Mat4x4::orthographic()` are given and into which `Mat4x4::look_at()` transforms.
+- **clip space**: The coordinate system into which `Mat4x4::perspective()` and `Mat4x4::orthographic()` transform.
 - **mask**: A vector with `bool` components that holds the outcome of a component-wise test.
 
 ## Features
@@ -212,11 +214,10 @@ A method that has the name of a method of the Rust primitives behaves as that me
 - [num::Mat3x3.3] `-` applied to a single `Mat3x3<T>` negates each column, for every `T` that implements `Signed`.
 - [num::Mat3x3::from_mat2x2.1] `from_mat2x2()` returns the matrix with column 0 equal to `m.x.extend(0)`, column 1 equal to `m.y.extend(0)` and column 2 equal to `(0, 0, 1)`.
 - [num::Mat3x3::to_mat2x2.1] `to_mat2x2()` returns the `Mat2x2<T>` with column 0 equal to `self.x.truncate()` and column 1 equal to `self.y.truncate()`.
-- [num::Mat3x3.4] In the statements about rotations, `c` is `radians.cos()` and `s` is `radians.sin()`.
-- [num::Mat3x3::from_rotation_x.1] `from_rotation_x()` returns the matrix with column 0 equal to `(1, 0, 0)`, column 1 equal to `(0, c, s)` and column 2 equal to `(0, -s, c)`.
-- [num::Mat3x3::from_rotation_y.1] `from_rotation_y()` returns the matrix with column 0 equal to `(c, 0, -s)`, column 1 equal to `(0, 1, 0)` and column 2 equal to `(s, 0, c)`.
-- [num::Mat3x3::from_rotation_z.1] `from_rotation_z()` returns the matrix with column 0 equal to `(c, s, 0)`, column 1 equal to `(-s, c, 0)` and column 2 equal to `(0, 0, 1)`.
-- [num::Mat3x3::from_axis_angle.1] `from_axis_angle()` returns, with `t` equal to `1 - c` and `(x, y, z)` the components of `axis`, the matrix with column 0 equal to `(t * x * x + c, t * x * y + s * z, t * x * z - s * y)`, column 1 equal to `(t * x * y - s * z, t * y * y + c, t * y * z + s * x)` and column 2 equal to `(t * x * z + s * y, t * y * z - s * x, t * z * z + c)`.
+- [num::Mat3x3::from_rotation_x.1] `from_rotation_x()` returns, with `c` equal to `radians.cos()` and `s` equal to `radians.sin()`, the matrix with column 0 equal to `(1, 0, 0)`, column 1 equal to `(0, c, s)` and column 2 equal to `(0, -s, c)`.
+- [num::Mat3x3::from_rotation_y.1] `from_rotation_y()` returns, with `c` equal to `radians.cos()` and `s` equal to `radians.sin()`, the matrix with column 0 equal to `(c, 0, -s)`, column 1 equal to `(0, 1, 0)` and column 2 equal to `(s, 0, c)`.
+- [num::Mat3x3::from_rotation_z.1] `from_rotation_z()` returns, with `c` equal to `radians.cos()` and `s` equal to `radians.sin()`, the matrix with column 0 equal to `(c, s, 0)`, column 1 equal to `(-s, c, 0)` and column 2 equal to `(0, 0, 1)`.
+- [num::Mat3x3::from_axis_angle.1] `from_axis_angle()` returns, with `c` equal to `radians.cos()`, `s` equal to `radians.sin()`, `t` equal to `1 - c` and `(x, y, z)` the components of `axis`, the matrix with column 0 equal to `(t * x * x + c, t * x * y + s * z, t * x * z - s * y)`, column 1 equal to `(t * x * y - s * z, t * y * y + c, t * y * z + s * x)` and column 2 equal to `(t * x * z + s * y, t * y * z - s * x, t * z * z + c)`.
 - [num::Mat3x3::from_axis_angle.2] `from_axis_angle()` uses `axis` as given and does not normalize it.
 
 ### `Mat4x4`
@@ -233,12 +234,16 @@ A method that has the name of a method of the Rust primitives behaves as that me
 - [num::Mat4x4::from_rotation_z.1] `from_rotation_z()` returns `Mat4x4::from_mat3x3(Mat3x3::from_rotation_z(radians))`.
 - [num::Mat4x4::from_axis_angle.1] `from_axis_angle()` returns `Mat4x4::from_mat3x3(Mat3x3::from_axis_angle(axis, radians))`.
 - [num::Mat4x4.4] View space is right-handed: x points right, y points up, and the viewer looks along negative z.
-- [num::Mat4x4.5] In clip space after division by `w`, x and y keep the direction they have in view space, and depth runs from 0 at the near plane to 1 at the far plane.
+- [num::Mat4x4.5] In clip space after division by `w`, x and y keep the direction they have in view space.
+- [num::Mat4x4.6] In clip space after division by `w`, depth runs from 0 at the near plane to 1 at the far plane.
 - [num::Mat4x4::look_at.1] `look_at()` computes `f = (target - eye).normalize()`, `r = f.cross(up).normalize()` and `u = r.cross(f)`, and returns the matrix with column 0 equal to `(r.x, u.x, -f.x, 0)`, column 1 equal to `(r.y, u.y, -f.y, 0)`, column 2 equal to `(r.z, u.z, -f.z, 0)` and column 3 equal to `(-r.dot(eye), -u.dot(eye), f.dot(eye), 1)`.
 - [num::Mat4x4::perspective.1] `perspective()` computes `h = 1 / (fov_y / 2).tan()` and `d = far / (near - far)`, and returns the matrix with column 0 equal to `(h / aspect, 0, 0, 0)`, column 1 equal to `(0, h, 0, 0)`, column 2 equal to `(0, 0, d, -1)` and column 3 equal to `(0, 0, d * near, 0)`.
-- [num::Mat4x4::perspective.2] In `perspective()`, `fov_y` is the vertical field of view, `aspect` is width divided by height, and `near` and `far` are the positive distances from the viewer to the near and far planes.
+- [num::Mat4x4::perspective.2] In `perspective()`, `fov_y` is the vertical field of view.
+- [num::Mat4x4::perspective.3] In `perspective()`, `aspect` is the width of the view divided by its height.
+- [num::Mat4x4::perspective.4] In `perspective()`, `near` and `far` are the positive distances from the viewer to the near and far planes.
 - [num::Mat4x4::orthographic.1] `orthographic()` computes `w = 1 / (right - left)`, `h = 1 / (top - bottom)` and `d = 1 / (near - far)`, and returns the matrix with column 0 equal to `(2 * w, 0, 0, 0)`, column 1 equal to `(0, 2 * h, 0, 0)`, column 2 equal to `(0, 0, d, 0)` and column 3 equal to `(-(right + left) * w, -(top + bottom) * h, d * near, 1)`.
-- [num::Mat4x4::orthographic.2] In `orthographic()`, `left`, `right`, `bottom` and `top` are view-space coordinates of the sides of the viewed box, and `near` and `far` are the positive distances from the viewer to its near and far planes.
+- [num::Mat4x4::orthographic.2] In `orthographic()`, `left`, `right`, `bottom` and `top` are the view space coordinates of the sides of the viewed box.
+- [num::Mat4x4::orthographic.3] In `orthographic()`, `near` and `far` are the positive distances from the viewer to the near and far planes.
 
 ## External Dependencies
 

@@ -123,11 +123,11 @@ impl<T: Float> Mat3x3<T> {
     }
 
     pub fn from_quat(q: Quat<T>) -> Self {
-        todo!()
+        q.to_mat3x3()
     }
 
     pub fn to_quat(self) -> Quat<T> {
-        todo!()
+        Quat::from_mat3x3(self)
     }
 }
 

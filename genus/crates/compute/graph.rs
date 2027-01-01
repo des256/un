@@ -2,14 +2,14 @@ use {
     crate::{
         Buffer, Dim, Element, Error, Shape, Size, SizeId,
         ir::{Function, Licence, Region, RegionId, ValueId},
+        record::Recorder,
         store::{Digest, Store},
     },
     std::{cell::RefCell, rc::Rc},
 };
 
 struct Inner {
-    function: Function,
-    current: RegionId,
+    recorder: Recorder,
     store: Store,
 }
 

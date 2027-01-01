@@ -1,12 +1,12 @@
 use {
-    crate::{Buffer, Element, Error, Graph, SizeId, ir::ValueId},
+    crate::{Buffer, Element, Error, Graph, SizeId, eval::Value, ir::ValueId},
     std::collections::HashMap,
 };
 
 pub struct Reference {
     graph: Graph,
     sizes: HashMap<SizeId, usize>,
-    feeds: HashMap<ValueId, Vec<u8>>,
+    feeds: HashMap<ValueId, Value>,
 }
 
 impl Reference {

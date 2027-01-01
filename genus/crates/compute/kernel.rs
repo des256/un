@@ -2,12 +2,13 @@ use {
     crate::{
         Element, ScalarElement,
         ir::{Function, Intrinsic, ValueId},
+        record::{Place, Recorder},
     },
     std::{cell::RefCell, marker::PhantomData},
 };
 
 pub struct Builder {
-    function: RefCell<Function>,
+    recorder: RefCell<Recorder>,
 }
 
 impl Builder {
@@ -83,7 +84,7 @@ impl Default for Builder {
 
 pub struct Sym<'k, T> {
     builder: &'k Builder,
-    value: ValueId,
+    place: Place,
     marker: PhantomData<T>,
 }
 

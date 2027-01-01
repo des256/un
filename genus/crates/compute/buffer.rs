@@ -3,6 +3,7 @@ use {
         Element, Error, Graph, Handle, Shape,
         ir::{Conv, ValueId},
         kernel::Kernel,
+        record::Place,
     },
     num::Scalar,
     std::marker::PhantomData,
@@ -10,7 +11,7 @@ use {
 
 pub struct Buffer<T> {
     graph: Graph,
-    value: ValueId,
+    place: Place,
     marker: PhantomData<T>,
 }
 

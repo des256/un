@@ -1,0 +1,101 @@
+{
+  "task": "T6",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/store.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::store::Digest::of.1",
+        "test": "digest_of_empty_is_sha256_of_empty"
+      },
+      {
+        "statement": "compute::store::Digest::of.1",
+        "test": "digest_of_hello_is_sha256_of_hello"
+      },
+      {
+        "statement": "compute::store::Digest::of.1",
+        "test": "digest_of_is_deterministic"
+      },
+      {
+        "statement": "compute::store::Digest::of.1",
+        "test": "digest_of_differs_for_different_inputs"
+      },
+      {
+        "statement": "compute::store::Store::put.1",
+        "test": "store_put_returns_digest_of_bytes"
+      },
+      {
+        "statement": "compute::store::Store::put.1",
+        "test": "store_put_stores_bytes"
+      },
+      {
+        "statement": "compute::store::Store::put.2",
+        "test": "store_put_same_bytes_returns_same_digest"
+      },
+      {
+        "statement": "compute::store::Store::put.2",
+        "test": "store_put_same_bytes_data_unchanged"
+      },
+      {
+        "statement": "compute::store::Store::get.1",
+        "test": "store_get_returns_stored_bytes"
+      },
+      {
+        "statement": "compute::store::Store::get.1",
+        "test": "store_get_returns_none_when_not_stored"
+      },
+      {
+        "statement": "compute::store::Store::contains.1",
+        "test": "store_contains_true_after_put"
+      },
+      {
+        "statement": "compute::store::Store::contains.1",
+        "test": "store_contains_false_when_not_stored"
+      },
+      {
+        "statement": "compute::store::Store::contains.1",
+        "test": "store_contains_consistent_with_get"
+      },
+      {
+        "statement": "compute::store::Store.1",
+        "test": "store_clone_sees_blobs_from_original"
+      },
+      {
+        "statement": "compute::store::Store.1",
+        "test": "store_original_sees_blobs_from_clone"
+      }
+    ],
+    "untestable": [],
+    "concerns": [],
+    "acceptance": "cargo test -p compute --test store: FAILED. 0 passed; 15 failed (all todo!()); cargo test -p compute --release --test store: FAILED. 0 passed; 15 failed (all todo!()); cargo fmt -p compute --check: OK"
+  },
+  "stdout_tail": "All 15 tests compile in both profiles and fail only on `todo!()`. Formatting is clean.\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/compute/tests/store.rs\"],\n  \"tests\": [\n    {\"statement\": \"compute::store::Digest::of.1\", \"test\": \"digest_of_empty_is_sha256_of_empty\"},\n    {\"statement\": \"compute::store::Digest::of.1\", \"test\": \"digest_of_hello_is_sha256_of_hello\"},\n    {\"statement\": \"compute::store::Digest::of.1\", \"test\": \"digest_of_is_deterministic\"},\n    {\"statement\": \"compute::store::Digest::of.1\", \"test\": \"digest_of_differs_for_different_inputs\"},\n    {\"statement\": \"compute::store::Store::put.1\", \"test\": \"store_put_returns_digest_of_bytes\"},\n    {\"statement\": \"compute::store::Store::put.1\", \"test\": \"store_put_stores_bytes\"},\n    {\"statement\": \"compute::store::Store::put.2\", \"test\": \"store_put_same_bytes_returns_same_digest\"},\n    {\"statement\": \"compute::store::Store::put.2\", \"test\": \"store_put_same_bytes_data_unchanged\"},\n    {\"statement\": \"compute::store::Store::get.1\", \"test\": \"store_get_returns_stored_bytes\"},\n    {\"statement\": \"compute::store::Store::get.1\", \"test\": \"store_get_returns_none_when_not_stored\"},\n    {\"statement\": \"compute::store::Store::contains.1\", \"test\": \"store_contains_true_after_put\"},\n    {\"statement\": \"compute::store::Store::contains.1\", \"test\": \"store_contains_false_when_not_stored\"},\n    {\"statement\": \"compute::store::Store::contains.1\", \"test\": \"store_contains_consistent_with_get\"},\n    {\"statement\": \"compute::store::Store.1\", \"test\": \"store_clone_sees_blobs_from_original\"},\n    {\"statement\": \"compute::store::Store.1\", \"test\": \"store_original_sees_blobs_from_clone\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [],\n  \"acceptance\": \"cargo test -p compute --test store: FAILED. 0 passed; 15 failed (all todo!()); cargo test -p compute --release --test store: FAILED. 0 passed; 15 failed (all todo!()); cargo fmt -p compute --check: OK\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/store.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test store --no-run",
+      "exit": 0,
+      "output": "rc/eval.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n  Executable tests/store.rs (target/debug/build/compute/8b01593261d0e63c/out/store-8b01593261d0e63c)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test store --no-run",
+      "exit": 0,
+      "output": "/compute/src/eval.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/store.rs (target/release/build/compute/e801e3956cfe493c/out/store-e801e3956cfe493c)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "task": "T5",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/vec4.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Vec4.1",
+        "test": "vec4_implements_vector_for_scalar"
+      },
+      {
+        "statement": "num::Vec4.1",
+        "test": "vec4_scalar_associated_type"
+      },
+      {
+        "statement": "num::Vec4.1",
+        "test": "vec4_mask_associated_type"
+      },
+      {
+        "statement": "num::Vec4.2",
+        "test": "vec4_layout_x_y_z_w_in_order"
+      },
+      {
+        "statement": "num::Vec4::X.1",
+        "test": "vec4_x_constant_i32"
+      },
+      {
+        "statement": "num::Vec4::X.1",
+        "test": "vec4_x_constant_f32"
+      },
+      {
+        "statement": "num::Vec4::Y.1",
+        "test": "vec4_y_constant_i32"
+      },
+      {
+        "statement": "num::Vec4::Y.1",
+        "test": "vec4_y_constant_f64"
+      },
+      {
+        "statement": "num::Vec4::Z.1",
+        "test": "vec4_z_constant_i32"
+      },
+      {
+        "statement": "num::Vec4::Z.1",
+        "test": "vec4_z_constant_f32"
+      },
+      {
+        "statement": "num::Vec4::W.1",
+        "test": "vec4_w_constant_i32"
+      },
+      {
+        "statement": "num::Vec4::W.1",
+        "test": "vec4_w_constant_f64"
+      },
+      {
+        "statement": "num::Vec4::truncate.1",
+        "test": "vec4_truncate_i32"
+      },
+      {
+        "statement": "num::Vec4::truncate.1",
+        "test": "vec4_truncate_drops_w"
+      },
+      {
+        "statement": "num::Vec4::truncate.1",
+        "test": "vec4_truncate_f64"
+      },
+      {
+        "statement": "num::Vector::DIM.1",
+        "test": "vec4_dim_is_4"
+      },
+      {
+        "statement": "num::Vector::ZERO.1",
+        "test": "vec4_zero_i32"
+      },
+      {
+        "statement": "num::Vector::ZERO.1",
+        "test": "vec4_zero_f32"
+      },
+      {
+        "statement": "num::Vector::ZERO.1",
+        "test": "vec4_zero_u64"
+      },
+      {
+        "statement": "num::Vector::Mask.1",
+        "test": "vec4_mask_is_vec4_bool"
+      },
+      {
+        "statement": "num::Vector::from_fn.1",
+        "test": "vec4_from_fn_returns_correct_components"
+      },
+      {
+        "statement": "num::Vector::from_fn.1",
+        "test": "vec4_from_fn_index_mapping"
+      },
+      {
+        "statement": "num::Vector::from_fn.2",
+        "test": "vec4_from_fn_call_order"
+      },
+      {
+        "statement": "num::Vector::map.1",
+        "test": "vec4_map_applies_to_each_component"
+      },
+      {
+        "statement": "num::Vector::map.1",
+        "test": "vec4_map_uses_per_component_value"
+      },
+      {
+        "statement": "num::Vector::zip.1",
+        "test": "vec4_zip_combines_corresponding_components"
+      },
+      {
+        "statement": "num::Vector::zip.1",
+        "test": "vec4_zip_subtraction"
+      },
+      {
+        "statement": "num::Vector::fold.1",
+        "test": "vec4_fold_sum"
+      },
+      {
+        "statement": "num::Vector::fold.1",
+        "test": "vec4_fold_order_x_then_y_then_z_then_w"
+      },
+      {
+        "statement": "num::Vector::fold.1",
+        "test": "vec4_fold_non_commutative"
+      },
+      {
+        "statement": "num::Vector::compare.1",
+        "test": "vec4_compare_less_than"
+      },
+      {
+        "statement": "num::Vector::compare.1",
+        "test": "vec4_compare_equal"
+      },
+      {
+        "statement": "num::Vector::select.1",
+        "test": "vec4_select_mixed_mask"
+      },
+      {
+        "statement": "num::Vector::select.1",
+        "test": "vec4_select_all_true"
+      },
+      {
+        "statement": "num::Vector::select.1",
+        "test": "vec4_select_all_false"
+      }
+    ],
+    "untestable": [],
+    "concerns": [],
+    "acceptance": "cargo test -p num --test vec4: FAILED. 17 passed; 18 failed (all todo!()). cargo test -p num --release --test vec4: FAILED. 17 passed; 18 failed (all todo!()). cargo fmt -p num --check: passed (no output)."
+  },
+  "stdout_tail": "All three acceptance commands pass. The results are as expected: 17 tests pass (compile-time trait-bound checks, `repr(C)` layout offsets, and already-defined constants/consts), and 18 tests fail at runtime because all method bodies are still `todo!()`.\n\n```json\n{\"status\": \"DONE\", \"files\": [\"crates/num/tests/vec4.rs\"],\n \"tests\": [\n   {\"statement\": \"num::Vec4.1\", \"test\": \"vec4_implements_vector_for_scalar\"},\n   {\"statement\": \"num::Vec4.1\", \"test\": \"vec4_scalar_associated_type\"},\n   {\"statement\": \"num::Vec4.1\", \"test\": \"vec4_mask_associated_type\"},\n   {\"statement\": \"num::Vec4.2\", \"test\": \"vec4_layout_x_y_z_w_in_order\"},\n   {\"statement\": \"num::Vec4::X.1\", \"test\": \"vec4_x_constant_i32\"},\n   {\"statement\": \"num::Vec4::X.1\", \"test\": \"vec4_x_constant_f32\"},\n   {\"statement\": \"num::Vec4::Y.1\", \"test\": \"vec4_y_constant_i32\"},\n   {\"statement\": \"num::Vec4::Y.1\", \"test\": \"vec4_y_constant_f64\"},\n   {\"statement\": \"num::Vec4::Z.1\", \"test\": \"vec4_z_constant_i32\"},\n   {\"statement\": \"num::Vec4::Z.1\", \"test\": \"vec4_z_constant_f32\"},\n   {\"statement\": \"num::Vec4::W.1\", \"test\": \"vec4_w_constant_i32\"},\n   {\"statement\": \"num::Vec4::W.1\", \"test\": \"vec4_w_constant_f64\"},\n   {\"statement\": \"num::Vec4::truncate.1\", \"test\": \"vec4_truncate_i32\"},\n   {\"statement\": \"num::Vec4::truncate.1\", \"test\": \"vec4_truncate_drops_w\"},\n   {\"statement\": \"num::Vec4::truncate.1\", \"test\": \"vec4_truncate_f64\"},\n   {\"statement\": \"num::Vector::DIM.1\", \"test\": \"vec4_dim_is_4\"},\n   {\"statement\": \"num::Vector::ZERO.1\", \"test\": \"vec4_zero_i32\"},\n   {\"statement\": \"num::Vector::ZERO.1\", \"test\": \"vec4_zero_f32\"},\n   {\"statement\": \"num::Vector::ZERO.1\", \"test\": \"vec4_zero_u64\"},\n   {\"statement\": \"num::Vector::Mask.1\", \"test\": \"vec4_mask_is_vec4_bool\"},\n   {\"statement\": \"num::Vector::from_fn.1\", \"test\": \"vec4_from_fn_returns_correct_components\"},\n   {\"statement\": \"num::Vector::from_fn.1\", \"test\": \"vec4_from_fn_index_mapping\"},\n   {\"statement\": \"num::Vector::from_fn.2\", \"test\": \"vec4_from_fn_call_order\"},\n   {\"statement\": \"num::Vector::map.1\", \"test\": \"vec4_map_applies_to_each_component\"},\n   {\"statement\": \"num::Vector::map.1\", \"test\": \"vec4_map_uses_per_component_value\"},\n   {\"statement\": \"num::Vector::zip.1\", \"test\": \"vec4_zip_combines_corresponding_components\"},\n   {\"statement\": \"num::Vector::zip.1\", \"test\": \"vec4_zip_subtraction\"},\n   {\"statement\": \"num::Vector::fold.1\", \"test\": \"vec4_fold_sum\"},\n   {\"statement\": \"num::Vector::fold.1\", \"test\": \"vec4_fold_order_x_then_y_then_z_then_w\"},\n   {\"statement\": \"num::Vector::fold.1\", \"test\": \"vec4_fold_non_commutative\"},\n   {\"statement\": \"num::Vector::compare.1\", \"test\": \"vec4_compare_less_than\"},\n   {\"statement\": \"num::Vector::compare.1\", \"test\": \"vec4_compare_equal\"},\n   {\"statement\": \"num::Vector::select.1\", \"test\": \"vec4_select_mixed_mask\"},\n   {\"statement\": \"num::Vector::select.1\", \"test\": \"vec4_select_all_true\"},\n   {\"statement\": \"num::Vector::select.1\", \"test\": \"vec4_select_all_false\"}\n ],\n \"untestable\": [],\n \"concerns\": [],\n \"acceptance\": \"cargo test -p num --test vec4: FAILED. 17 passed; 18 failed (all todo!()). cargo test -p num --release --test vec4: FAILED. 17 passed; 18 failed (all todo!()). cargo fmt -p num --check: passed (no output).\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/vec4.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test vec4 --no-run",
+      "exit": 0,
+      "output": "underscore: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat4x4.rs:81:21\n   |\n81 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:103:18\n    |\n103 |     fn add(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:110:18\n    |\n110 |     fn sub(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:117:18\n    |\n117 |     fn mul(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:124:18\n    |\n124 |     fn mul(self, other: Vec4<T>) -> Vec4<T> {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:131:18\n    |\n131 |     fn mul(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:138:18\n    |\n138 |     fn div(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:145:18\n    |\n145 |     fn rem(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:151:30\n    |\n151 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:157:30\n    |\n157 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:163:30\n    |\n163 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:169:30\n    |\n169 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:175:30\n    |\n175 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:181:30\n    |\n181 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:195:21\n    |\n195 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:201:29\n    |\n201 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 122 warnings (run `cargo fix --lib -p num` to apply 122 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/vec4.rs (target/debug/build/num/9a5e28d170eebc14/out/vec4-9a5e28d170eebc14)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test vec4 --no-run",
+      "exit": 0,
+      "output": " with an underscore: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat4x4.rs:81:21\n   |\n81 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:103:18\n    |\n103 |     fn add(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:110:18\n    |\n110 |     fn sub(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:117:18\n    |\n117 |     fn mul(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:124:18\n    |\n124 |     fn mul(self, other: Vec4<T>) -> Vec4<T> {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:131:18\n    |\n131 |     fn mul(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:138:18\n    |\n138 |     fn div(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:145:18\n    |\n145 |     fn rem(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:151:30\n    |\n151 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:157:30\n    |\n157 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:163:30\n    |\n163 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:169:30\n    |\n169 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:175:30\n    |\n175 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:181:30\n    |\n181 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:195:21\n    |\n195 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:201:29\n    |\n201 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 122 warnings (run `cargo fix --lib -p num` to apply 122 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/vec4.rs (target/release/build/num/ca3b4ee6ef6c8c88/out/vec4-ca3b4ee6ef6c8c88)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

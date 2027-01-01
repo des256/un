@@ -71,7 +71,7 @@ impl<T: Float> Mat4x4<T> {
     }
 
     pub fn from_quat(q: Quat<T>) -> Self {
-        todo!()
+        q.to_mat4x4()
     }
 
     pub fn look_at(eye: Vec3<T>, target: Vec3<T>, up: Vec3<T>) -> Self {

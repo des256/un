@@ -1,4 +1,4 @@
-use num::{Scalar, Vec2, Vector};
+use num::{Scalar, Vec2, Vec3, Vector};
 use std::mem;
 
 fn assert_vector<V: Vector>() {}
@@ -295,4 +295,40 @@ fn vec2_select_all_false() {
     let result = Vec2::select(mask, a, b);
     assert_eq!(result.x, 9);
     assert_eq!(result.y, 8);
+}
+
+// [num::Vec2::extend.1]
+#[test]
+fn vec2_extend_i32() {
+    let v = Vec2 { x: 3_i32, y: 7_i32 };
+    let result: Vec3<i32> = v.extend(99);
+    assert_eq!(result.x, 3);
+    assert_eq!(result.y, 7);
+    assert_eq!(result.z, 99);
+}
+
+// [num::Vec2::extend.1]
+#[test]
+fn vec2_extend_f64() {
+    let v = Vec2 {
+        x: 1.5_f64,
+        y: -2.5_f64,
+    };
+    let result: Vec3<f64> = v.extend(3.14);
+    assert_eq!(result.x, 1.5_f64);
+    assert_eq!(result.y, -2.5_f64);
+    assert_eq!(result.z, 3.14_f64);
+}
+
+// [num::Vec2::extend.1]
+#[test]
+fn vec2_extend_preserves_x_y_places_z() {
+    let v = Vec2 {
+        x: 10_u32,
+        y: 20_u32,
+    };
+    let result: Vec3<u32> = v.extend(30);
+    assert_eq!(result.x, v.x);
+    assert_eq!(result.y, v.y);
+    assert_eq!(result.z, 30);
 }

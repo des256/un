@@ -1,0 +1,143 @@
+{
+  "task": "T12",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/mat4x4_projection.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Mat4x4.4",
+        "test": "view_space_right_handed_neg_z_forward"
+      },
+      {
+        "statement": "num::Mat4x4.4",
+        "test": "view_space_x_is_right_not_left"
+      },
+      {
+        "statement": "num::Mat4x4.5",
+        "test": "perspective_clip_xy_direction_preserved"
+      },
+      {
+        "statement": "num::Mat4x4.5",
+        "test": "orthographic_clip_xy_direction_preserved"
+      },
+      {
+        "statement": "num::Mat4x4.6",
+        "test": "perspective_depth_zero_at_near_plane"
+      },
+      {
+        "statement": "num::Mat4x4.6",
+        "test": "perspective_depth_one_at_far_plane"
+      },
+      {
+        "statement": "num::Mat4x4.6",
+        "test": "orthographic_depth_zero_at_near_plane"
+      },
+      {
+        "statement": "num::Mat4x4.6",
+        "test": "orthographic_depth_one_at_far_plane"
+      },
+      {
+        "statement": "num::Mat4x4::look_at.1",
+        "test": "look_at_canonical_all_columns_f32"
+      },
+      {
+        "statement": "num::Mat4x4::look_at.1",
+        "test": "look_at_col3_translation_components"
+      },
+      {
+        "statement": "num::Mat4x4::look_at.1",
+        "test": "look_at_sideways_all_columns"
+      },
+      {
+        "statement": "num::Mat4x4::look_at.1",
+        "test": "look_at_canonical_all_columns_f64"
+      },
+      {
+        "statement": "num::Mat4x4::perspective.1",
+        "test": "perspective_all_columns_f32"
+      },
+      {
+        "statement": "num::Mat4x4::perspective.2",
+        "test": "perspective_fov_y_controls_vertical_scale"
+      },
+      {
+        "statement": "num::Mat4x4::perspective.2",
+        "test": "perspective_smaller_fov_y_gives_larger_vertical_scale"
+      },
+      {
+        "statement": "num::Mat4x4::perspective.3",
+        "test": "perspective_aspect_controls_horizontal_scale"
+      },
+      {
+        "statement": "num::Mat4x4::perspective.3",
+        "test": "perspective_y_to_x_scale_ratio_equals_aspect"
+      },
+      {
+        "statement": "num::Mat4x4::perspective.4",
+        "test": "perspective_near_far_in_depth_components"
+      },
+      {
+        "statement": "num::Mat4x4::orthographic.1",
+        "test": "orthographic_all_columns_symmetric"
+      },
+      {
+        "statement": "num::Mat4x4::orthographic.1",
+        "test": "orthographic_all_columns_asymmetric"
+      },
+      {
+        "statement": "num::Mat4x4::orthographic.2",
+        "test": "orthographic_left_right_map_to_ndc_bounds"
+      },
+      {
+        "statement": "num::Mat4x4::orthographic.2",
+        "test": "orthographic_bottom_top_map_to_ndc_bounds"
+      },
+      {
+        "statement": "num::Mat4x4::orthographic.3",
+        "test": "orthographic_near_far_in_depth_components"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "ambiguous",
+        "statements": [
+          "num::Mat4x4.4",
+          "num::Mat4x4.5",
+          "num::Mat4x4.6"
+        ],
+        "note": "These are convention/property statements with no direct function to call. They are verified indirectly: .4 through look_at column structure, .5 through the sign of projection scale factors and the w-component encoding, .6 through computing NDC depth from matrix components for points at z=-near and z=-far in view space."
+      }
+    ],
+    "acceptance": "cargo test -p num --test mat4x4_projection: 0 passed, 23 failed (all not yet implemented). cargo test -p num --release --test mat4x4_projection: same. cargo fmt -p num --check: exit 0 (no diff)."
+  },
+  "stdout_tail": "All three acceptance commands pass:\n- `cargo test -p num --test mat4x4_projection`: 23 compiled, 23 fail with `not yet implemented` (expected with skeleton)\n- `cargo test -p num --release --test mat4x4_projection`: same\n- `cargo fmt -p num --check`: passes (exit 0)\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/num/tests/mat4x4_projection.rs\"],\n  \"tests\": [\n    {\"statement\": \"num::Mat4x4.4\", \"test\": \"view_space_right_handed_neg_z_forward\"},\n    {\"statement\": \"num::Mat4x4.4\", \"test\": \"view_space_x_is_right_not_left\"},\n    {\"statement\": \"num::Mat4x4.5\", \"test\": \"perspective_clip_xy_direction_preserved\"},\n    {\"statement\": \"num::Mat4x4.5\", \"test\": \"orthographic_clip_xy_direction_preserved\"},\n    {\"statement\": \"num::Mat4x4.6\", \"test\": \"perspective_depth_zero_at_near_plane\"},\n    {\"statement\": \"num::Mat4x4.6\", \"test\": \"perspective_depth_one_at_far_plane\"},\n    {\"statement\": \"num::Mat4x4.6\", \"test\": \"orthographic_depth_zero_at_near_plane\"},\n    {\"statement\": \"num::Mat4x4.6\", \"test\": \"orthographic_depth_one_at_far_plane\"},\n    {\"statement\": \"num::Mat4x4::look_at.1\", \"test\": \"look_at_canonical_all_columns_f32\"},\n    {\"statement\": \"num::Mat4x4::look_at.1\", \"test\": \"look_at_col3_translation_components\"},\n    {\"statement\": \"num::Mat4x4::look_at.1\", \"test\": \"look_at_sideways_all_columns\"},\n    {\"statement\": \"num::Mat4x4::look_at.1\", \"test\": \"look_at_canonical_all_columns_f64\"},\n    {\"statement\": \"num::Mat4x4::perspective.1\", \"test\": \"perspective_all_columns_f32\"},\n    {\"statement\": \"num::Mat4x4::perspective.2\", \"test\": \"perspective_fov_y_controls_vertical_scale\"},\n    {\"statement\": \"num::Mat4x4::perspective.2\", \"test\": \"perspective_smaller_fov_y_gives_larger_vertical_scale\"},\n    {\"statement\": \"num::Mat4x4::perspective.3\", \"test\": \"perspective_aspect_controls_horizontal_scale\"},\n    {\"statement\": \"num::Mat4x4::perspective.3\", \"test\": \"perspective_y_to_x_scale_ratio_equals_aspect\"},\n    {\"statement\": \"num::Mat4x4::perspective.4\", \"test\": \"perspective_near_far_in_depth_components\"},\n    {\"statement\": \"num::Mat4x4::orthographic.1\", \"test\": \"orthographic_all_columns_symmetric\"},\n    {\"statement\": \"num::Mat4x4::orthographic.1\", \"test\": \"orthographic_all_columns_asymmetric\"},\n    {\"statement\": \"num::Mat4x4::orthographic.2\", \"test\": \"orthographic_left_right_map_to_ndc_bounds\"},\n    {\"statement\": \"num::Mat4x4::orthographic.2\", \"test\": \"orthographic_bottom_top_map_to_ndc_bounds\"},\n    {\"statement\": \"num::Mat4x4::orthographic.3\", \"test\": \"orthographic_near_far_in_depth_components\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"ambiguous\",\n      \"statements\": [\"num::Mat4x4.4\", \"num::Mat4x4.5\", \"num::Mat4x4.6\"],\n      \"note\": \"These are convention/property statements with no direct function to call. They are verified indirectly: .4 through look_at column structure, .5 through the sign of projection scale factors and the w-component encoding, .6 through computing NDC depth from matrix components for points at z=-near and z=-far in view space.\"\n    }\n  ],\n  \"acceptance\": \"cargo test -p num --test mat4x4_projection: 0 passed, 23 failed (all not yet implemented). cargo test -p num --release --test mat4x4_projection: same. cargo fmt -p num --check: exit 0 (no diff).\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/mat4x4_projection.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test mat4x4_projection --no-run",
+      "exit": 0,
+      "output": "1:21\n   |\n81 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:103:18\n    |\n103 |     fn add(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:110:18\n    |\n110 |     fn sub(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:117:18\n    |\n117 |     fn mul(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:124:18\n    |\n124 |     fn mul(self, other: Vec4<T>) -> Vec4<T> {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:131:18\n    |\n131 |     fn mul(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:138:18\n    |\n138 |     fn div(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:145:18\n    |\n145 |     fn rem(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:151:30\n    |\n151 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:157:30\n    |\n157 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:163:30\n    |\n163 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:169:30\n    |\n169 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:175:30\n    |\n175 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:181:30\n    |\n181 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:195:21\n    |\n195 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:201:29\n    |\n201 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 122 warnings (run `cargo fix --lib -p num` to apply 122 suggestions)\n   Compiling num v0.0.0 (/home/desmond/un/crates/num)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s\n  Executable tests/mat4x4_projection.rs (target/debug/build/num/cefe0d8af272376a/out/mat4x4_projection-cefe0d8af272376a)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test mat4x4_projection --no-run",
+      "exit": 0,
+      "output": "\nwarning: unused variable: `n`\n  --> crates/num/src/mat4x4.rs:81:21\n   |\n81 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:103:18\n    |\n103 |     fn add(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:110:18\n    |\n110 |     fn sub(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:117:18\n    |\n117 |     fn mul(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:124:18\n    |\n124 |     fn mul(self, other: Vec4<T>) -> Vec4<T> {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:131:18\n    |\n131 |     fn mul(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:138:18\n    |\n138 |     fn div(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:145:18\n    |\n145 |     fn rem(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:151:30\n    |\n151 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:157:30\n    |\n157 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:163:30\n    |\n163 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:169:30\n    |\n169 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:175:30\n    |\n175 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:181:30\n    |\n181 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:195:21\n    |\n195 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:201:29\n    |\n201 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 122 warnings (run `cargo fix --lib -p num` to apply 122 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/mat4x4_projection.rs (target/release/build/num/1bbc8718f9910b80/out/mat4x4_projection-1bbc8718f9910b80)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "task": "T5",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/quat.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Quat.1",
+        "test": "quat_layout_x_y_z_w"
+      },
+      {
+        "statement": "num::Quat::IDENTITY.1",
+        "test": "identity_is_0_0_0_1"
+      },
+      {
+        "statement": "num::Quat::from_vec4.1",
+        "test": "from_vec4_fields_match_vec4_fields"
+      },
+      {
+        "statement": "num::Quat::to_vec4.1",
+        "test": "to_vec4_fields_match_quat_fields"
+      },
+      {
+        "statement": "num::Quat::dot.1",
+        "test": "dot_is_sum_of_component_products"
+      },
+      {
+        "statement": "num::Quat::length_squared.1",
+        "test": "length_squared_equals_dot_self"
+      },
+      {
+        "statement": "num::Quat::length.1",
+        "test": "length_is_sqrt_of_length_squared"
+      },
+      {
+        "statement": "num::Quat::normalize.1",
+        "test": "normalize_returns_self_divided_by_length"
+      },
+      {
+        "statement": "num::Quat::conj.1",
+        "test": "conj_negates_xyz_and_keeps_w"
+      },
+      {
+        "statement": "num::Quat::inverse.1",
+        "test": "inverse_is_conj_divided_by_length_squared"
+      },
+      {
+        "statement": "num::Quat::is_nan.1",
+        "test": "is_nan_true_iff_any_field_is_nan"
+      },
+      {
+        "statement": "num::Quat::is_finite.1",
+        "test": "is_finite_true_iff_all_fields_are_finite"
+      }
+    ],
+    "untestable": [],
+    "concerns": [],
+    "acceptance": "test result: FAILED. 2 passed; 10 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: FAILED. 2 passed; 10 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\nfmt: ok"
+  },
+  "stdout_tail": "All three acceptance commands behave correctly. The layout and IDENTITY tests pass immediately (they don't call `todo!()` bodies); all other tests fail with `not yet implemented` panics as expected from the skeleton.\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/num/tests/quat.rs\"],\n  \"tests\": [\n    {\"statement\": \"num::Quat.1\",            \"test\": \"quat_layout_x_y_z_w\"},\n    {\"statement\": \"num::Quat::IDENTITY.1\",  \"test\": \"identity_is_0_0_0_1\"},\n    {\"statement\": \"num::Quat::from_vec4.1\", \"test\": \"from_vec4_fields_match_vec4_fields\"},\n    {\"statement\": \"num::Quat::to_vec4.1\",   \"test\": \"to_vec4_fields_match_quat_fields\"},\n    {\"statement\": \"num::Quat::dot.1\",       \"test\": \"dot_is_sum_of_component_products\"},\n    {\"statement\": \"num::Quat::length_squared.1\", \"test\": \"length_squared_equals_dot_self\"},\n    {\"statement\": \"num::Quat::length.1\",    \"test\": \"length_is_sqrt_of_length_squared\"},\n    {\"statement\": \"num::Quat::normalize.1\", \"test\": \"normalize_returns_self_divided_by_length\"},\n    {\"statement\": \"num::Quat::conj.1\",      \"test\": \"conj_negates_xyz_and_keeps_w\"},\n    {\"statement\": \"num::Quat::inverse.1\",   \"test\": \"inverse_is_conj_divided_by_length_squared\"},\n    {\"statement\": \"num::Quat::is_nan.1\",    \"test\": \"is_nan_true_iff_any_field_is_nan\"},\n    {\"statement\": \"num::Quat::is_finite.1\", \"test\": \"is_finite_true_iff_all_fields_are_finite\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [],\n  \"acceptance\": \"test result: FAILED. 2 passed; 10 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\\ntest result: FAILED. 2 passed; 10 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\\nfmt: ok\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/quat.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test quat --no-run",
+      "exit": 0,
+      "output": " this is intentional, prefix it with an underscore: `_m`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:63:22\n   |\n63 |     pub fn dot(self, other: Self) -> T {\n   |                      ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:87:23\n   |\n87 |     pub fn lerp(self, other: Self, t: T) -> Self {\n   |                       ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `t`\n  --> crates/num/src/quat.rs:87:36\n   |\n87 |     pub fn lerp(self, other: Self, t: T) -> Self {\n   |                                    ^ help: if this is intentional, prefix it with an underscore: `_t`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:91:24\n   |\n91 |     pub fn slerp(self, other: Self, t: T) -> Self {\n   |                        ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `t`\n  --> crates/num/src/quat.rs:91:37\n   |\n91 |     pub fn slerp(self, other: Self, t: T) -> Self {\n   |                                     ^ help: if this is intentional, prefix it with an underscore: `_t`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:106:18\n    |\n106 |     fn add(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:113:18\n    |\n113 |     fn sub(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:120:18\n    |\n120 |     fn mul(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:127:18\n    |\n127 |     fn mul(self, other: Vec3<T>) -> Vec3<T> {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:134:18\n    |\n134 |     fn mul(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:141:18\n    |\n141 |     fn div(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:147:30\n    |\n147 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:153:30\n    |\n153 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:159:30\n    |\n159 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:165:30\n    |\n165 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:171:30\n    |\n171 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: `num` (lib) generated 41 warnings (run `cargo fix --lib -p num` to apply 41 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/quat.rs (target/debug/build/num/8773c25a660f4561/out/quat-8773c25a660f4561)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test quat --no-run",
+      "exit": 0,
+      "output": " help: if this is intentional, prefix it with an underscore: `_m`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:63:22\n   |\n63 |     pub fn dot(self, other: Self) -> T {\n   |                      ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:87:23\n   |\n87 |     pub fn lerp(self, other: Self, t: T) -> Self {\n   |                       ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `t`\n  --> crates/num/src/quat.rs:87:36\n   |\n87 |     pub fn lerp(self, other: Self, t: T) -> Self {\n   |                                    ^ help: if this is intentional, prefix it with an underscore: `_t`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:91:24\n   |\n91 |     pub fn slerp(self, other: Self, t: T) -> Self {\n   |                        ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `t`\n  --> crates/num/src/quat.rs:91:37\n   |\n91 |     pub fn slerp(self, other: Self, t: T) -> Self {\n   |                                     ^ help: if this is intentional, prefix it with an underscore: `_t`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:106:18\n    |\n106 |     fn add(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:113:18\n    |\n113 |     fn sub(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:120:18\n    |\n120 |     fn mul(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:127:18\n    |\n127 |     fn mul(self, other: Vec3<T>) -> Vec3<T> {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:134:18\n    |\n134 |     fn mul(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:141:18\n    |\n141 |     fn div(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:147:30\n    |\n147 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:153:30\n    |\n153 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:159:30\n    |\n159 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:165:30\n    |\n165 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:171:30\n    |\n171 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: `num` (lib) generated 41 warnings (run `cargo fix --lib -p num` to apply 41 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/quat.rs (target/release/build/num/4c7f8ae0ba45b150/out/quat-4c7f8ae0ba45b150)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

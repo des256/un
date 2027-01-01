@@ -1,0 +1,101 @@
+{
+  "task": "T8",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/mat3x3_rotation.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Mat3x3::from_rotation_x.1",
+        "test": "from_rotation_x_angle_zero_exact"
+      },
+      {
+        "statement": "num::Mat3x3::from_rotation_x.1",
+        "test": "from_rotation_x_general_components_f32"
+      },
+      {
+        "statement": "num::Mat3x3::from_rotation_x.1",
+        "test": "from_rotation_x_signs_at_pi_over_2"
+      },
+      {
+        "statement": "num::Mat3x3::from_rotation_x.1",
+        "test": "from_rotation_x_general_components_f64"
+      },
+      {
+        "statement": "num::Mat3x3::from_rotation_y.1",
+        "test": "from_rotation_y_angle_zero_exact"
+      },
+      {
+        "statement": "num::Mat3x3::from_rotation_y.1",
+        "test": "from_rotation_y_general_components_f32"
+      },
+      {
+        "statement": "num::Mat3x3::from_rotation_y.1",
+        "test": "from_rotation_y_signs_at_pi_over_2"
+      },
+      {
+        "statement": "num::Mat3x3::from_rotation_z.1",
+        "test": "from_rotation_z_angle_zero_exact"
+      },
+      {
+        "statement": "num::Mat3x3::from_rotation_z.1",
+        "test": "from_rotation_z_general_components_f32"
+      },
+      {
+        "statement": "num::Mat3x3::from_rotation_z.1",
+        "test": "from_rotation_z_signs_at_pi_over_2"
+      },
+      {
+        "statement": "num::Mat3x3::from_axis_angle.1",
+        "test": "from_axis_angle_x_unit_axis_matches_rotation_x"
+      },
+      {
+        "statement": "num::Mat3x3::from_axis_angle.1",
+        "test": "from_axis_angle_y_unit_axis_matches_rotation_y"
+      },
+      {
+        "statement": "num::Mat3x3::from_axis_angle.1",
+        "test": "from_axis_angle_z_unit_axis_matches_rotation_z"
+      },
+      {
+        "statement": "num::Mat3x3::from_axis_angle.1",
+        "test": "from_axis_angle_general_formula_f32"
+      },
+      {
+        "statement": "num::Mat3x3::from_axis_angle.2",
+        "test": "from_axis_angle_unnormalized_axis_not_normalized"
+      }
+    ],
+    "untestable": [],
+    "concerns": [],
+    "acceptance": "cargo test -p num --test mat3x3_rotation: FAILED. 0 passed; 15 failed; 0 ignored; 0 measured; 0 filtered out (all panic with 'not yet implemented' as expected)\ncargo test -p num --release --test mat3x3_rotation: FAILED. 0 passed; 15 failed; 0 ignored; 0 measured; 0 filtered out (same)\ncargo fmt -p num --check: FORMAT OK"
+  },
+  "stdout_tail": "All three acceptance commands behaved as expected. The test file compiles cleanly against the skeleton, all 15 tests fail only due to `todo!()` panics (not compilation errors), format check passes, and the same holds in both debug and release profiles.\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/num/tests/mat3x3_rotation.rs\"],\n  \"tests\": [\n    {\"statement\": \"num::Mat3x3::from_rotation_x.1\", \"test\": \"from_rotation_x_angle_zero_exact\"},\n    {\"statement\": \"num::Mat3x3::from_rotation_x.1\", \"test\": \"from_rotation_x_general_components_f32\"},\n    {\"statement\": \"num::Mat3x3::from_rotation_x.1\", \"test\": \"from_rotation_x_signs_at_pi_over_2\"},\n    {\"statement\": \"num::Mat3x3::from_rotation_x.1\", \"test\": \"from_rotation_x_general_components_f64\"},\n    {\"statement\": \"num::Mat3x3::from_rotation_y.1\", \"test\": \"from_rotation_y_angle_zero_exact\"},\n    {\"statement\": \"num::Mat3x3::from_rotation_y.1\", \"test\": \"from_rotation_y_general_components_f32\"},\n    {\"statement\": \"num::Mat3x3::from_rotation_y.1\", \"test\": \"from_rotation_y_signs_at_pi_over_2\"},\n    {\"statement\": \"num::Mat3x3::from_rotation_z.1\", \"test\": \"from_rotation_z_angle_zero_exact\"},\n    {\"statement\": \"num::Mat3x3::from_rotation_z.1\", \"test\": \"from_rotation_z_general_components_f32\"},\n    {\"statement\": \"num::Mat3x3::from_rotation_z.1\", \"test\": \"from_rotation_z_signs_at_pi_over_2\"},\n    {\"statement\": \"num::Mat3x3::from_axis_angle.1\", \"test\": \"from_axis_angle_x_unit_axis_matches_rotation_x\"},\n    {\"statement\": \"num::Mat3x3::from_axis_angle.1\", \"test\": \"from_axis_angle_y_unit_axis_matches_rotation_y\"},\n    {\"statement\": \"num::Mat3x3::from_axis_angle.1\", \"test\": \"from_axis_angle_z_unit_axis_matches_rotation_z\"},\n    {\"statement\": \"num::Mat3x3::from_axis_angle.1\", \"test\": \"from_axis_angle_general_formula_f32\"},\n    {\"statement\": \"num::Mat3x3::from_axis_angle.2\", \"test\": \"from_axis_angle_unnormalized_axis_not_normalized\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [],\n  \"acceptance\": \"cargo test -p num --test mat3x3_rotation: FAILED. 0 passed; 15 failed; 0 ignored; 0 measured; 0 filtered out (all panic with 'not yet implemented' as expected)\\ncargo test -p num --release --test mat3x3_rotation: FAILED. 0 passed; 15 failed; 0 ignored; 0 measured; 0 filtered out (same)\\ncargo fmt -p num --check: FORMAT OK\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/mat3x3_rotation.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test mat3x3_rotation --no-run",
+      "exit": 0,
+      "output": "ing: unused variable: `n`\n  --> crates/num/src/mat4x4.rs:81:21\n   |\n81 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:103:18\n    |\n103 |     fn add(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:110:18\n    |\n110 |     fn sub(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:117:18\n    |\n117 |     fn mul(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:124:18\n    |\n124 |     fn mul(self, other: Vec4<T>) -> Vec4<T> {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:131:18\n    |\n131 |     fn mul(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:138:18\n    |\n138 |     fn div(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:145:18\n    |\n145 |     fn rem(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:151:30\n    |\n151 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:157:30\n    |\n157 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:163:30\n    |\n163 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:169:30\n    |\n169 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:175:30\n    |\n175 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:181:30\n    |\n181 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:195:21\n    |\n195 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:201:29\n    |\n201 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 122 warnings (run `cargo fix --lib -p num` to apply 122 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/mat3x3_rotation.rs (target/debug/build/num/6adf29c39ae85501/out/mat3x3_rotation-6adf29c39ae85501)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test mat3x3_rotation --no-run",
+      "exit": 0,
+      "output": "_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat4x4.rs:81:21\n   |\n81 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:103:18\n    |\n103 |     fn add(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:110:18\n    |\n110 |     fn sub(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:117:18\n    |\n117 |     fn mul(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:124:18\n    |\n124 |     fn mul(self, other: Vec4<T>) -> Vec4<T> {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:131:18\n    |\n131 |     fn mul(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:138:18\n    |\n138 |     fn div(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:145:18\n    |\n145 |     fn rem(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:151:30\n    |\n151 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:157:30\n    |\n157 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:163:30\n    |\n163 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:169:30\n    |\n169 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:175:30\n    |\n175 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:181:30\n    |\n181 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:195:21\n    |\n195 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:201:29\n    |\n201 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 122 warnings (run `cargo fix --lib -p num` to apply 122 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/mat3x3_rotation.rs (target/release/build/num/5073ecf63d4eddf0/out/mat3x3_rotation-5073ecf63d4eddf0)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

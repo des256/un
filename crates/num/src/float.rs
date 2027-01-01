@@ -95,7 +95,6 @@ impl Float for f32 {
     const FRAC_1_PI: Self = std::f32::consts::FRAC_1_PI;
     const FRAC_1_SQRT_2: Self = std::f32::consts::FRAC_1_SQRT_2;
 
-    #[inline]
     fn min(self, other: Self) -> Self {
         if self.is_nan() {
             other
@@ -107,7 +106,7 @@ impl Float for f32 {
             other
         }
     }
-    #[inline]
+
     fn max(self, other: Self) -> Self {
         if self.is_nan() {
             other
@@ -119,47 +118,47 @@ impl Float for f32 {
             other
         }
     }
-    #[inline]
+
     fn clamp(self, lo: Self, hi: Self) -> Self {
         f32::clamp(self, lo, hi)
     }
-    #[inline]
+
     fn is_nan(self) -> bool {
         f32::is_nan(self)
     }
-    #[inline]
+
     fn is_infinite(self) -> bool {
         f32::is_infinite(self)
     }
-    #[inline]
+
     fn is_finite(self) -> bool {
         f32::is_finite(self)
     }
-    #[inline]
+
     fn to_bits(self) -> Self::Bits {
         f32::to_bits(self)
     }
-    #[inline]
+
     fn from_bits(n: Self::Bits) -> Self {
         f32::from_bits(n)
     }
-    #[inline]
+
     fn total_cmp(&self, other: &Self) -> Ordering {
         f32::total_cmp(self, other)
     }
-    #[inline]
+
     fn floor(self) -> Self {
         f32::floor(self)
     }
-    #[inline]
+
     fn ceil(self) -> Self {
         f32::ceil(self)
     }
-    #[inline]
+
     fn round(self) -> Self {
         f32::round(self)
     }
-    #[inline]
+
     fn round_even(self) -> Self {
         let f = self.floor();
         let diff = self - f;
@@ -173,160 +172,160 @@ impl Float for f32 {
             f + Self::ONE
         }
     }
-    #[inline]
+
     fn trunc(self) -> Self {
         f32::trunc(self)
     }
-    #[inline]
+
     fn fract(self) -> Self {
         f32::fract(self)
     }
-    #[inline]
+
     fn fract_gl(self) -> Self {
         self - self.floor()
     }
-    #[inline]
+
     fn modulo(self, other: Self) -> Self {
         self - other * (self / other).floor()
     }
-    #[inline]
+
     fn sqrt(self) -> Self {
         f32::sqrt(self)
     }
-    #[inline]
+
     fn inverse_sqrt(self) -> Self {
         Self::ONE / f32::sqrt(self)
     }
-    #[inline]
+
     fn cbrt(self) -> Self {
         f32::cbrt(self)
     }
-    #[inline]
+
     fn recip(self) -> Self {
         f32::recip(self)
     }
-    #[inline]
+
     fn powi(self, n: i32) -> Self {
         f32::powi(self, n)
     }
-    #[inline]
+
     fn powf(self, other: Self) -> Self {
         f32::powf(self, other)
     }
-    #[inline]
+
     fn exp(self) -> Self {
         f32::exp(self)
     }
-    #[inline]
+
     fn exp2(self) -> Self {
         f32::exp2(self)
     }
-    #[inline]
+
     fn exp_m1(self) -> Self {
         f32::exp_m1(self)
     }
-    #[inline]
+
     fn ln(self) -> Self {
         f32::ln(self)
     }
-    #[inline]
+
     fn log2(self) -> Self {
         f32::log2(self)
     }
-    #[inline]
+
     fn log10(self) -> Self {
         f32::log10(self)
     }
-    #[inline]
+
     fn ln_1p(self) -> Self {
         f32::ln_1p(self)
     }
-    #[inline]
+
     fn sin(self) -> Self {
         f32::sin(self)
     }
-    #[inline]
+
     fn cos(self) -> Self {
         f32::cos(self)
     }
-    #[inline]
+
     fn tan(self) -> Self {
         f32::tan(self)
     }
-    #[inline]
+
     fn asin(self) -> Self {
         f32::asin(self)
     }
-    #[inline]
+
     fn acos(self) -> Self {
         f32::acos(self)
     }
-    #[inline]
+
     fn atan(self) -> Self {
         f32::atan(self)
     }
-    #[inline]
+
     fn atan2(self, other: Self) -> Self {
         f32::atan2(self, other)
     }
-    #[inline]
+
     fn sin_cos(self) -> (Self, Self) {
         f32::sin_cos(self)
     }
-    #[inline]
+
     fn sinh(self) -> Self {
         f32::sinh(self)
     }
-    #[inline]
+
     fn cosh(self) -> Self {
         f32::cosh(self)
     }
-    #[inline]
+
     fn tanh(self) -> Self {
         f32::tanh(self)
     }
-    #[inline]
+
     fn asinh(self) -> Self {
         f32::asinh(self)
     }
-    #[inline]
+
     fn acosh(self) -> Self {
         f32::acosh(self)
     }
-    #[inline]
+
     fn atanh(self) -> Self {
         f32::atanh(self)
     }
-    #[inline]
+
     fn to_radians(self) -> Self {
         f32::to_radians(self)
     }
-    #[inline]
+
     fn to_degrees(self) -> Self {
         f32::to_degrees(self)
     }
-    #[inline]
+
     fn mul_add(self, a: Self, b: Self) -> Self {
         f32::mul_add(self, a, b)
     }
-    #[inline]
+
     fn hypot(self, other: Self) -> Self {
         f32::hypot(self, other)
     }
-    #[inline]
+
     fn mix(self, other: Self, t: Self) -> Self {
         self * (Self::ONE - t) + other * t
     }
-    #[inline]
+
     fn step(self, edge: Self) -> Self {
         if self < edge { Self::ZERO } else { Self::ONE }
     }
-    #[inline]
+
     fn smoothstep(self, lo: Self, hi: Self) -> Self {
         let t = ((self - lo) / (hi - lo)).clamp(Self::ZERO, Self::ONE);
         t * t * ((Self::ONE + Self::TWO) - Self::TWO * t)
     }
-    #[inline]
+
     fn saturate(self) -> Self {
         self.clamp(Self::ZERO, Self::ONE)
     }
@@ -351,7 +350,6 @@ impl Float for f64 {
     const FRAC_1_PI: Self = std::f64::consts::FRAC_1_PI;
     const FRAC_1_SQRT_2: Self = std::f64::consts::FRAC_1_SQRT_2;
 
-    #[inline]
     fn min(self, other: Self) -> Self {
         if self.is_nan() {
             other
@@ -363,7 +361,7 @@ impl Float for f64 {
             other
         }
     }
-    #[inline]
+
     fn max(self, other: Self) -> Self {
         if self.is_nan() {
             other
@@ -375,47 +373,47 @@ impl Float for f64 {
             other
         }
     }
-    #[inline]
+
     fn clamp(self, lo: Self, hi: Self) -> Self {
         f64::clamp(self, lo, hi)
     }
-    #[inline]
+
     fn is_nan(self) -> bool {
         f64::is_nan(self)
     }
-    #[inline]
+
     fn is_infinite(self) -> bool {
         f64::is_infinite(self)
     }
-    #[inline]
+
     fn is_finite(self) -> bool {
         f64::is_finite(self)
     }
-    #[inline]
+
     fn to_bits(self) -> Self::Bits {
         f64::to_bits(self)
     }
-    #[inline]
+
     fn from_bits(n: Self::Bits) -> Self {
         f64::from_bits(n)
     }
-    #[inline]
+
     fn total_cmp(&self, other: &Self) -> Ordering {
         f64::total_cmp(self, other)
     }
-    #[inline]
+
     fn floor(self) -> Self {
         f64::floor(self)
     }
-    #[inline]
+
     fn ceil(self) -> Self {
         f64::ceil(self)
     }
-    #[inline]
+
     fn round(self) -> Self {
         f64::round(self)
     }
-    #[inline]
+
     fn round_even(self) -> Self {
         let f = self.floor();
         let diff = self - f;
@@ -429,160 +427,160 @@ impl Float for f64 {
             f + Self::ONE
         }
     }
-    #[inline]
+
     fn trunc(self) -> Self {
         f64::trunc(self)
     }
-    #[inline]
+
     fn fract(self) -> Self {
         f64::fract(self)
     }
-    #[inline]
+
     fn fract_gl(self) -> Self {
         self - self.floor()
     }
-    #[inline]
+
     fn modulo(self, other: Self) -> Self {
         self - other * (self / other).floor()
     }
-    #[inline]
+
     fn sqrt(self) -> Self {
         f64::sqrt(self)
     }
-    #[inline]
+
     fn inverse_sqrt(self) -> Self {
         Self::ONE / f64::sqrt(self)
     }
-    #[inline]
+
     fn cbrt(self) -> Self {
         f64::cbrt(self)
     }
-    #[inline]
+
     fn recip(self) -> Self {
         f64::recip(self)
     }
-    #[inline]
+
     fn powi(self, n: i32) -> Self {
         f64::powi(self, n)
     }
-    #[inline]
+
     fn powf(self, other: Self) -> Self {
         f64::powf(self, other)
     }
-    #[inline]
+
     fn exp(self) -> Self {
         f64::exp(self)
     }
-    #[inline]
+
     fn exp2(self) -> Self {
         f64::exp2(self)
     }
-    #[inline]
+
     fn exp_m1(self) -> Self {
         f64::exp_m1(self)
     }
-    #[inline]
+
     fn ln(self) -> Self {
         f64::ln(self)
     }
-    #[inline]
+
     fn log2(self) -> Self {
         f64::log2(self)
     }
-    #[inline]
+
     fn log10(self) -> Self {
         f64::log10(self)
     }
-    #[inline]
+
     fn ln_1p(self) -> Self {
         f64::ln_1p(self)
     }
-    #[inline]
+
     fn sin(self) -> Self {
         f64::sin(self)
     }
-    #[inline]
+
     fn cos(self) -> Self {
         f64::cos(self)
     }
-    #[inline]
+
     fn tan(self) -> Self {
         f64::tan(self)
     }
-    #[inline]
+
     fn asin(self) -> Self {
         f64::asin(self)
     }
-    #[inline]
+
     fn acos(self) -> Self {
         f64::acos(self)
     }
-    #[inline]
+
     fn atan(self) -> Self {
         f64::atan(self)
     }
-    #[inline]
+
     fn atan2(self, other: Self) -> Self {
         f64::atan2(self, other)
     }
-    #[inline]
+
     fn sin_cos(self) -> (Self, Self) {
         f64::sin_cos(self)
     }
-    #[inline]
+
     fn sinh(self) -> Self {
         f64::sinh(self)
     }
-    #[inline]
+
     fn cosh(self) -> Self {
         f64::cosh(self)
     }
-    #[inline]
+
     fn tanh(self) -> Self {
         f64::tanh(self)
     }
-    #[inline]
+
     fn asinh(self) -> Self {
         f64::asinh(self)
     }
-    #[inline]
+
     fn acosh(self) -> Self {
         f64::acosh(self)
     }
-    #[inline]
+
     fn atanh(self) -> Self {
         f64::atanh(self)
     }
-    #[inline]
+
     fn to_radians(self) -> Self {
         f64::to_radians(self)
     }
-    #[inline]
+
     fn to_degrees(self) -> Self {
         f64::to_degrees(self)
     }
-    #[inline]
+
     fn mul_add(self, a: Self, b: Self) -> Self {
         f64::mul_add(self, a, b)
     }
-    #[inline]
+
     fn hypot(self, other: Self) -> Self {
         f64::hypot(self, other)
     }
-    #[inline]
+
     fn mix(self, other: Self, t: Self) -> Self {
         self * (Self::ONE - t) + other * t
     }
-    #[inline]
+
     fn step(self, edge: Self) -> Self {
         if self < edge { Self::ZERO } else { Self::ONE }
     }
-    #[inline]
+
     fn smoothstep(self, lo: Self, hi: Self) -> Self {
         let t = ((self - lo) / (hi - lo)).clamp(Self::ZERO, Self::ONE);
         t * t * ((Self::ONE + Self::TWO) - Self::TWO * t)
     }
-    #[inline]
+
     fn saturate(self) -> Self {
         self.clamp(Self::ZERO, Self::ONE)
     }

@@ -1,0 +1,39 @@
+{
+  "findings": [
+    {
+      "cause": "implementation",
+      "tasks": ["T2", "T3"],
+      "statements": ["num.7", "num::Float::mix.1"],
+      "file": null,
+      "summary": "The new statement [num.7] exposed an existing deviation: Float::mix was implemented as `self + (other - self) * t` although [num::Float::mix.1] has given `self * (1 - t) + other * t` since cycle 0002. T2's test mix_expression_evaluated_as_written_f64 failed on it and the code was corrected. The specification was right; cycle 0002's test (T7) had chosen inputs on which both forms agree."
+    },
+    {
+      "cause": "decomposition",
+      "tasks": ["T3", "T4"],
+      "statements": ["num.7", "num.8"],
+      "file": null,
+      "summary": "T3 corrected mix, which belongs to [num.7] and therefore to T4; T4 then changed nothing. Planner error: T3's acceptance list contained tests/float_shader.rs, a file written by T2, although T3 does not depend on T2. T3 could only pass by fixing code outside its statements, and in a parallel run its result would have depended on timing. An impl task's acceptance must only name test files written by tasks it depends on."
+    },
+    {
+      "cause": "test",
+      "tasks": ["T2"],
+      "statements": ["num.7"],
+      "file": null,
+      "summary": "[num.7] (an expression is evaluated as written) can only be tested where a rearranged form gives different bits. T2 reports that the f32 mix test does not detect the old form for its inputs and only the f64 test does, and that for expressions such as `self - self.floor()` no plausible rearrangement differs at all. The statement is precise, but a violation is not always observable; no change to the specification is proposed."
+    },
+    {
+      "cause": "decomposition",
+      "tasks": ["T1"],
+      "statements": ["num::Float.6", "num::Float.7", "num::Float.8"],
+      "file": null,
+      "summary": "T1's tests passed as soon as they were written, because the statements relax what was already implemented; the tests were never seen failing. Checked after the cycle instead: with all #[inline] attributes removed from crates/num/src/float.rs, all 446 tests of the num crate pass in debug and in release. In cycle 0002 the same change made cosh_matches_primitive_f32 fail in release, so the fragility described in genus/feedback/float-result-exactness.md is gone."
+    },
+    {
+      "cause": "decomposition",
+      "tasks": ["T1", "T2", "T3", "T4"],
+      "statements": [],
+      "file": null,
+      "summary": "Measurement: 4 tasks, all DONE on the first attempt, no retries, no BLOCKED; T4 changed no files. Integration passes in both profiles (913 test results, none failing). No finding concerns genus/, so no feedback file was written. The skeleton changes of this cycle (signed.rs, integer.rs, float.rs constants) needed no task: the implementation already had that shape."
+    }
+  ]
+}

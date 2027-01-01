@@ -51,7 +51,7 @@ pub trait Integer:
 }
 
 macro_rules! integer {
-    ($($t:ty)*) => {$(
+    ($sign:expr, $($t:ty)*) => {$(
         impl Integer for $t {
             const BITS: u32 = <$t>::BITS;
 
@@ -87,5 +87,5 @@ macro_rules! integer {
     )*};
 }
 
-integer!(u8 u16 u32 u64 usize);
-integer!(i8 i16 i32 i64 isize);
+integer!(false, u8 u16 u32 u64 usize);
+integer!(true, i8 i16 i32 i64 isize);

@@ -12,6 +12,7 @@ A method that has the name of a method of the Rust primitives behaves as that me
 - **scalar**: A value of a type that implements `Scalar`.
 - **component**: One of the scalars a vector is made of. Components are numbered from 0 in field order, so `x` is component 0 and `y` is component 1.
 - **component-wise**: An operation on vectors is component-wise when component `i` of the result is computed from component `i` of each operand and from nothing else.
+- **transcendental method**: One of the `Float` methods `cbrt()`, `powi()`, `powf()`, `exp()`, `exp2()`, `exp_m1()`, `ln()`, `log2()`, `log10()`, `ln_1p()`, `sin()`, `cos()`, `tan()`, `asin()`, `acos()`, `atan()`, `atan2()`, `sin_cos()`, `sinh()`, `cosh()`, `tanh()`, `asinh()`, `acosh()`, `atanh()` and `hypot()`.
 - **mask**: A vector with `bool` components that holds the outcome of a component-wise test.
 
 ## Features
@@ -29,6 +30,8 @@ A method that has the name of a method of the Rust primitives behaves as that me
 - [num.4] Tests do not exercise integer overflow of an operator, `abs()` or `pow()`.
 - [num.5] A method of `Scalar`, `Signed`, `Integer` or `Float` that has the name of a method the primitive has itself behaves as that method does.
 - [num.6] A method whose name ends in `_gl` behaves as GLSL 4.60 defines the operation.
+- [num.7] Where a statement gives a float result as an expression, the result is that expression evaluated as written, with its operations in the order shown.
+- [num.8] Where such an expression uses a transcendental method, the result is within the distance that [num::Float.7] allows for that method.
 
 ### `Scalar`
 
@@ -71,6 +74,9 @@ A method that has the name of a method of the Rust primitives behaves as that me
 - [num::Float.3] `min()`, `max()`, `clamp()`, `is_nan()`, `is_infinite()`, `is_finite()`, `to_bits()`, `from_bits()`, `total_cmp()`, `floor()`, `ceil()`, `round()`, `trunc()`, `fract()`, `sqrt()`, `cbrt()`, `recip()`, `powf()`, `exp()`, `exp2()`, `exp_m1()`, `ln()`, `log2()`, `log10()`, `ln_1p()`, `sin()`, `cos()`, `tan()`, `asin()`, `acos()`, `atan()`, `atan2()`, `sin_cos()`, `sinh()`, `cosh()`, `tanh()`, `asinh()`, `acosh()`, `atanh()`, `to_radians()`, `to_degrees()`, `mul_add()` and `hypot()` have the behavior of the primitive's own method of the same name, including when it panics.
 - [num::Float.4] Angles are in radians.
 - [num::Float.5] The results of the transcendental methods (`sin()`, `exp()`, `ln()` and the like) are not required to be bit-identical on every platform.
+- [num::Float.6] For a method that is not a transcendental method, [num::Float.3] means that it returns exactly the result of the primitive's own method.
+- [num::Float.7] For a transcendental method, [num::Float.3] means that it returns a result `r` for which `(r - p).abs()` is at most `4 * EPSILON * p.abs()`, where `p` is the result of the primitive's own method.
+- [num::Float.8] Where the primitive's own method returns NaN, zero or an infinity, a transcendental method returns the same.
 - [num::Float::round.1] `round()` rounds a value halfway between two integers away from zero.
 - [num::Float::round_even.1] `round_even()` rounds to the nearest integer, and a value halfway between two integers to the even one.
 - [num::Float::fract_gl.1] `fract_gl()` returns `self - self.floor()`.

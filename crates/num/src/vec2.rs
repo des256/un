@@ -24,7 +24,11 @@ impl<T: Scalar> Vec2<T> {
     };
 
     pub fn extend(self, z: T) -> Vec3<T> {
-        todo!()
+        Vec3 {
+            x: self.x,
+            y: self.y,
+            z,
+        }
     }
 }
 

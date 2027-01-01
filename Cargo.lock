@@ -3,6 +3,14 @@
 version = 4
 
 [[package]]
+name = "compute"
+version = "0.0.0"
+dependencies = [
+ "compute_macros",
+ "num",
+]
+
+[[package]]
 name = "compute_macros"
 version = "0.0.0"
 

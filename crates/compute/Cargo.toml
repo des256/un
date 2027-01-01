@@ -1,0 +1,9 @@
+[package]
+name = "compute"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+num = { path = "../num" }
+compute_macros = { path = "../compute_macros" }

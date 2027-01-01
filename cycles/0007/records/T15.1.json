@@ -1,0 +1,117 @@
+{
+  "task": "T15",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/graph_region.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::Graph::region.1",
+        "test": "region_calls_build_once_and_returns_result"
+      },
+      {
+        "statement": "compute::Graph::region.1",
+        "test": "region_added_with_correct_name_and_licence"
+      },
+      {
+        "statement": "compute::Graph::region.1",
+        "test": "region_parent_is_the_region_that_was_current"
+      },
+      {
+        "statement": "compute::Graph::region.1",
+        "test": "region_nested_parent_is_enclosing_region"
+      },
+      {
+        "statement": "compute::Graph::region.2",
+        "test": "step_before_any_region_belongs_to_root"
+      },
+      {
+        "statement": "compute::Graph::region.2",
+        "test": "step_inside_region_belongs_to_that_region"
+      },
+      {
+        "statement": "compute::Graph::region.3",
+        "test": "region_is_current_inside_and_root_restored_outside"
+      },
+      {
+        "statement": "compute::Graph::region.3",
+        "test": "previous_region_restored_after_nested"
+      },
+      {
+        "statement": "compute::Graph::region_info.1",
+        "test": "region_info_returns_some_with_correct_data"
+      },
+      {
+        "statement": "compute::Graph::region_info.1",
+        "test": "region_info_returns_none_for_nonexistent_region"
+      },
+      {
+        "statement": "compute::Graph::region_info.1",
+        "test": "region_info_returns_none_before_any_added_for_id_1"
+      },
+      {
+        "statement": "compute::Graph::region.4",
+        "test": "root_is_region_zero"
+      },
+      {
+        "statement": "compute::Graph::region.4",
+        "test": "added_regions_numbered_sequentially_after_root"
+      },
+      {
+        "statement": "compute::ir::Function.1",
+        "test": "owned_function_has_empty_regions_and_sizes"
+      },
+      {
+        "statement": "compute::ir::Function.1",
+        "test": "owned_if_functions_have_empty_regions_and_sizes"
+      },
+      {
+        "statement": "compute::ir::Step.1",
+        "test": "owned_function_steps_have_root_region"
+      },
+      {
+        "statement": "compute::ir::Step.1",
+        "test": "owned_if_function_steps_have_root_region"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "ambiguous",
+        "statements": [
+          "compute::ir::Step.1"
+        ],
+        "note": "The semantic half of this statement\u2014'belongs to the region of the step that owns the function' as an execution/licence-scoping rule\u2014is not directly observable through the public IR. The structural consequence (owned-function steps store region ROOT rather than the owner's region id) IS tested. The execution meaning is not tested because the reference executor ignores licences (compute::cpu::Reference.1)."
+      }
+    ],
+    "acceptance": "cargo test -p compute --test graph_region: FAILED 0 passed 17 failed (all todo!()); cargo test -p compute --release --test graph_region: FAILED 0 passed 17 failed (all todo!()); cargo fmt -p compute --check: clean"
+  },
+  "stdout_tail": "All three acceptance checks pass as expected (17 tests compile + fail only at `todo!()` in both profiles; `cargo fmt --check` is clean).\n\n```json\n{\"status\": \"DONE\", \"files\": [\"crates/compute/tests/graph_region.rs\"],\n \"tests\": [\n   {\"statement\": \"compute::Graph::region.1\", \"test\": \"region_calls_build_once_and_returns_result\"},\n   {\"statement\": \"compute::Graph::region.1\", \"test\": \"region_added_with_correct_name_and_licence\"},\n   {\"statement\": \"compute::Graph::region.1\", \"test\": \"region_parent_is_the_region_that_was_current\"},\n   {\"statement\": \"compute::Graph::region.1\", \"test\": \"region_nested_parent_is_enclosing_region\"},\n   {\"statement\": \"compute::Graph::region.2\", \"test\": \"step_before_any_region_belongs_to_root\"},\n   {\"statement\": \"compute::Graph::region.2\", \"test\": \"step_inside_region_belongs_to_that_region\"},\n   {\"statement\": \"compute::Graph::region.3\", \"test\": \"region_is_current_inside_and_root_restored_outside\"},\n   {\"statement\": \"compute::Graph::region.3\", \"test\": \"previous_region_restored_after_nested\"},\n   {\"statement\": \"compute::Graph::region_info.1\", \"test\": \"region_info_returns_some_with_correct_data\"},\n   {\"statement\": \"compute::Graph::region_info.1\", \"test\": \"region_info_returns_none_for_nonexistent_region\"},\n   {\"statement\": \"compute::Graph::region_info.1\", \"test\": \"region_info_returns_none_before_any_added_for_id_1\"},\n   {\"statement\": \"compute::Graph::region.4\", \"test\": \"root_is_region_zero\"},\n   {\"statement\": \"compute::Graph::region.4\", \"test\": \"added_regions_numbered_sequentially_after_root\"},\n   {\"statement\": \"compute::ir::Function.1\", \"test\": \"owned_function_has_empty_regions_and_sizes\"},\n   {\"statement\": \"compute::ir::Function.1\", \"test\": \"owned_if_functions_have_empty_regions_and_sizes\"},\n   {\"statement\": \"compute::ir::Step.1\", \"test\": \"owned_function_steps_have_root_region\"},\n   {\"statement\": \"compute::ir::Step.1\", \"test\": \"owned_if_function_steps_have_root_region\"}\n ],\n \"untestable\": [],\n \"concerns\": [\n   {\"cause\": \"ambiguous\", \"statements\": [\"compute::ir::Step.1\"],\n    \"note\": \"The semantic half of this statement\u2014'belongs to the region of the step that owns the function' as an execution/licence-scoping rule\u2014is not directly observable through the public IR. The structural consequence (owned-function steps store region ROOT rather than the owner's region id) IS tested. The execution meaning is not tested because the reference executor ignores licences (compute::cpu::Reference.1).\"}\n ],\n \"acceptance\": \"cargo test -p compute --test graph_region: FAILED 0 passed 17 failed (all todo!()); cargo test -p compute --release --test graph_region: FAILED 0 passed 17 failed (all todo!()); cargo fmt -p compute --check: clean\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/graph_region.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test graph_region --no-run",
+      "exit": 0,
+      "output": "15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n  Executable tests/graph_region.rs (target/debug/build/compute/9b8e170b081e5b02/out/graph_region-9b8e170b081e5b02)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test graph_region --no-run",
+      "exit": 0,
+      "output": "val.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/graph_region.rs (target/release/build/compute/238d6cbb1bbb6274/out/graph_region-238d6cbb1bbb6274)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

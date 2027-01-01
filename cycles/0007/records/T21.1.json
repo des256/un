@@ -1,0 +1,154 @@
+{
+  "task": "T21",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/ref_control.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::ir::Op::If.1",
+        "test": "op_if_inputs_are_bool_then_values"
+      },
+      {
+        "statement": "compute::ir::Op::If.1",
+        "test": "op_if_owns_exactly_two_functions"
+      },
+      {
+        "statement": "compute::ir::Op::If.1",
+        "test": "op_if_function_parameters_are_the_captured_values"
+      },
+      {
+        "statement": "compute::ir::Op::If.1",
+        "test": "op_if_function_results_have_same_types"
+      },
+      {
+        "statement": "compute::ir::Op::If.1",
+        "test": "op_if_true_selects_first_function_result_element"
+      },
+      {
+        "statement": "compute::ir::Op::If.1",
+        "test": "op_if_false_selects_second_function_result_element"
+      },
+      {
+        "statement": "compute::ir::Op::If.1",
+        "test": "op_if_tensor_step_is_op_if_with_two_functions"
+      },
+      {
+        "statement": "compute::ir::Op::If.1",
+        "test": "op_if_tensor_true_branch_returns_first_function_result"
+      },
+      {
+        "statement": "compute::ir::Op::If.1",
+        "test": "op_if_tensor_false_branch_returns_second_function_result"
+      },
+      {
+        "statement": "compute::ir::Op::Loop.1",
+        "test": "op_loop_inputs_are_u32_count_then_carried"
+      },
+      {
+        "statement": "compute::ir::Op::Loop.1",
+        "test": "op_loop_owns_exactly_one_function"
+      },
+      {
+        "statement": "compute::ir::Op::Loop.1",
+        "test": "op_loop_function_first_param_is_u32_iteration_number"
+      },
+      {
+        "statement": "compute::ir::Op::Loop.1",
+        "test": "op_loop_function_params_include_carried_type"
+      },
+      {
+        "statement": "compute::ir::Op::Loop.1",
+        "test": "op_loop_function_first_result_is_bool"
+      },
+      {
+        "statement": "compute::ir::Op::Loop.1",
+        "test": "op_loop_function_results_include_carried_type"
+      },
+      {
+        "statement": "compute::ir::Op::Loop.1",
+        "test": "op_loop_tensor_step_has_u32_count_input_and_one_function"
+      },
+      {
+        "statement": "compute::ir::Op::Loop.2",
+        "test": "op_loop_count_zero_returns_initial_value_element"
+      },
+      {
+        "statement": "compute::ir::Op::Loop.2",
+        "test": "op_loop_iteration_numbers_are_0_1_2_sequential"
+      },
+      {
+        "statement": "compute::ir::Op::Loop.2",
+        "test": "op_loop_each_iteration_receives_carried_value_from_previous"
+      },
+      {
+        "statement": "compute::ir::Op::Loop.2",
+        "test": "op_loop_tensor_count_zero_returns_initial_tensor"
+      },
+      {
+        "statement": "compute::ir::Op::Loop.2",
+        "test": "op_loop_tensor_runs_exactly_count_times"
+      },
+      {
+        "statement": "compute::ir::Op.1",
+        "test": "op_if_tensor_step_is_op_if_with_two_functions"
+      },
+      {
+        "statement": "compute::ir::Op.1",
+        "test": "op_if_tensor_true_branch_returns_first_function_result"
+      },
+      {
+        "statement": "compute::ir::Op.1",
+        "test": "op_if_tensor_false_branch_returns_second_function_result"
+      },
+      {
+        "statement": "compute::ir::Op.1",
+        "test": "op_loop_tensor_step_has_u32_count_input_and_one_function"
+      },
+      {
+        "statement": "compute::ir::Op.1",
+        "test": "op_loop_tensor_count_zero_returns_initial_tensor"
+      },
+      {
+        "statement": "compute::ir::Op.1",
+        "test": "op_loop_tensor_runs_exactly_count_times"
+      }
+    ],
+    "untestable": [
+      {
+        "statement": "compute::ir::Op::Loop.2",
+        "reason": "The clause 'until \u2026 a run returns false' cannot be exercised through the public API. Both Builder::repeat() and Graph::repeat() always inject Literal::Bool(true) as the continuation result; there is no public entry point that lets a test supply a false continuation, and the reference executor accepts only a Graph, not a hand-constructed Function."
+      }
+    ],
+    "concerns": [],
+    "acceptance": "cargo test -p compute --test ref_control: FAILED (21 tests, all panic at todo!() \u2014 compiles cleanly). cargo test -p compute --release --test ref_control: same. cargo fmt -p compute --check: OK"
+  },
+  "stdout_tail": "All tests compile and fail only due to `todo!()`. Format passes. Here is the final report:\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/compute/tests/ref_control.rs\"],\n  \"tests\": [\n    {\"statement\": \"compute::ir::Op::If.1\",  \"test\": \"op_if_inputs_are_bool_then_values\"},\n    {\"statement\": \"compute::ir::Op::If.1\",  \"test\": \"op_if_owns_exactly_two_functions\"},\n    {\"statement\": \"compute::ir::Op::If.1\",  \"test\": \"op_if_function_parameters_are_the_captured_values\"},\n    {\"statement\": \"compute::ir::Op::If.1\",  \"test\": \"op_if_function_results_have_same_types\"},\n    {\"statement\": \"compute::ir::Op::If.1\",  \"test\": \"op_if_true_selects_first_function_result_element\"},\n    {\"statement\": \"compute::ir::Op::If.1\",  \"test\": \"op_if_false_selects_second_function_result_element\"},\n    {\"statement\": \"compute::ir::Op::If.1\",  \"test\": \"op_if_tensor_step_is_op_if_with_two_functions\"},\n    {\"statement\": \"compute::ir::Op::If.1\",  \"test\": \"op_if_tensor_true_branch_returns_first_function_result\"},\n    {\"statement\": \"compute::ir::Op::If.1\",  \"test\": \"op_if_tensor_false_branch_returns_second_function_result\"},\n    {\"statement\": \"compute::ir::Op::Loop.1\",\"test\": \"op_loop_inputs_are_u32_count_then_carried\"},\n    {\"statement\": \"compute::ir::Op::Loop.1\",\"test\": \"op_loop_owns_exactly_one_function\"},\n    {\"statement\": \"compute::ir::Op::Loop.1\",\"test\": \"op_loop_function_first_param_is_u32_iteration_number\"},\n    {\"statement\": \"compute::ir::Op::Loop.1\",\"test\": \"op_loop_function_params_include_carried_type\"},\n    {\"statement\": \"compute::ir::Op::Loop.1\",\"test\": \"op_loop_function_first_result_is_bool\"},\n    {\"statement\": \"compute::ir::Op::Loop.1\",\"test\": \"op_loop_function_results_include_carried_type\"},\n    {\"statement\": \"compute::ir::Op::Loop.1\",\"test\": \"op_loop_tensor_step_has_u32_count_input_and_one_function\"},\n    {\"statement\": \"compute::ir::Op::Loop.2\",\"test\": \"op_loop_count_zero_returns_initial_value_element\"},\n    {\"statement\": \"compute::ir::Op::Loop.2\",\"test\": \"op_loop_iteration_numbers_are_0_1_2_sequential\"},\n    {\"statement\": \"compute::ir::Op::Loop.2\",\"test\": \"op_loop_each_iteration_receives_carried_value_from_previous\"},\n    {\"statement\": \"compute::ir::Op::Loop.2\",\"test\": \"op_loop_tensor_count_zero_returns_initial_tensor\"},\n    {\"statement\": \"compute::ir::Op::Loop.2\",\"test\": \"op_loop_tensor_runs_exactly_count_times\"},\n    {\"statement\": \"compute::ir::Op.1\",      \"test\": \"op_if_tensor_step_is_op_if_with_two_functions\"},\n    {\"statement\": \"compute::ir::Op.1\",      \"test\": \"op_if_tensor_true_branch_returns_first_function_result\"},\n    {\"statement\": \"compute::ir::Op.1\",      \"test\": \"op_if_tensor_false_branch_returns_second_function_result\"},\n    {\"statement\": \"compute::ir::Op.1\",      \"test\": \"op_loop_tensor_step_has_u32_count_input_and_one_function\"},\n    {\"statement\": \"compute::ir::Op.1\",      \"test\": \"op_loop_tensor_count_zero_returns_initial_tensor\"},\n    {\"statement\": \"compute::ir::Op.1\",      \"test\": \"op_loop_tensor_runs_exactly_count_times\"}\n  ],\n  \"untestable\": [\n    {\n      \"statement\": \"compute::ir::Op::Loop.2\",\n      \"reason\": \"The clause 'until \u2026 a run returns false' cannot be exercised through the public API. Both Builder::repeat() and Graph::repeat() always inject Literal::Bool(true) as the continuation result; there is no public entry point that lets a test supply a false continuation, and the reference executor accepts only a Graph, not a hand-constructed Function.\"\n    }\n  ],\n  \"concerns\": [],\n  \"acceptance\": \"cargo test -p compute --test ref_control: FAILED (21 tests, all panic at todo!() \u2014 compiles cleanly). cargo test -p compute --release --test ref_control: same. cargo fmt -p compute --check: OK\"\n}\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/ref_control.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test ref_control --no-run",
+      "exit": 0,
+      "output": "layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n   Compiling compute v0.0.0 (/home/desmond/un/crates/compute)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s\n  Executable tests/ref_control.rs (target/debug/build/compute/e93647c855dfdf7e/out/ref_control-e93647c855dfdf7e)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test ref_control --no-run",
+      "exit": 0,
+      "output": "t: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n   Compiling compute v0.0.0 (/home/desmond/un/crates/compute)\n    Finished `release` profile [optimized] target(s) in 0.14s\n  Executable tests/ref_control.rs (target/release/build/compute/a3fdf7ecfd1f963a/out/ref_control-a3fdf7ecfd1f963a)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

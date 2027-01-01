@@ -1,0 +1,104 @@
+{
+  "task": "T23",
+  "kind": "test",
+  "attempt": 2,
+  "verdict": "acceptance-failed",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/macro_element.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute_macros::Element.1",
+        "test": "derive_implements_element"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "derive_layout_is_layout_struct"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "derive_layout_struct_name"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "derive_layout_one_field_per_struct_field"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "derive_layout_fields_in_declaration_order"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "derive_field_layouts_match_field_types"
+      },
+      {
+        "statement": "compute_macros::Element.3",
+        "test": "derive_first_field_offset_is_zero"
+      },
+      {
+        "statement": "compute_macros::Element.3",
+        "test": "derive_field_offsets_are_cumulative_sizes"
+      },
+      {
+        "statement": "compute_macros::Element.3",
+        "test": "derive_struct_size_with_composite_field"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "derive_write_read_roundtrip"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "derive_write_places_fields_at_offsets"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "derive_read_extracts_fields_from_offsets"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "derive_write_read_roundtrip_triple"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "other",
+        "statements": [
+          "compute_macros::Element.1",
+          "compute_macros::Element.2",
+          "compute_macros::Element.3",
+          "compute_macros::Element.4"
+        ],
+        "note": "The test file does not compile against the current skeleton because derive_element is todo!(), which panics at compile time when any #[derive(Element)] attribute is processed (error: proc-macro derive panicked). All 41 compile errors are downstream of these 4 panics. The tests will compile and run once derive_element is implemented. cargo fmt -p compute --check passes cleanly."
+      }
+    ],
+    "acceptance": "cargo test -p compute --test macro_element: exit 101, 41 errors \u2014 all 'proc-macro derive panicked' plus downstream E0277/E0599 errors from the four struct definitions. cargo test -p compute --release --test macro_element: same errors. cargo fmt -p compute --check: exit 0, no output."
+  },
+  "stdout_tail": "The test file is complete and correctly formatted. The failures are all from `proc-macro derive panicked` (the `todo!()` in `derive_element`) \u2014 all downstream errors vanish once the macro is implemented.\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/compute/tests/macro_element.rs\"],\n  \"tests\": [\n    {\"statement\": \"compute_macros::Element.1\", \"test\": \"derive_implements_element\"},\n    {\"statement\": \"compute_macros::Element.2\", \"test\": \"derive_layout_is_layout_struct\"},\n    {\"statement\": \"compute_macros::Element.2\", \"test\": \"derive_layout_struct_name\"},\n    {\"statement\": \"compute_macros::Element.2\", \"test\": \"derive_layout_one_field_per_struct_field\"},\n    {\"statement\": \"compute_macros::Element.2\", \"test\": \"derive_layout_fields_in_declaration_order\"},\n    {\"statement\": \"compute_macros::Element.2\", \"test\": \"derive_field_layouts_match_field_types\"},\n    {\"statement\": \"compute_macros::Element.3\", \"test\": \"derive_first_field_offset_is_zero\"},\n    {\"statement\": \"compute_macros::Element.3\", \"test\": \"derive_field_offsets_are_cumulative_sizes\"},\n    {\"statement\": \"compute_macros::Element.3\", \"test\": \"derive_struct_size_with_composite_field\"},\n    {\"statement\": \"compute_macros::Element.4\", \"test\": \"derive_write_read_roundtrip\"},\n    {\"statement\": \"compute_macros::Element.4\", \"test\": \"derive_write_places_fields_at_offsets\"},\n    {\"statement\": \"compute_macros::Element.4\", \"test\": \"derive_read_extracts_fields_from_offsets\"},\n    {\"statement\": \"compute_macros::Element.4\", \"test\": \"derive_write_read_roundtrip_triple\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"other\",\n      \"statements\": [\"compute_macros::Element.1\", \"compute_macros::Element.2\", \"compute_macros::Element.3\", \"compute_macros::Element.4\"],\n      \"note\": \"The test file does not compile against the current skeleton because derive_element is todo!(), which panics at compile time when any #[derive(Element)] attribute is processed (error: proc-macro derive panicked). All 41 compile errors are downstream of these 4 panics. The tests will compile and run once derive_element is implemented. cargo fmt -p compute --check passes cleanly.\"\n    }\n  ],\n  \"acceptance\": \"cargo test -p compute --test macro_element: exit 101, 41 errors \u2014 all 'proc-macro derive panicked' plus downstream E0277/E0599 errors from the four struct definitions. cargo test -p compute --release --test macro_element: same errors. cargo fmt -p compute --check: exit 0, no output.\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/macro_element.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test macro_element --no-run",
+      "exit": 101,
+      "output": "nt.rs:236:9\n    |\n  8 | struct TwoScalars {\n    | ----------------- method `write` not found for this struct\n...\n236 |     val.write(&mut bytes);\n    |         ^^^^^ method not found in `TwoScalars`\n    |\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following traits define an item `write`, perhaps you need to implement one of them:\n            candidate #1: `Hasher`\n            candidate #2: `compute::Element`\n            candidate #3: `std::io::Write`\nhelp: some of the expressions' fields have a method of the same name\n    |\n236 |     val.x.write(&mut bytes);\n    |         ++\n236 |     val.y.write(&mut bytes);\n    |         ++\n\nerror[E0599]: no associated function or constant named `read` found for struct `TwoScalars` in the current scope\n   --> crates/compute/tests/macro_element.rs:251:27\n    |\n  8 | struct TwoScalars {\n    | ----------------- associated function or constant `read` not found for this struct\n...\n251 |     let val = TwoScalars::read(&bytes);\n    |                           ^^^^ associated function or constant not found in `TwoScalars`\n    |\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following traits define an item `read`, perhaps you need to implement one of them:\n            candidate #1: `compute::Element`\n            candidate #2: `std::io::Read`\n\nerror[E0599]: no associated function or constant named `LAYOUT` found for struct `Triple` in the current scope\n   --> crates/compute/tests/macro_element.rs:259:30\n    |\n 15 | struct Triple {\n    | ------------- associated function or constant `LAYOUT` not found for this struct\n...\n259 |     let size = match Triple::LAYOUT {\n    |                              ^^^^^^ associated function or constant not found in `Triple`\n    |\n    = note: `Triple` implements similarly named trait `hashbrown::raw::SizedTypeProperties`, but not `std::mem::SizedTypeProperties`\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following trait defines an item `LAYOUT`, perhaps you need to implement it:\n            candidate #1: `compute::Element`\n\nerror[E0599]: no method named `write` found for struct `Triple` in the current scope\n   --> crates/compute/tests/macro_element.rs:269:14\n    |\n 15 | struct Triple {\n    | ------------- method `write` not found for this struct\n...\n269 |     original.write(&mut bytes);\n    |              ^^^^^ method not found in `Triple`\n    |\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following traits define an item `write`, perhaps you need to implement one of them:\n            candidate #1: `Hasher`\n            candidate #2: `compute::Element`\n            candidate #3: `std::io::Write`\nhelp: some of the expressions' fields have a method of the same name\n    |\n269 |     original.a.write(&mut bytes);\n    |              ++\n269 |     original.b.write(&mut bytes);\n    |              ++\n269 |     original.c.write(&mut bytes);\n    |              ++\n\nerror[E0599]: no associated function or constant named `read` found for struct `Triple` in the current scope\n   --> crates/compute/tests/macro_element.rs:270:29\n    |\n 15 | struct Triple {\n    | ------------- associated function or constant `read` not found for this struct\n...\n270 |     let recovered = Triple::read(&bytes);\n    |                             ^^^^ associated function or constant not found in `Triple`\n    |\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following traits define an item `read`, perhaps you need to implement one of them:\n            candidate #1: `compute::Element`\n            candidate #2: `std::io::Read`\n\nSome errors have detailed explanations: E0277, E0599.\nFor more information about an error, try `rustc --explain E0277`.\nerror: could not compile `compute` (test \"macro_element\") due to 41 previous errors\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test macro_element --no-run",
+      "exit": 101,
+      "output": "nt.rs:236:9\n    |\n  8 | struct TwoScalars {\n    | ----------------- method `write` not found for this struct\n...\n236 |     val.write(&mut bytes);\n    |         ^^^^^ method not found in `TwoScalars`\n    |\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following traits define an item `write`, perhaps you need to implement one of them:\n            candidate #1: `Hasher`\n            candidate #2: `compute::Element`\n            candidate #3: `std::io::Write`\nhelp: some of the expressions' fields have a method of the same name\n    |\n236 |     val.x.write(&mut bytes);\n    |         ++\n236 |     val.y.write(&mut bytes);\n    |         ++\n\nerror[E0599]: no associated function or constant named `read` found for struct `TwoScalars` in the current scope\n   --> crates/compute/tests/macro_element.rs:251:27\n    |\n  8 | struct TwoScalars {\n    | ----------------- associated function or constant `read` not found for this struct\n...\n251 |     let val = TwoScalars::read(&bytes);\n    |                           ^^^^ associated function or constant not found in `TwoScalars`\n    |\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following traits define an item `read`, perhaps you need to implement one of them:\n            candidate #1: `compute::Element`\n            candidate #2: `std::io::Read`\n\nerror[E0599]: no associated function or constant named `LAYOUT` found for struct `Triple` in the current scope\n   --> crates/compute/tests/macro_element.rs:259:30\n    |\n 15 | struct Triple {\n    | ------------- associated function or constant `LAYOUT` not found for this struct\n...\n259 |     let size = match Triple::LAYOUT {\n    |                              ^^^^^^ associated function or constant not found in `Triple`\n    |\n    = note: `Triple` implements similarly named trait `hashbrown::raw::SizedTypeProperties`, but not `std::mem::SizedTypeProperties`\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following trait defines an item `LAYOUT`, perhaps you need to implement it:\n            candidate #1: `compute::Element`\n\nerror[E0599]: no method named `write` found for struct `Triple` in the current scope\n   --> crates/compute/tests/macro_element.rs:269:14\n    |\n 15 | struct Triple {\n    | ------------- method `write` not found for this struct\n...\n269 |     original.write(&mut bytes);\n    |              ^^^^^ method not found in `Triple`\n    |\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following traits define an item `write`, perhaps you need to implement one of them:\n            candidate #1: `Hasher`\n            candidate #2: `compute::Element`\n            candidate #3: `std::io::Write`\nhelp: some of the expressions' fields have a method of the same name\n    |\n269 |     original.a.write(&mut bytes);\n    |              ++\n269 |     original.b.write(&mut bytes);\n    |              ++\n269 |     original.c.write(&mut bytes);\n    |              ++\n\nerror[E0599]: no associated function or constant named `read` found for struct `Triple` in the current scope\n   --> crates/compute/tests/macro_element.rs:270:29\n    |\n 15 | struct Triple {\n    | ------------- associated function or constant `read` not found for this struct\n...\n270 |     let recovered = Triple::read(&bytes);\n    |                             ^^^^ associated function or constant not found in `Triple`\n    |\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following traits define an item `read`, perhaps you need to implement one of them:\n            candidate #1: `compute::Element`\n            candidate #2: `std::io::Read`\n\nSome errors have detailed explanations: E0277, E0599.\nFor more information about an error, try `rustc --explain E0277`.\nerror: could not compile `compute` (test \"macro_element\") due to 41 previous errors\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

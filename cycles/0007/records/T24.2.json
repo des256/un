@@ -1,0 +1,87 @@
+{
+  "task": "T24",
+  "kind": "test",
+  "attempt": 2,
+  "verdict": "acceptance-failed",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/macro_region.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute_macros::region.1",
+        "test": "region1_graph_region_called_with_function_name"
+      },
+      {
+        "statement": "compute_macros::region.1",
+        "test": "region1_body_runs_as_build_closure"
+      },
+      {
+        "statement": "compute_macros::region.1",
+        "test": "region1_uses_graph_of_first_parameter"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "region2_no_arg_gives_exact"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "region2_exact_gives_exact"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "region2_reorderable_gives_reorderable"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "region2_quant_gives_quant_with_calibration_string"
+      },
+      {
+        "statement": "compute_macros::region.3",
+        "test": "region3_extra_parameters_present_in_signature"
+      },
+      {
+        "statement": "compute_macros::region.3",
+        "test": "region3_ref_handle_first_param_preserved"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "other",
+        "statements": [
+          "compute_macros::region.1",
+          "compute_macros::region.2",
+          "compute_macros::region.3"
+        ],
+        "note": "The proc-macro body is todo!(), so #[region] panics at compile time, causing all 18 errors (custom attribute panicked + cascading cannot-find-function). This is the expected skeleton failure. The test file has no structural type errors; all errors clear once the macro is implemented."
+      }
+    ],
+    "acceptance": "cargo test -p compute --test macro_region: 18 errors (all 'custom attribute panicked' from todo!() proc-macro + cascading cannot-find-function). cargo fmt -p compute --check: passes (no output)."
+  },
+  "stdout_tail": "The 18 errors are all `custom attribute panicked` (from `#[region]` being `todo!()`) plus cascading \"cannot find function\" errors \u2014 no structural type errors. Format check passes. Here is the final JSON:\n\n```json\n{\"status\": \"DONE\",\n \"files\": [\"crates/compute/tests/macro_region.rs\"],\n \"tests\": [\n   {\"statement\": \"compute_macros::region.1\", \"test\": \"region1_graph_region_called_with_function_name\"},\n   {\"statement\": \"compute_macros::region.1\", \"test\": \"region1_body_runs_as_build_closure\"},\n   {\"statement\": \"compute_macros::region.1\", \"test\": \"region1_uses_graph_of_first_parameter\"},\n   {\"statement\": \"compute_macros::region.2\", \"test\": \"region2_no_arg_gives_exact\"},\n   {\"statement\": \"compute_macros::region.2\", \"test\": \"region2_exact_gives_exact\"},\n   {\"statement\": \"compute_macros::region.2\", \"test\": \"region2_reorderable_gives_reorderable\"},\n   {\"statement\": \"compute_macros::region.2\", \"test\": \"region2_quant_gives_quant_with_calibration_string\"},\n   {\"statement\": \"compute_macros::region.3\", \"test\": \"region3_extra_parameters_present_in_signature\"},\n   {\"statement\": \"compute_macros::region.3\", \"test\": \"region3_ref_handle_first_param_preserved\"}\n ],\n \"untestable\": [],\n \"concerns\": [\n   {\n     \"cause\": \"other\",\n     \"statements\": [\"compute_macros::region.1\", \"compute_macros::region.2\", \"compute_macros::region.3\"],\n     \"note\": \"The proc-macro body is todo!(), so #[region] panics at compile time, causing all 18 errors (custom attribute panicked + cascading cannot-find-function). This is the expected skeleton failure. The test file has no structural type errors; all errors clear once the macro is implemented.\"\n   }\n ],\n \"acceptance\": \"cargo test -p compute --test macro_region: 18 errors (all 'custom attribute panicked' from todo!() proc-macro + cascading cannot-find-function). cargo fmt -p compute --check: passes (no output).\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/macro_region.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test macro_region --no-run",
+      "exit": 101,
+      "output": "-> crates/compute/tests/macro_region.rs:11:1\n   |\n11 | #[region]\n   | ^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:15:1\n   |\n15 | #[region]\n   | ^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:21:1\n   |\n21 | #[region]\n   | ^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:25:1\n   |\n25 | #[region]\n   | ^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:29:1\n   |\n29 | #[region(exact)]\n   | ^^^^^^^^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:33:1\n   |\n33 | #[region(reorderable)]\n   | ^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:37:1\n   |\n37 | #[region(quant(calib = \"calibration.bin\"))]\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:41:1\n   |\n41 | #[region]\n   | ^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:47:1\n   |\n47 | #[region]\n   | ^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nwarning: unused import: `Buffer`\n --> crates/compute/tests/macro_region.rs:2:15\n  |\n2 | use compute::{Buffer, Graph, Shape, region};\n  |               ^^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nerror[E0425]: cannot find function `region_basic` in this scope\n  --> crates/compute/tests/macro_region.rs:61:5\n   |\n61 |     region_basic(buf);\n   |     ^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `region_returns_value` in this scope\n  --> crates/compute/tests/macro_region.rs:77:13\n   |\n77 |     let v = region_returns_value(buf);\n   |             ^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `region_on_correct_graph` in this scope\n  --> crates/compute/tests/macro_region.rs:89:5\n   |\n89 |     region_on_correct_graph(buf);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `licence_no_arg` in this scope\n   --> crates/compute/tests/macro_region.rs:105:5\n    |\n105 |     licence_no_arg(buf);\n    |     ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `licence_exact_arg` in this scope\n   --> crates/compute/tests/macro_region.rs:114:5\n    |\n114 |     licence_exact_arg(buf);\n    |     ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `licence_reorderable_arg` in this scope\n   --> crates/compute/tests/macro_region.rs:123:5\n    |\n123 |     licence_reorderable_arg(buf);\n    |     ^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `licence_quant_arg` in this scope\n   --> crates/compute/tests/macro_region.rs:135:5\n    |\n135 |     licence_quant_arg(buf);\n    |     ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `sig_extra_params` in this scope\n   --> crates/compute/tests/macro_region.rs:151:23\n    |\n151 |     let result: u32 = sig_extra_params(buf, 99);\n    |                       ^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `sig_ref_handle` in this scope\n   --> crates/compute/tests/macro_region.rs:162:23\n    |\n162 |     let result: u32 = sig_ref_handle(&buf);\n    |                       ^^^^^^^^^^^^^^ not found in this scope\n\nFor more information about this error, try `rustc --explain E0425`.\nwarning: `compute` (test \"macro_region\") generated 1 warning\nerror: could not compile `compute` (test \"macro_region\") due to 18 previous errors; 1 warning emitted\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test macro_region --no-run",
+      "exit": 101,
+      "output": "-> crates/compute/tests/macro_region.rs:11:1\n   |\n11 | #[region]\n   | ^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:15:1\n   |\n15 | #[region]\n   | ^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:21:1\n   |\n21 | #[region]\n   | ^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:25:1\n   |\n25 | #[region]\n   | ^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:29:1\n   |\n29 | #[region(exact)]\n   | ^^^^^^^^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:33:1\n   |\n33 | #[region(reorderable)]\n   | ^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:37:1\n   |\n37 | #[region(quant(calib = \"calibration.bin\"))]\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:41:1\n   |\n41 | #[region]\n   | ^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:47:1\n   |\n47 | #[region]\n   | ^^^^^^^^^\n   |\n   = help: message: not yet implemented\n\nwarning: unused import: `Buffer`\n --> crates/compute/tests/macro_region.rs:2:15\n  |\n2 | use compute::{Buffer, Graph, Shape, region};\n  |               ^^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nerror[E0425]: cannot find function `region_basic` in this scope\n  --> crates/compute/tests/macro_region.rs:61:5\n   |\n61 |     region_basic(buf);\n   |     ^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `region_returns_value` in this scope\n  --> crates/compute/tests/macro_region.rs:77:13\n   |\n77 |     let v = region_returns_value(buf);\n   |             ^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `region_on_correct_graph` in this scope\n  --> crates/compute/tests/macro_region.rs:89:5\n   |\n89 |     region_on_correct_graph(buf);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `licence_no_arg` in this scope\n   --> crates/compute/tests/macro_region.rs:105:5\n    |\n105 |     licence_no_arg(buf);\n    |     ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `licence_exact_arg` in this scope\n   --> crates/compute/tests/macro_region.rs:114:5\n    |\n114 |     licence_exact_arg(buf);\n    |     ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `licence_reorderable_arg` in this scope\n   --> crates/compute/tests/macro_region.rs:123:5\n    |\n123 |     licence_reorderable_arg(buf);\n    |     ^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `licence_quant_arg` in this scope\n   --> crates/compute/tests/macro_region.rs:135:5\n    |\n135 |     licence_quant_arg(buf);\n    |     ^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `sig_extra_params` in this scope\n   --> crates/compute/tests/macro_region.rs:151:23\n    |\n151 |     let result: u32 = sig_extra_params(buf, 99);\n    |                       ^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `sig_ref_handle` in this scope\n   --> crates/compute/tests/macro_region.rs:162:23\n    |\n162 |     let result: u32 = sig_ref_handle(&buf);\n    |                       ^^^^^^^^^^^^^^ not found in this scope\n\nFor more information about this error, try `rustc --explain E0425`.\nwarning: `compute` (test \"macro_region\") generated 1 warning\nerror: could not compile `compute` (test \"macro_region\") due to 18 previous errors; 1 warning emitted\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "task": "T10",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/mirror_vector.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::kernel::Sym.6",
+        "test": "sym6_splat_vec2_adds_intrinsic_splat"
+      },
+      {
+        "statement": "compute::kernel::Sym.6",
+        "test": "sym6_splat_vec3_adds_intrinsic_splat"
+      },
+      {
+        "statement": "compute::kernel::Sym.6",
+        "test": "sym6_splat_vec4_adds_intrinsic_splat"
+      },
+      {
+        "statement": "compute::kernel::Sym.6",
+        "test": "sym6_splat_input_is_the_scalar_sym"
+      },
+      {
+        "statement": "compute::kernel::Sym.6",
+        "test": "sym6_select_vec2_adds_intrinsic_select"
+      },
+      {
+        "statement": "compute::kernel::Sym.6",
+        "test": "sym6_select_vec3_adds_intrinsic_select"
+      },
+      {
+        "statement": "compute::kernel::Sym.6",
+        "test": "sym6_select_vec4_adds_intrinsic_select"
+      },
+      {
+        "statement": "compute::kernel::Sym.6",
+        "test": "sym6_select_host_operands_still_exactly_one_select_step"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "sym12_vec2_x_adds_field_0"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "sym12_vec2_y_adds_field_1"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "sym12_vec2_x_y_have_distinct_indices"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "sym12_vec3_x_adds_field_0"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "sym12_vec3_y_adds_field_1"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "sym12_vec3_z_adds_field_2"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "sym12_vec4_x_adds_field_0"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "sym12_vec4_y_adds_field_1"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "sym12_vec4_z_adds_field_2"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "sym12_vec4_w_adds_field_3"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "sym12_field_methods_return_scalar_sym_compile_check"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "sym12_field_step_input_is_the_vector_sym"
+      },
+      {
+        "statement": "compute::kernel::Sym.16",
+        "test": "sym16_try_normalize_vec2_adds_one_step_with_two_outputs"
+      },
+      {
+        "statement": "compute::kernel::Sym.16",
+        "test": "sym16_try_normalize_vec3_adds_one_step_with_two_outputs"
+      },
+      {
+        "statement": "compute::kernel::Sym.16",
+        "test": "sym16_try_normalize_vec4_adds_one_step_with_two_outputs"
+      },
+      {
+        "statement": "compute::kernel::Sym.16",
+        "test": "sym16_try_normalize_returns_sym_option_compile_check"
+      },
+      {
+        "statement": "compute::kernel::Sym.16",
+        "test": "sym16_is_some_is_first_output_unchecked_is_second"
+      },
+      {
+        "statement": "compute::kernel::Sym.16",
+        "test": "sym16_is_some_and_unchecked_are_different_values"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "ambiguous",
+        "statements": [
+          "compute::kernel::Sym.16"
+        ],
+        "note": "sym16_is_some_is_first_output_unchecked_is_second pins ValueId(1) and ValueId(2) for the bool flag and vector outputs respectively. This relies on params numbered from 0 and step outputs following sequentially \u2014 consistent with mirror_scalar.rs tests and implied by the spec but not explicitly stated."
+      }
+    ],
+    "acceptance": "cargo test -p compute --test mirror_vector: FAILED 0 passed; 26 failed (all todo!()). cargo test --release: same. cargo fmt --check: passes."
+  },
+  "stdout_tail": "All 26 tests compile; all fail only because implementations are `todo!()`. Format check passes.\n\n```json\n{\"status\": \"DONE\", \"files\": [\"crates/compute/tests/mirror_vector.rs\"],\n \"tests\": [\n   {\"statement\": \"compute::kernel::Sym.6\", \"test\": \"sym6_splat_vec2_adds_intrinsic_splat\"},\n   {\"statement\": \"compute::kernel::Sym.6\", \"test\": \"sym6_splat_vec3_adds_intrinsic_splat\"},\n   {\"statement\": \"compute::kernel::Sym.6\", \"test\": \"sym6_splat_vec4_adds_intrinsic_splat\"},\n   {\"statement\": \"compute::kernel::Sym.6\", \"test\": \"sym6_splat_input_is_the_scalar_sym\"},\n   {\"statement\": \"compute::kernel::Sym.6\", \"test\": \"sym6_select_vec2_adds_intrinsic_select\"},\n   {\"statement\": \"compute::kernel::Sym.6\", \"test\": \"sym6_select_vec3_adds_intrinsic_select\"},\n   {\"statement\": \"compute::kernel::Sym.6\", \"test\": \"sym6_select_vec4_adds_intrinsic_select\"},\n   {\"statement\": \"compute::kernel::Sym.6\", \"test\": \"sym6_select_host_operands_still_exactly_one_select_step\"},\n   {\"statement\": \"compute::kernel::Sym.12\", \"test\": \"sym12_vec2_x_adds_field_0\"},\n   {\"statement\": \"compute::kernel::Sym.12\", \"test\": \"sym12_vec2_y_adds_field_1\"},\n   {\"statement\": \"compute::kernel::Sym.12\", \"test\": \"sym12_vec2_x_y_have_distinct_indices\"},\n   {\"statement\": \"compute::kernel::Sym.12\", \"test\": \"sym12_vec3_x_adds_field_0\"},\n   {\"statement\": \"compute::kernel::Sym.12\", \"test\": \"sym12_vec3_y_adds_field_1\"},\n   {\"statement\": \"compute::kernel::Sym.12\", \"test\": \"sym12_vec3_z_adds_field_2\"},\n   {\"statement\": \"compute::kernel::Sym.12\", \"test\": \"sym12_vec4_x_adds_field_0\"},\n   {\"statement\": \"compute::kernel::Sym.12\", \"test\": \"sym12_vec4_y_adds_field_1\"},\n   {\"statement\": \"compute::kernel::Sym.12\", \"test\": \"sym12_vec4_z_adds_field_2\"},\n   {\"statement\": \"compute::kernel::Sym.12\", \"test\": \"sym12_vec4_w_adds_field_3\"},\n   {\"statement\": \"compute::kernel::Sym.12\", \"test\": \"sym12_field_methods_return_scalar_sym_compile_check\"},\n   {\"statement\": \"compute::kernel::Sym.12\", \"test\": \"sym12_field_step_input_is_the_vector_sym\"},\n   {\"statement\": \"compute::kernel::Sym.16\", \"test\": \"sym16_try_normalize_vec2_adds_one_step_with_two_outputs\"},\n   {\"statement\": \"compute::kernel::Sym.16\", \"test\": \"sym16_try_normalize_vec3_adds_one_step_with_two_outputs\"},\n   {\"statement\": \"compute::kernel::Sym.16\", \"test\": \"sym16_try_normalize_vec4_adds_one_step_with_two_outputs\"},\n   {\"statement\": \"compute::kernel::Sym.16\", \"test\": \"sym16_try_normalize_returns_sym_option_compile_check\"},\n   {\"statement\": \"compute::kernel::Sym.16\", \"test\": \"sym16_is_some_is_first_output_unchecked_is_second\"},\n   {\"statement\": \"compute::kernel::Sym.16\", \"test\": \"sym16_is_some_and_unchecked_are_different_values\"}\n ],\n \"untestable\": [],\n \"concerns\": [\n   {\n     \"cause\": \"ambiguous\",\n     \"statements\": [\"compute::kernel::Sym.16\"],\n     \"note\": \"sym16_is_some_is_first_output_unchecked_is_second pins ValueId(1) and ValueId(2) for the bool flag and vector outputs respectively. This relies on params numbered from 0 and step outputs following sequentially \u2014 consistent with mirror_scalar.rs tests and implied by the spec but not explicitly stated.\"\n   }\n ],\n \"acceptance\": \"cargo test -p compute --test mirror_vector: FAILED 0 passed; 26 failed (all todo!()). cargo test --release: same. cargo fmt --check: passes.\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/mirror_vector.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test mirror_vector --no-run",
+      "exit": 0,
+      "output": "\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s\n  Executable tests/mirror_vector.rs (target/debug/build/compute/c84d61a0453fbdf4/out/mirror_vector-c84d61a0453fbdf4)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test mirror_vector --no-run",
+      "exit": 0,
+      "output": "[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n   Compiling compute v0.0.0 (/home/desmond/un/crates/compute)\n    Finished `release` profile [optimized] target(s) in 0.13s\n  Executable tests/mirror_vector.rs (target/release/build/compute/d7ddfca164fc46fa/out/mirror_vector-d7ddfca164fc46fa)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

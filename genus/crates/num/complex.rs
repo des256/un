@@ -64,10 +64,6 @@ impl<T: Float> Complex<T> {
         todo!()
     }
 
-    pub fn powi(self, n: i32) -> Self {
-        todo!()
-    }
-
     pub fn powf(self, n: T) -> Self {
         todo!()
     }

@@ -271,7 +271,6 @@ A method that has the name of a method of the Rust primitives behaves as that me
 - [num::Complex::exp.1] `exp()` returns `Complex::from_polar(self.re.exp(), self.im)`.
 - [num::Complex::ln.1] `ln()` returns the complex number with `re` equal to `self.abs().ln()` and `im` equal to `self.arg()`.
 - [num::Complex::sqrt.1] `sqrt()` returns `Complex::from_polar(self.abs().sqrt(), self.arg() / 2)`.
-- [num::Complex::powi.1] `powi()` returns `Complex::from_polar(self.abs().powi(n), self.arg() * m)`, where `m` is `n` converted to `T`.
 - [num::Complex::powf.1] `powf()` returns `Complex::from_polar(self.abs().powf(n), self.arg() * n)`.
 - [num::Complex::is_nan.1] `is_nan()` returns whether `re` or `im` is NaN.
 - [num::Complex::is_finite.1] `is_finite()` returns whether `re` and `im` are both finite.
@@ -321,4 +320,3 @@ none.
 ## Open Questions
 
 - [num.1], `Scalar`, `Signed`, `Integer`, `Float`: many statements define a method as "the behavior of the primitive's own method" or start with "for a float" or "for an integer"; what must an implementation for a type that is not a primitive satisfy?
-- [num::Complex::powi.1], `Complex::powi`: the statement multiplies the argument by `n` converted to `T`, but no item of `Float` converts an `i32`; should `powi()` be removed, or should a conversion be added?

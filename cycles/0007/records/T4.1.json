@@ -1,0 +1,274 @@
+{
+  "task": "T4",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/shape.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::Dim::from.1",
+        "test": "dim_from_usize_returns_fixed"
+      },
+      {
+        "statement": "compute::Dim.1",
+        "test": "dim_add_returns_add_variant"
+      },
+      {
+        "statement": "compute::Dim.1",
+        "test": "dim_sub_returns_sub_variant"
+      },
+      {
+        "statement": "compute::Dim.1",
+        "test": "dim_mul_returns_mul_variant"
+      },
+      {
+        "statement": "compute::Dim.1",
+        "test": "dim_div_returns_div_variant"
+      },
+      {
+        "statement": "compute::Dim.2",
+        "test": "dim_fixed_zero_value_is_zero"
+      },
+      {
+        "statement": "compute::Dim::value.1",
+        "test": "dim_value_fixed_returns_fixed_value"
+      },
+      {
+        "statement": "compute::Dim::value.1",
+        "test": "dim_value_size_uses_sizes_fn"
+      },
+      {
+        "statement": "compute::Dim::value.1",
+        "test": "dim_value_add_computes_sum"
+      },
+      {
+        "statement": "compute::Dim::value.1",
+        "test": "dim_value_sub_computes_difference"
+      },
+      {
+        "statement": "compute::Dim::value.1",
+        "test": "dim_value_mul_computes_product"
+      },
+      {
+        "statement": "compute::Dim::value.1",
+        "test": "dim_value_div_rounds_down"
+      },
+      {
+        "statement": "compute::Dim::value.1",
+        "test": "dim_value_nested_expression_with_sizes"
+      },
+      {
+        "statement": "compute::Dim::value.2",
+        "test": "dim_value_none_when_size_missing"
+      },
+      {
+        "statement": "compute::Dim::value.2",
+        "test": "dim_value_none_when_subtraction_underflows"
+      },
+      {
+        "statement": "compute::Dim::value.2",
+        "test": "dim_value_none_when_division_by_zero"
+      },
+      {
+        "statement": "compute::Dim::value.2",
+        "test": "dim_value_none_propagates_from_missing_size"
+      },
+      {
+        "statement": "compute::Dim::bounds.1",
+        "test": "dim_bounds_fixed"
+      },
+      {
+        "statement": "compute::Dim::bounds.1",
+        "test": "dim_bounds_size_uses_min_and_max"
+      },
+      {
+        "statement": "compute::Dim::bounds.1",
+        "test": "dim_bounds_add_interval"
+      },
+      {
+        "statement": "compute::Dim::bounds.1",
+        "test": "dim_bounds_sub_valid"
+      },
+      {
+        "statement": "compute::Dim::bounds.1",
+        "test": "dim_bounds_sub_interval"
+      },
+      {
+        "statement": "compute::Dim::bounds.1",
+        "test": "dim_bounds_mul_interval"
+      },
+      {
+        "statement": "compute::Dim::bounds.1",
+        "test": "dim_bounds_div_rounds_down"
+      },
+      {
+        "statement": "compute::Dim::bounds.1",
+        "test": "dim_bounds_div_interval"
+      },
+      {
+        "statement": "compute::Dim::bounds.2",
+        "test": "dim_bounds_none_when_size_not_present"
+      },
+      {
+        "statement": "compute::Dim::bounds.2",
+        "test": "dim_bounds_none_when_size_index_out_of_range"
+      },
+      {
+        "statement": "compute::Dim::bounds.2",
+        "test": "dim_bounds_none_when_subtraction_can_underflow"
+      },
+      {
+        "statement": "compute::Dim::bounds.2",
+        "test": "dim_bounds_none_when_subtraction_min_can_underflow"
+      },
+      {
+        "statement": "compute::Dim::bounds.2",
+        "test": "dim_bounds_none_when_divisor_is_fixed_zero"
+      },
+      {
+        "statement": "compute::Dim::bounds.2",
+        "test": "dim_bounds_none_when_divisor_min_is_zero"
+      },
+      {
+        "statement": "compute::Dim::same.1",
+        "test": "dim_same_equal_fixed"
+      },
+      {
+        "statement": "compute::Dim::same.1",
+        "test": "dim_same_different_fixed_returns_false"
+      },
+      {
+        "statement": "compute::Dim::same.1",
+        "test": "dim_same_different_sizes_returns_false"
+      },
+      {
+        "statement": "compute::Dim::same.1",
+        "test": "dim_same_fixed_vs_size_returns_false"
+      },
+      {
+        "statement": "compute::Dim::same.2",
+        "test": "dim_same_add_is_commutative"
+      },
+      {
+        "statement": "compute::Dim::same.2",
+        "test": "dim_same_mul_is_commutative"
+      },
+      {
+        "statement": "compute::Dim::same.2",
+        "test": "dim_same_add_is_associative"
+      },
+      {
+        "statement": "compute::Dim::same.2",
+        "test": "dim_same_mul_is_associative"
+      },
+      {
+        "statement": "compute::Dim::same.2",
+        "test": "dim_same_fixed_add_combined"
+      },
+      {
+        "statement": "compute::Dim::same.2",
+        "test": "dim_same_fixed_mul_combined"
+      },
+      {
+        "statement": "compute::Shape::fixed.1",
+        "test": "shape_fixed_creates_fixed_dims"
+      },
+      {
+        "statement": "compute::Shape::fixed.1",
+        "test": "shape_fixed_empty_creates_empty_shape"
+      },
+      {
+        "statement": "compute::Shape::rank.1",
+        "test": "shape_rank_counts_dimensions"
+      },
+      {
+        "statement": "compute::Shape::count.1",
+        "test": "shape_count_rank_0_is_fixed_1"
+      },
+      {
+        "statement": "compute::Shape::count.1",
+        "test": "shape_count_product_value"
+      },
+      {
+        "statement": "compute::Shape::count.1",
+        "test": "shape_count_single_dim"
+      },
+      {
+        "statement": "compute::Shape::count.1",
+        "test": "shape_count_with_zero_dim"
+      },
+      {
+        "statement": "compute::Shape::same.1",
+        "test": "shape_same_empty_shapes"
+      },
+      {
+        "statement": "compute::Shape::same.1",
+        "test": "shape_same_equal_shapes"
+      },
+      {
+        "statement": "compute::Shape::same.1",
+        "test": "shape_same_different_ranks_returns_false"
+      },
+      {
+        "statement": "compute::Shape::same.1",
+        "test": "shape_same_different_dims_returns_false"
+      },
+      {
+        "statement": "compute::Shape::same.1",
+        "test": "shape_same_uses_dim_same"
+      },
+      {
+        "statement": "compute::Shape::value.1",
+        "test": "shape_value_fixed_dims"
+      },
+      {
+        "statement": "compute::Shape::value.1",
+        "test": "shape_value_with_sizes"
+      },
+      {
+        "statement": "compute::Shape::value.1",
+        "test": "shape_value_none_when_dim_missing_size"
+      },
+      {
+        "statement": "compute::Shape::value.1",
+        "test": "shape_value_empty_shape"
+      }
+    ],
+    "untestable": [
+      {
+        "statement": "compute::Dim::same.3",
+        "reason": "The statement explicitly says same() 'may return true or false' for the named class of inputs \u2014 either answer is correct, so no assertion can distinguish a correct implementation from an incorrect one."
+      }
+    ],
+    "concerns": [],
+    "acceptance": "cargo test -p compute --test shape: FAILED. 0 passed; 57 failed (all at todo!()); cargo test -p compute --release --test shape: FAILED. 0 passed; 57 failed (all at todo!()); cargo fmt -p compute --check: exit 0"
+  },
+  "stdout_tail": "\": \"dim_value_none_propagates_from_missing_size\"},\n   {\"statement\": \"compute::Dim::bounds.1\", \"test\": \"dim_bounds_fixed\"},\n   {\"statement\": \"compute::Dim::bounds.1\", \"test\": \"dim_bounds_size_uses_min_and_max\"},\n   {\"statement\": \"compute::Dim::bounds.1\", \"test\": \"dim_bounds_add_interval\"},\n   {\"statement\": \"compute::Dim::bounds.1\", \"test\": \"dim_bounds_sub_valid\"},\n   {\"statement\": \"compute::Dim::bounds.1\", \"test\": \"dim_bounds_sub_interval\"},\n   {\"statement\": \"compute::Dim::bounds.1\", \"test\": \"dim_bounds_mul_interval\"},\n   {\"statement\": \"compute::Dim::bounds.1\", \"test\": \"dim_bounds_div_rounds_down\"},\n   {\"statement\": \"compute::Dim::bounds.1\", \"test\": \"dim_bounds_div_interval\"},\n   {\"statement\": \"compute::Dim::bounds.2\", \"test\": \"dim_bounds_none_when_size_not_present\"},\n   {\"statement\": \"compute::Dim::bounds.2\", \"test\": \"dim_bounds_none_when_size_index_out_of_range\"},\n   {\"statement\": \"compute::Dim::bounds.2\", \"test\": \"dim_bounds_none_when_subtraction_can_underflow\"},\n   {\"statement\": \"compute::Dim::bounds.2\", \"test\": \"dim_bounds_none_when_subtraction_min_can_underflow\"},\n   {\"statement\": \"compute::Dim::bounds.2\", \"test\": \"dim_bounds_none_when_divisor_is_fixed_zero\"},\n   {\"statement\": \"compute::Dim::bounds.2\", \"test\": \"dim_bounds_none_when_divisor_min_is_zero\"},\n   {\"statement\": \"compute::Dim::same.1\", \"test\": \"dim_same_equal_fixed\"},\n   {\"statement\": \"compute::Dim::same.1\", \"test\": \"dim_same_different_fixed_returns_false\"},\n   {\"statement\": \"compute::Dim::same.1\", \"test\": \"dim_same_different_sizes_returns_false\"},\n   {\"statement\": \"compute::Dim::same.1\", \"test\": \"dim_same_fixed_vs_size_returns_false\"},\n   {\"statement\": \"compute::Dim::same.2\", \"test\": \"dim_same_add_is_commutative\"},\n   {\"statement\": \"compute::Dim::same.2\", \"test\": \"dim_same_mul_is_commutative\"},\n   {\"statement\": \"compute::Dim::same.2\", \"test\": \"dim_same_add_is_associative\"},\n   {\"statement\": \"compute::Dim::same.2\", \"test\": \"dim_same_mul_is_associative\"},\n   {\"statement\": \"compute::Dim::same.2\", \"test\": \"dim_same_fixed_add_combined\"},\n   {\"statement\": \"compute::Dim::same.2\", \"test\": \"dim_same_fixed_mul_combined\"},\n   {\"statement\": \"compute::Shape::fixed.1\", \"test\": \"shape_fixed_creates_fixed_dims\"},\n   {\"statement\": \"compute::Shape::fixed.1\", \"test\": \"shape_fixed_empty_creates_empty_shape\"},\n   {\"statement\": \"compute::Shape::rank.1\", \"test\": \"shape_rank_counts_dimensions\"},\n   {\"statement\": \"compute::Shape::count.1\", \"test\": \"shape_count_rank_0_is_fixed_1\"},\n   {\"statement\": \"compute::Shape::count.1\", \"test\": \"shape_count_product_value\"},\n   {\"statement\": \"compute::Shape::count.1\", \"test\": \"shape_count_single_dim\"},\n   {\"statement\": \"compute::Shape::count.1\", \"test\": \"shape_count_with_zero_dim\"},\n   {\"statement\": \"compute::Shape::same.1\", \"test\": \"shape_same_empty_shapes\"},\n   {\"statement\": \"compute::Shape::same.1\", \"test\": \"shape_same_equal_shapes\"},\n   {\"statement\": \"compute::Shape::same.1\", \"test\": \"shape_same_different_ranks_returns_false\"},\n   {\"statement\": \"compute::Shape::same.1\", \"test\": \"shape_same_different_dims_returns_false\"},\n   {\"statement\": \"compute::Shape::same.1\", \"test\": \"shape_same_uses_dim_same\"},\n   {\"statement\": \"compute::Shape::value.1\", \"test\": \"shape_value_fixed_dims\"},\n   {\"statement\": \"compute::Shape::value.1\", \"test\": \"shape_value_with_sizes\"},\n   {\"statement\": \"compute::Shape::value.1\", \"test\": \"shape_value_none_when_dim_missing_size\"},\n   {\"statement\": \"compute::Shape::value.1\", \"test\": \"shape_value_empty_shape\"}\n ],\n \"untestable\": [\n   {\"statement\": \"compute::Dim::same.3\", \"reason\": \"The statement explicitly says same() 'may return true or false' for the named class of inputs \u2014 either answer is correct, so no assertion can distinguish a correct implementation from an incorrect one.\"}\n ],\n \"concerns\": [],\n \"acceptance\": \"cargo test -p compute --test shape: FAILED. 0 passed; 57 failed (all at todo!()); cargo test -p compute --release --test shape: FAILED. 0 passed; 57 failed (all at todo!()); cargo fmt -p compute --check: exit 0\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/shape.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test shape --no-run",
+      "exit": 0,
+      "output": "rc/eval.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s\n  Executable tests/shape.rs (target/debug/build/compute/a0c6f1c533e1a1c8/out/shape-a0c6f1c533e1a1c8)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test shape --no-run",
+      "exit": 0,
+      "output": "/compute/src/eval.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/shape.rs (target/release/build/compute/4da34929fa15a2b5/out/shape-4da34929fa15a2b5)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

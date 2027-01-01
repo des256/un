@@ -1,0 +1,153 @@
+{
+  "task": "T16",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/reference.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::ir::Op::Constant.1",
+        "test": "constant_elements_match_input_data"
+      },
+      {
+        "statement": "compute::ir::Op::Constant.1",
+        "test": "constant_elements_2d_row_major"
+      },
+      {
+        "statement": "compute::cpu::Reference::new.1",
+        "test": "new_no_size_set"
+      },
+      {
+        "statement": "compute::cpu::Reference::new.1",
+        "test": "new_no_input_fed"
+      },
+      {
+        "statement": "compute::cpu::Reference::size.1",
+        "test": "size_sets_value"
+      },
+      {
+        "statement": "compute::cpu::Reference::size.2",
+        "test": "size_missing_size_error"
+      },
+      {
+        "statement": "compute::cpu::Reference::size.2",
+        "test": "size_out_of_range_below_min"
+      },
+      {
+        "statement": "compute::cpu::Reference::size.2",
+        "test": "size_out_of_range_above_max"
+      },
+      {
+        "statement": "compute::cpu::Reference::feed.1",
+        "test": "feed_sets_data"
+      },
+      {
+        "statement": "compute::cpu::Reference::feed.2",
+        "test": "feed_not_input_error"
+      },
+      {
+        "statement": "compute::cpu::Reference::feed.2",
+        "test": "feed_foreign_buffer_error"
+      },
+      {
+        "statement": "compute::cpu::Reference::feed.2",
+        "test": "feed_missing_size_error"
+      },
+      {
+        "statement": "compute::cpu::Reference::feed.2",
+        "test": "feed_data_length_error"
+      },
+      {
+        "statement": "compute::cpu::Reference::shape.1",
+        "test": "shape_returns_fixed_dimensions"
+      },
+      {
+        "statement": "compute::cpu::Reference::shape.1",
+        "test": "shape_returns_dynamic_dimension"
+      },
+      {
+        "statement": "compute::cpu::Reference::shape.1",
+        "test": "shape_missing_size_error"
+      },
+      {
+        "statement": "compute::cpu::Reference::read.1",
+        "test": "read_returns_constant_elements"
+      },
+      {
+        "statement": "compute::cpu::Reference::read.1",
+        "test": "read_returns_fed_elements"
+      },
+      {
+        "statement": "compute::cpu::Reference::read.2",
+        "test": "read_missing_feed_error"
+      },
+      {
+        "statement": "compute::cpu::Reference::read.2",
+        "test": "read_missing_size_error"
+      },
+      {
+        "statement": "compute::cpu::Reference::read.2",
+        "test": "read_foreign_buffer_error"
+      },
+      {
+        "statement": "compute::cpu::Reference.1",
+        "test": "reference_ignores_reorderable_licence"
+      },
+      {
+        "statement": "compute::cpu::Reference.1",
+        "test": "reference_ignores_quant_licence"
+      }
+    ],
+    "untestable": [
+      {
+        "statement": "compute::cpu::Reference::read.2 (MissingConstant)",
+        "reason": "Graph::constant() always stores bytes in the graph's store before returning the buffer. There is no public API to create a constant step whose digest is in the IR but whose bytes are absent from the store at read time, so Error::MissingConstant cannot be triggered through the public API alone."
+      }
+    ],
+    "concerns": [
+      {
+        "cause": "ambiguous",
+        "statements": [
+          "compute::cpu::Reference::read.2"
+        ],
+        "note": "read_missing_size_error creates a dynamic-shape input where neither the size nor the feed is set. The spec lists both MissingSize and MissingFeed as distinct errors but does not specify which is returned when both conditions are true. The test asserts MissingSize, which is the natural order (resolve shapes before looking up feeds). An implementation that checks feeds first would return MissingFeed and fail this test even though it correctly implements both error conditions."
+      },
+      {
+        "cause": "ambiguous",
+        "statements": [
+          "compute::cpu::Reference.1"
+        ],
+        "note": "The licence-ignoring tests use constants in non-Exact regions. A constant step is inherently unaffected by any licence semantics, so these tests only verify the executor does not panic or error on non-Exact regions, not that it suppresses approximation for computation steps. Testing the latter would require Map or other computation operators, which are outside this task's scope (inputs and constants only)."
+      }
+    ],
+    "acceptance": "cargo test -p compute --test reference: FAILED. 0 passed; 23 failed (all todo!() panics) \u2014 compiles successfully.\ncargo test -p compute --release --test reference: FAILED. 0 passed; 23 failed (all todo!() panics) \u2014 compiles successfully.\ncargo fmt -p compute --check: passed (no output)."
+  },
+  "stdout_tail": "at `todo!()` in both profiles. Format check passes.\n\n```json\n{\"status\": \"DONE\",\n \"files\": [\"crates/compute/tests/reference.rs\"],\n \"tests\": [\n   {\"statement\": \"compute::ir::Op::Constant.1\", \"test\": \"constant_elements_match_input_data\"},\n   {\"statement\": \"compute::ir::Op::Constant.1\", \"test\": \"constant_elements_2d_row_major\"},\n   {\"statement\": \"compute::cpu::Reference::new.1\", \"test\": \"new_no_size_set\"},\n   {\"statement\": \"compute::cpu::Reference::new.1\", \"test\": \"new_no_input_fed\"},\n   {\"statement\": \"compute::cpu::Reference::size.1\", \"test\": \"size_sets_value\"},\n   {\"statement\": \"compute::cpu::Reference::size.2\", \"test\": \"size_missing_size_error\"},\n   {\"statement\": \"compute::cpu::Reference::size.2\", \"test\": \"size_out_of_range_below_min\"},\n   {\"statement\": \"compute::cpu::Reference::size.2\", \"test\": \"size_out_of_range_above_max\"},\n   {\"statement\": \"compute::cpu::Reference::feed.1\", \"test\": \"feed_sets_data\"},\n   {\"statement\": \"compute::cpu::Reference::feed.2\", \"test\": \"feed_not_input_error\"},\n   {\"statement\": \"compute::cpu::Reference::feed.2\", \"test\": \"feed_foreign_buffer_error\"},\n   {\"statement\": \"compute::cpu::Reference::feed.2\", \"test\": \"feed_missing_size_error\"},\n   {\"statement\": \"compute::cpu::Reference::feed.2\", \"test\": \"feed_data_length_error\"},\n   {\"statement\": \"compute::cpu::Reference::shape.1\", \"test\": \"shape_returns_fixed_dimensions\"},\n   {\"statement\": \"compute::cpu::Reference::shape.1\", \"test\": \"shape_returns_dynamic_dimension\"},\n   {\"statement\": \"compute::cpu::Reference::shape.1\", \"test\": \"shape_missing_size_error\"},\n   {\"statement\": \"compute::cpu::Reference::read.1\", \"test\": \"read_returns_constant_elements\"},\n   {\"statement\": \"compute::cpu::Reference::read.1\", \"test\": \"read_returns_fed_elements\"},\n   {\"statement\": \"compute::cpu::Reference::read.2\", \"test\": \"read_missing_feed_error\"},\n   {\"statement\": \"compute::cpu::Reference::read.2\", \"test\": \"read_missing_size_error\"},\n   {\"statement\": \"compute::cpu::Reference::read.2\", \"test\": \"read_foreign_buffer_error\"},\n   {\"statement\": \"compute::cpu::Reference.1\", \"test\": \"reference_ignores_reorderable_licence\"},\n   {\"statement\": \"compute::cpu::Reference.1\", \"test\": \"reference_ignores_quant_licence\"}\n ],\n \"untestable\": [\n   {\"statement\": \"compute::cpu::Reference::read.2 (MissingConstant)\",\n    \"reason\": \"Graph::constant() always stores bytes in the graph's store before returning the buffer. There is no public API to create a constant step whose digest is in the IR but whose bytes are absent from the store at read time, so Error::MissingConstant cannot be triggered through the public API alone.\"}\n ],\n \"concerns\": [\n   {\"cause\": \"ambiguous\",\n    \"statements\": [\"compute::cpu::Reference::read.2\"],\n    \"note\": \"read_missing_size_error creates a dynamic-shape input where neither the size nor the feed is set. The spec lists both MissingSize and MissingFeed as distinct errors but does not specify which is returned when both conditions are true. The test asserts MissingSize, which is the natural order (resolve shapes before looking up feeds). An implementation that checks feeds first would return MissingFeed and fail this test even though it correctly implements both error conditions.\"},\n   {\"cause\": \"ambiguous\",\n    \"statements\": [\"compute::cpu::Reference.1\"],\n    \"note\": \"The licence-ignoring tests use constants in non-Exact regions. A constant step is inherently unaffected by any licence semantics, so these tests only verify the executor does not panic or error on non-Exact regions, not that it suppresses approximation for computation steps. Testing the latter would require Map or other computation operators, which are outside this task's scope (inputs and constants only).\"}\n ],\n \"acceptance\": \"cargo test -p compute --test reference: FAILED. 0 passed; 23 failed (all todo!() panics) \u2014 compiles successfully.\\ncargo test -p compute --release --test reference: FAILED. 0 passed; 23 failed (all todo!() panics) \u2014 compiles successfully.\\ncargo fmt -p compute --check: passed (no output).\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/reference.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test reference --no-run",
+      "exit": 0,
+      "output": "rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n  Executable tests/reference.rs (target/debug/build/compute/d130ce059760c4b5/out/reference-d130ce059760c4b5)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test reference --no-run",
+      "exit": 0,
+      "output": "/src/eval.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/reference.rs (target/release/build/compute/893f1c3b760de627/out/reference-893f1c3b760de627)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

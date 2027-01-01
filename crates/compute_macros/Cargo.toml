@@ -1,0 +1,8 @@
+[package]
+name = "compute_macros"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+proc-macro = true

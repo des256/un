@@ -1,0 +1,169 @@
+{
+  "task": "T18",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/ref_vector.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::ir::Op::Field.1",
+        "test": "field_vec2_x_is_index_0"
+      },
+      {
+        "statement": "compute::ir::Op::Field.1",
+        "test": "field_vec2_y_is_index_1"
+      },
+      {
+        "statement": "compute::ir::Op::Field.1",
+        "test": "field_vec3_x_is_index_0"
+      },
+      {
+        "statement": "compute::ir::Op::Field.1",
+        "test": "field_vec3_y_is_index_1"
+      },
+      {
+        "statement": "compute::ir::Op::Field.1",
+        "test": "field_vec3_z_is_index_2"
+      },
+      {
+        "statement": "compute::ir::Op::Field.1",
+        "test": "field_vec4_each_component_correct"
+      },
+      {
+        "statement": "compute::ir::Op::Field.1",
+        "test": "field_indices_are_distinct_across_components"
+      },
+      {
+        "statement": "compute::ir::Op::Construct.1",
+        "test": "construct_vec2_assembles_in_given_order"
+      },
+      {
+        "statement": "compute::ir::Op::Construct.1",
+        "test": "construct_vec3_assembles_in_given_order"
+      },
+      {
+        "statement": "compute::ir::Op::Construct.1",
+        "test": "construct_vec4_assembles_in_given_order"
+      },
+      {
+        "statement": "compute::ir::Op::Construct.1",
+        "test": "construct_vec3_identity_roundtrip"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.4",
+        "test": "intrinsic4_try_normalize_vec2_value_is_some_content"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.4",
+        "test": "intrinsic4_try_normalize_vec3_value_is_some_content"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.4",
+        "test": "intrinsic4_try_normalize_vec4_value_is_some_content"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.4",
+        "test": "intrinsic4_try_normalize_bool_true_gives_normalized_not_fallback"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.4",
+        "test": "intrinsic4_try_normalize_vec2_bool_true_multiple_inputs"
+      },
+      {
+        "statement": "compute::kernel::Kernel.1",
+        "test": "kernel1_vec2_add_same_as_host"
+      },
+      {
+        "statement": "compute::kernel::Kernel.1",
+        "test": "kernel1_vec3_dot_product_same_as_host"
+      },
+      {
+        "statement": "compute::kernel::Kernel.1",
+        "test": "kernel1_vec4_length_squared_same_as_host"
+      },
+      {
+        "statement": "compute::kernel::Kernel.1",
+        "test": "kernel1_vec3_normalize_same_as_host"
+      },
+      {
+        "statement": "compute::kernel::Kernel.1",
+        "test": "kernel1_vec2_try_normalize_same_as_host"
+      },
+      {
+        "statement": "compute::kernel::Kernel.1",
+        "test": "kernel1_vec3_mul_scalar_same_as_host"
+      },
+      {
+        "statement": "compute::kernel::Kernel.1",
+        "test": "kernel1_vec4_sub_same_as_host"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_vec2_add_is_componentwise"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_vec3_sub_is_componentwise"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_vec4_mul_is_componentwise"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_vec3_neg_is_componentwise"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_vec2_mul_scalar_scales_each_component"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_vec4_i32_add_is_componentwise"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_vec3_neg_integer_is_componentwise"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_vec2_sub_is_componentwise"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_vec4_neg_is_componentwise"
+      }
+    ],
+    "untestable": [],
+    "concerns": [],
+    "acceptance": "cargo test -p compute --test ref_vector: FAILED. 0 passed; 32 failed (all at todo!()); cargo test -p compute --release --test ref_vector: FAILED. 0 passed; 32 failed (all at todo!()); cargo fmt -p compute --check: exit 0 (no differences)"
+  },
+  "stdout_tail": "All three acceptance commands succeed. Let me now prepare the final report:\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/compute/tests/ref_vector.rs\"],\n  \"tests\": [\n    {\"statement\": \"compute::ir::Op::Field.1\", \"test\": \"field_vec2_x_is_index_0\"},\n    {\"statement\": \"compute::ir::Op::Field.1\", \"test\": \"field_vec2_y_is_index_1\"},\n    {\"statement\": \"compute::ir::Op::Field.1\", \"test\": \"field_vec3_x_is_index_0\"},\n    {\"statement\": \"compute::ir::Op::Field.1\", \"test\": \"field_vec3_y_is_index_1\"},\n    {\"statement\": \"compute::ir::Op::Field.1\", \"test\": \"field_vec3_z_is_index_2\"},\n    {\"statement\": \"compute::ir::Op::Field.1\", \"test\": \"field_vec4_each_component_correct\"},\n    {\"statement\": \"compute::ir::Op::Field.1\", \"test\": \"field_indices_are_distinct_across_components\"},\n    {\"statement\": \"compute::ir::Op::Construct.1\", \"test\": \"construct_vec2_assembles_in_given_order\"},\n    {\"statement\": \"compute::ir::Op::Construct.1\", \"test\": \"construct_vec3_assembles_in_given_order\"},\n    {\"statement\": \"compute::ir::Op::Construct.1\", \"test\": \"construct_vec4_assembles_in_given_order\"},\n    {\"statement\": \"compute::ir::Op::Construct.1\", \"test\": \"construct_vec3_identity_roundtrip\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.4\", \"test\": \"intrinsic4_try_normalize_vec2_value_is_some_content\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.4\", \"test\": \"intrinsic4_try_normalize_vec3_value_is_some_content\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.4\", \"test\": \"intrinsic4_try_normalize_vec4_value_is_some_content\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.4\", \"test\": \"intrinsic4_try_normalize_bool_true_gives_normalized_not_fallback\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.4\", \"test\": \"intrinsic4_try_normalize_vec2_bool_true_multiple_inputs\"},\n    {\"statement\": \"compute::kernel::Kernel.1\", \"test\": \"kernel1_vec2_add_same_as_host\"},\n    {\"statement\": \"compute::kernel::Kernel.1\", \"test\": \"kernel1_vec3_dot_product_same_as_host\"},\n    {\"statement\": \"compute::kernel::Kernel.1\", \"test\": \"kernel1_vec4_length_squared_same_as_host\"},\n    {\"statement\": \"compute::kernel::Kernel.1\", \"test\": \"kernel1_vec3_normalize_same_as_host\"},\n    {\"statement\": \"compute::kernel::Kernel.1\", \"test\": \"kernel1_vec2_try_normalize_same_as_host\"},\n    {\"statement\": \"compute::kernel::Kernel.1\", \"test\": \"kernel1_vec3_mul_scalar_same_as_host\"},\n    {\"statement\": \"compute::kernel::Kernel.1\", \"test\": \"kernel1_vec4_sub_same_as_host\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_vec2_add_is_componentwise\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_vec3_sub_is_componentwise\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_vec4_mul_is_componentwise\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_vec3_neg_is_componentwise\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_vec2_mul_scalar_scales_each_component\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_vec4_i32_add_is_componentwise\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_vec3_neg_integer_is_componentwise\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_vec2_sub_is_componentwise\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_vec4_neg_is_componentwise\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [],\n  \"acceptance\": \"cargo test -p compute --test ref_vector: FAILED. 0 passed; 32 failed (all at todo!()); cargo test -p compute --release --test ref_vector: FAILED. 0 passed; 32 failed (all at todo!()); cargo fmt -p compute --check: exit 0 (no differences)\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/ref_vector.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test ref_vector --no-run",
+      "exit": 0,
+      "output": ":43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n  Executable tests/ref_vector.rs (target/debug/build/compute/f6f466738b6b88d3/out/ref_vector-f6f466738b6b88d3)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test ref_vector --no-run",
+      "exit": 0,
+      "output": "rc/eval.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/ref_vector.rs (target/release/build/compute/980c18ffb1f3afe6/out/ref_vector-980c18ffb1f3afe6)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

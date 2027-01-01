@@ -1,0 +1,10 @@
+{
+  "task": "T19",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "no-report",
+  "worker_exit": 0,
+  "report": null,
+  "stdout_tail": "All three acceptance commands pass:\n\n| Command | Result |\n|---|---|\n| `cargo test -p compute --test ref_matrix` | 33 compiled, 33 fail at runtime (`todo!()`) |\n| `cargo test -p compute --release --test ref_matrix` | same |\n| `cargo fmt -p compute --check` | clean |\n\n`crates/compute/tests/ref_matrix.rs` contains 33 tests across these statement IDs:\n\n- **`[compute::ir::Intrinsic::Row.1]`** \u2014 7 tests covering `Mat2x2` (rows 0 and 1, asymmetry proof), `Mat3x3` (rows 0 and 2), `Mat4x4` (rows 0 and 3)\n- **`[compute::ir::Op::Intrinsic.5]`** \u2014 5 tests: singular bool=false for all three matrix sizes, plus exact \u00b1\u221e value check for `Mat2x2` and a non-finite component check for `Mat3x3`\n- **`[compute::ir::Op::Intrinsic.4]`** / **`.3`** \u2014 4 tests (true-branch inverse value + non-singular bool=true)\n- **`[compute::ir::Op::Intrinsic.1]`** \u2014 5 tests (transpose, determinant, trace, diagonal)\n- **`[compute::cpu::Reference.6]`** \u2014 3 tests (add, scalar-mul, negation)\n- **`[compute::ir::Op::Field.1]`** \u2014 3 tests (column extraction)\n- **`[compute::ir::Op::Construct.1]`** \u2014 2 tests (column swap, roundtrip)\n- **`[compute::kernel::Kernel.1]`** \u2014 3 tests (matrix mul, determinant, M\u00d7v)\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n"
+}

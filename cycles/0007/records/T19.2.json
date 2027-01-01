@@ -1,0 +1,10 @@
+{
+  "task": "T19",
+  "kind": "test",
+  "attempt": 2,
+  "verdict": "no-report",
+  "worker_exit": 0,
+  "report": null,
+  "stdout_tail": "All three acceptance commands verify correctly:\n\n- `cargo fmt -p compute --check` \u2014 passes (exit 0)\n- `cargo test -p compute --test ref_matrix` \u2014 22 tests compile and run; all fail with `not yet implemented` from `graph.rs:23` (the skeleton's `todo!()`)\n- `cargo test -p compute --release --test ref_matrix` \u2014 same: 22 tests, same runtime-only failures\n\nThe file `crates/compute/tests/ref_matrix.rs` is done. Every test exercises the public API hand-implementing the `Kernel` trait, covers both tagged statements (`[compute::ir::Intrinsic::Row.1]` for `Mat2x2/3x3/4x4` row extraction, `[compute::ir::Op::Intrinsic.5]` for the false-case values of Inverse/TryNormalize/CheckedAdd/Sub/Mul/Div/Rem), and uses bit-exact `f32::to_bits()` comparison for the float tests to handle \u00b1Inf and NaN deterministically.\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n"
+}

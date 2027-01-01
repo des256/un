@@ -80,8 +80,8 @@ impl Float for f32 {
     type Bits = u32;
 
     const HALF: Self = 0.5;
-    const EPSILON: Self = 1.192_092_9e-7;
-    const MIN_POSITIVE: Self = 1.175_494_4e-38;
+    const EPSILON: Self = f32::EPSILON;
+    const MIN_POSITIVE: Self = f32::MIN_POSITIVE;
     const INFINITY: Self = f32::INFINITY;
     const NEG_INFINITY: Self = f32::NEG_INFINITY;
     const NAN: Self = f32::NAN;
@@ -308,8 +308,8 @@ impl Float for f64 {
     type Bits = u64;
 
     const HALF: Self = 0.5;
-    const EPSILON: Self = 2.220446049250313e-16;
-    const MIN_POSITIVE: Self = 2.2250738585072014e-308;
+    const EPSILON: Self = f64::EPSILON;
+    const MIN_POSITIVE: Self = f64::MIN_POSITIVE;
     const INFINITY: Self = f64::INFINITY;
     const NEG_INFINITY: Self = f64::NEG_INFINITY;
     const NAN: Self = f64::NAN;

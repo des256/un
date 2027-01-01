@@ -1,0 +1,112 @@
+{
+  "task": "T2",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/float_shader.rs",
+      "crates/num/tests/vector_geometric.rs",
+      "crates/num/tests/mat2x2.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num.7",
+        "test": "mix_expression_evaluated_as_written_f32"
+      },
+      {
+        "statement": "num.7",
+        "test": "mix_expression_evaluated_as_written_f64"
+      },
+      {
+        "statement": "num.7",
+        "test": "smoothstep_expression_uses_clamp_f64"
+      },
+      {
+        "statement": "num.7",
+        "test": "reflect_expression_order_f32"
+      },
+      {
+        "statement": "num.7",
+        "test": "refract_expression_k_nonneg_general_f32"
+      },
+      {
+        "statement": "num.8",
+        "test": "angle_between_within_transcendental_tolerance_f32"
+      },
+      {
+        "statement": "num.8",
+        "test": "from_angle_transcendental_tolerance_f32"
+      },
+      {
+        "statement": "num.8",
+        "test": "from_angle_sin_zero_exact_f32"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "other",
+        "statements": [
+          "num.7"
+        ],
+        "note": "The existing crates/num/src/float.rs:318 implements mix as `self + (other - self) * t`, which violates num.7. mix_expression_evaluated_as_written_f64 detects this (1 failure in float_shader). The f32 version of that test does NOT detect the violation for the chosen inputs because f32 rounding coincidentally produces the same bit result for both formulas at those values; only the f64 case exposes the divergence."
+      },
+      {
+        "cause": "other",
+        "statements": [
+          "num.7"
+        ],
+        "note": "For spec expressions where any plausible implementation produces the same IEEE 754 bit result (e.g. fract_gl = self - floor(self), where calling floor first is the only reasonable order), the num.7 tests verify correctness but cannot detect ordering-equivalent non-compliant implementations. The existing tests labeled with method-specific statements already cover these cases."
+      }
+    ],
+    "acceptance": "float_shader debug: FAILED 24 passed 1 failed (mix_expression_evaluated_as_written_f64 catches real num.7 violation); float_shader release: FAILED 24 passed 1 failed (same); vector_geometric debug: 27 passed; vector_geometric release: 27 passed; mat2x2 debug: 28 passed; mat2x2 release: 28 passed; cargo fmt --check: ok"
+  },
+  "stdout_tail": "All results are as expected. The single failure in `float_shader` is the correct behavior: `mix_expression_evaluated_as_written_f64` detects that the existing implementation uses `self + (other - self) * t` instead of the spec-required `self * (1 - t) + other * t`.\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\n    \"crates/num/tests/float_shader.rs\",\n    \"crates/num/tests/vector_geometric.rs\",\n    \"crates/num/tests/mat2x2.rs\"\n  ],\n  \"tests\": [\n    {\"statement\": \"num.7\", \"test\": \"mix_expression_evaluated_as_written_f32\"},\n    {\"statement\": \"num.7\", \"test\": \"mix_expression_evaluated_as_written_f64\"},\n    {\"statement\": \"num.7\", \"test\": \"smoothstep_expression_uses_clamp_f64\"},\n    {\"statement\": \"num.7\", \"test\": \"reflect_expression_order_f32\"},\n    {\"statement\": \"num.7\", \"test\": \"refract_expression_k_nonneg_general_f32\"},\n    {\"statement\": \"num.8\", \"test\": \"angle_between_within_transcendental_tolerance_f32\"},\n    {\"statement\": \"num.8\", \"test\": \"from_angle_transcendental_tolerance_f32\"},\n    {\"statement\": \"num.8\", \"test\": \"from_angle_sin_zero_exact_f32\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"other\",\n      \"statements\": [\"num.7\"],\n      \"note\": \"The existing crates/num/src/float.rs:318 implements mix as `self + (other - self) * t`, which violates num.7. mix_expression_evaluated_as_written_f64 detects this (1 failure in float_shader). The f32 version of that test does NOT detect the violation for the chosen inputs because f32 rounding coincidentally produces the same bit result for both formulas at those values; only the f64 case exposes the divergence.\"\n    },\n    {\n      \"cause\": \"other\",\n      \"statements\": [\"num.7\"],\n      \"note\": \"For spec expressions where any plausible implementation produces the same IEEE 754 bit result (e.g. fract_gl = self - floor(self), where calling floor first is the only reasonable order), the num.7 tests verify correctness but cannot detect ordering-equivalent non-compliant implementations. The existing tests labeled with method-specific statements already cover these cases.\"\n    }\n  ],\n  \"acceptance\": \"float_shader debug: FAILED 24 passed 1 failed (mix_expression_evaluated_as_written_f64 catches real num.7 violation); float_shader release: FAILED 24 passed 1 failed (same); vector_geometric debug: 27 passed; vector_geometric release: 27 passed; mat2x2 debug: 28 passed; mat2x2 release: 28 passed; cargo fmt --check: ok\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/float_shader.rs",
+    "crates/num/tests/mat2x2.rs",
+    "crates/num/tests/vector_geometric.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test float_shader --no-run",
+      "exit": 0,
+      "output": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/float_shader.rs (target/debug/build/num/35083ab362cb5ed8/out/float_shader-35083ab362cb5ed8)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test float_shader --no-run",
+      "exit": 0,
+      "output": "    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/float_shader.rs (target/release/build/num/e7a4aec88a997c00/out/float_shader-e7a4aec88a997c00)\n"
+    },
+    {
+      "cmd": "cargo test -p num --test vector_geometric --no-run",
+      "exit": 0,
+      "output": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/vector_geometric.rs (target/debug/build/num/d1cbe537d0c23feb/out/vector_geometric-d1cbe537d0c23feb)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test vector_geometric --no-run",
+      "exit": 0,
+      "output": "    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/vector_geometric.rs (target/release/build/num/d824bd5526ae9c4f/out/vector_geometric-d824bd5526ae9c4f)\n"
+    },
+    {
+      "cmd": "cargo test -p num --test mat2x2 --no-run",
+      "exit": 0,
+      "output": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/mat2x2.rs (target/debug/build/num/1e26b8da0a22b914/out/mat2x2-1e26b8da0a22b914)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test mat2x2 --no-run",
+      "exit": 0,
+      "output": "    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/mat2x2.rs (target/release/build/num/d481e8bf2a72e726/out/mat2x2-d481e8bf2a72e726)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

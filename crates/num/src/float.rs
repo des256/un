@@ -315,7 +315,7 @@ impl Float for f32 {
     }
     #[inline]
     fn mix(self, other: Self, t: Self) -> Self {
-        self + (other - self) * t
+        self * (Self::ONE - t) + other * t
     }
     #[inline]
     fn step(self, edge: Self) -> Self {
@@ -571,7 +571,7 @@ impl Float for f64 {
     }
     #[inline]
     fn mix(self, other: Self, t: Self) -> Self {
-        self + (other - self) * t
+        self * (Self::ONE - t) + other * t
     }
     #[inline]
     fn step(self, edge: Self) -> Self {

@@ -1,0 +1,285 @@
+{
+  "task": "T20",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/ref_quat_complex.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::ir::Op::Field.1",
+        "test": "field_quat_x_returns_x"
+      },
+      {
+        "statement": "compute::ir::Op::Field.1",
+        "test": "field_quat_y_returns_y"
+      },
+      {
+        "statement": "compute::ir::Op::Field.1",
+        "test": "field_quat_z_returns_z"
+      },
+      {
+        "statement": "compute::ir::Op::Field.1",
+        "test": "field_quat_w_returns_w"
+      },
+      {
+        "statement": "compute::ir::Op::Field.1",
+        "test": "field_quat_xyzw_are_distinct_components"
+      },
+      {
+        "statement": "compute::ir::Op::Field.1",
+        "test": "field_complex_re_returns_re"
+      },
+      {
+        "statement": "compute::ir::Op::Field.1",
+        "test": "field_complex_im_returns_im"
+      },
+      {
+        "statement": "compute::ir::Op::Field.1",
+        "test": "field_complex_re_and_im_are_distinct"
+      },
+      {
+        "statement": "compute::ir::Op::Construct.1",
+        "test": "construct_quat_assembles_from_xyzw_in_order"
+      },
+      {
+        "statement": "compute::ir::Op::Construct.1",
+        "test": "construct_quat_identity_roundtrip"
+      },
+      {
+        "statement": "compute::ir::Op::Construct.1",
+        "test": "construct_complex_assembles_from_re_im_in_order"
+      },
+      {
+        "statement": "compute::ir::Op::Construct.1",
+        "test": "construct_complex_identity_roundtrip"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_quat_dot_computes_dot_product"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_quat_length_computes_length"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_quat_length_squared_computes_length_squared"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_quat_normalize_computes_normalize"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_quat_conj_computes_conj"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_quat_inverse_computes_inverse"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_quat_lerp_computes_lerp"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_quat_slerp_computes_slerp"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_quat_is_nan_computes_is_nan"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_quat_is_finite_computes_is_finite"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_quat_to_vec4_computes_to_vec4"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_quat_to_mat3x3_computes_to_mat3x3"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_quat_to_mat4x4_computes_to_mat4x4"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_quat_from_vec4_computes_from_vec4"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_quat_from_axis_angle_computes_correctly"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.2",
+        "test": "intrinsic2_quat_to_axis_angle_axis_output_correct"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.2",
+        "test": "intrinsic2_quat_to_axis_angle_angle_output_correct"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_complex_abs_computes_abs"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_complex_abs_squared_computes_abs_squared"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_complex_arg_computes_arg"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_complex_conj_computes_conj"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_complex_recip_computes_recip"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_complex_exp_computes_exp"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_complex_ln_computes_ln"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_complex_sqrt_computes_sqrt"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_complex_powf_computes_powf"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_complex_is_nan_computes_is_nan"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_complex_is_finite_computes_is_finite"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_complex_from_polar_computes_from_polar"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.2",
+        "test": "intrinsic2_complex_to_polar_abs_output_correct"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.2",
+        "test": "intrinsic2_complex_to_polar_arg_output_correct"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_quat_add_uses_num_add"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_quat_sub_uses_num_sub"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_quat_mul_quat_uses_num_mul"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_quat_mul_scalar_uses_num_mul"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_quat_div_scalar_uses_num_div"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_quat_neg_uses_num_neg"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_quat_mul_vec3_uses_num_mul"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_complex_add_uses_num_add"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_complex_sub_uses_num_sub"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_complex_mul_complex_uses_num_mul"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_complex_div_complex_uses_num_div"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_complex_mul_scalar_uses_num_mul"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_complex_div_scalar_uses_num_div"
+      },
+      {
+        "statement": "compute::cpu::Reference.6",
+        "test": "ref6_complex_neg_uses_num_neg"
+      },
+      {
+        "statement": "compute::kernel::Kernel.1",
+        "test": "kernel1_quat_mul_then_normalize_same_as_host"
+      },
+      {
+        "statement": "compute::kernel::Kernel.1",
+        "test": "kernel1_quat_conj_then_field_same_as_host"
+      },
+      {
+        "statement": "compute::kernel::Kernel.1",
+        "test": "kernel1_complex_mul_then_abs_same_as_host"
+      },
+      {
+        "statement": "compute::kernel::Kernel.1",
+        "test": "kernel1_complex_add_then_arg_same_as_host"
+      }
+    ],
+    "untestable": [],
+    "concerns": [],
+    "acceptance": "cargo test -p compute --test ref_quat_complex: FAILED. 0 passed; 61 failed (all todo!() panics \u2014 compiled successfully). cargo test -p compute --release --test ref_quat_complex: FAILED. 0 passed; 61 failed (all todo!() panics \u2014 compiled successfully). cargo fmt -p compute --check: FORMAT OK"
+  },
+  "stdout_tail": ":ir::Op::Intrinsic.1\", \"test\": \"intrinsic_quat_to_mat4x4_computes_to_mat4x4\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_quat_from_vec4_computes_from_vec4\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_quat_from_axis_angle_computes_correctly\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.2\", \"test\": \"intrinsic2_quat_to_axis_angle_axis_output_correct\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.2\", \"test\": \"intrinsic2_quat_to_axis_angle_angle_output_correct\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_complex_abs_computes_abs\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_complex_abs_squared_computes_abs_squared\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_complex_arg_computes_arg\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_complex_conj_computes_conj\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_complex_recip_computes_recip\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_complex_exp_computes_exp\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_complex_ln_computes_ln\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_complex_sqrt_computes_sqrt\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_complex_powf_computes_powf\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_complex_is_nan_computes_is_nan\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_complex_is_finite_computes_is_finite\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_complex_from_polar_computes_from_polar\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.2\", \"test\": \"intrinsic2_complex_to_polar_abs_output_correct\"},\n    {\"statement\": \"compute::ir::Op::Intrinsic.2\", \"test\": \"intrinsic2_complex_to_polar_arg_output_correct\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_quat_add_uses_num_add\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_quat_sub_uses_num_sub\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_quat_mul_quat_uses_num_mul\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_quat_mul_scalar_uses_num_mul\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_quat_div_scalar_uses_num_div\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_quat_neg_uses_num_neg\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_quat_mul_vec3_uses_num_mul\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_complex_add_uses_num_add\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_complex_sub_uses_num_sub\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_complex_mul_complex_uses_num_mul\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_complex_div_complex_uses_num_div\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_complex_mul_scalar_uses_num_mul\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_complex_div_scalar_uses_num_div\"},\n    {\"statement\": \"compute::cpu::Reference.6\", \"test\": \"ref6_complex_neg_uses_num_neg\"},\n    {\"statement\": \"compute::kernel::Kernel.1\", \"test\": \"kernel1_quat_mul_then_normalize_same_as_host\"},\n    {\"statement\": \"compute::kernel::Kernel.1\", \"test\": \"kernel1_quat_conj_then_field_same_as_host\"},\n    {\"statement\": \"compute::kernel::Kernel.1\", \"test\": \"kernel1_complex_mul_then_abs_same_as_host\"},\n    {\"statement\": \"compute::kernel::Kernel.1\", \"test\": \"kernel1_complex_add_then_arg_same_as_host\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [],\n  \"acceptance\": \"cargo test -p compute --test ref_quat_complex: FAILED. 0 passed; 61 failed (all todo!() panics \u2014 compiled successfully). cargo test -p compute --release --test ref_quat_complex: FAILED. 0 passed; 61 failed (all todo!() panics \u2014 compiled successfully). cargo fmt -p compute --check: FORMAT OK\"\n}\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/ref_quat_complex.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test ref_quat_complex --no-run",
+      "exit": 0,
+      "output": "43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n  Executable tests/ref_quat_complex.rs (target/debug/build/compute/dd3688840e585ffd/out/ref_quat_complex-dd3688840e585ffd)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test ref_quat_complex --no-run",
+      "exit": 0,
+      "output": "3:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/ref_quat_complex.rs (target/release/build/compute/746dff4b402166cd/out/ref_quat_complex-746dff4b402166cd)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

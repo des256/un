@@ -1,0 +1,284 @@
+{
+  "task": "T3",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/element.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::ScalarElement.1",
+        "test": "scalar_element_impls"
+      },
+      {
+        "statement": "compute::Element.1",
+        "test": "composite_element_impls"
+      },
+      {
+        "statement": "compute::Layout.1",
+        "test": "vector_layouts"
+      },
+      {
+        "statement": "compute::Layout.1",
+        "test": "matrix_layouts"
+      },
+      {
+        "statement": "compute::Layout.1",
+        "test": "quat_layout"
+      },
+      {
+        "statement": "compute::Layout.1",
+        "test": "complex_layout"
+      },
+      {
+        "statement": "compute::Element.2",
+        "test": "external_element_impl_compiles_and_works"
+      },
+      {
+        "statement": "compute::ScalarElement::KIND.1",
+        "test": "scalar_element_kind_values"
+      },
+      {
+        "statement": "compute::ScalarElement::KIND.1",
+        "test": "scalar_element_layout_is_scalar_with_kind"
+      },
+      {
+        "statement": "compute::ScalarKind::size.1",
+        "test": "scalar_kind_sizes"
+      },
+      {
+        "statement": "compute::Layout::size.1",
+        "test": "layout_size_scalar"
+      },
+      {
+        "statement": "compute::Layout::size.1",
+        "test": "layout_size_vector"
+      },
+      {
+        "statement": "compute::Layout::size.1",
+        "test": "layout_size_matrix"
+      },
+      {
+        "statement": "compute::Layout::size.1",
+        "test": "layout_size_quaternion"
+      },
+      {
+        "statement": "compute::Layout::size.1",
+        "test": "layout_size_complex"
+      },
+      {
+        "statement": "compute::Layout::size.1",
+        "test": "layout_size_struct_uses_size_field"
+      },
+      {
+        "statement": "compute::Layout::size.1",
+        "test": "layout_size_equals_write_size_for_element_types"
+      },
+      {
+        "statement": "compute::Element::write.1",
+        "test": "write_bool_false_is_zero"
+      },
+      {
+        "statement": "compute::Element::write.1",
+        "test": "write_bool_true_is_one"
+      },
+      {
+        "statement": "compute::Element::write.1",
+        "test": "write_u8_little_endian"
+      },
+      {
+        "statement": "compute::Element::write.1",
+        "test": "write_u16_little_endian"
+      },
+      {
+        "statement": "compute::Element::write.1",
+        "test": "write_u32_little_endian"
+      },
+      {
+        "statement": "compute::Element::write.1",
+        "test": "write_u64_little_endian"
+      },
+      {
+        "statement": "compute::Element::write.1",
+        "test": "write_i32_little_endian"
+      },
+      {
+        "statement": "compute::Element::write.1",
+        "test": "write_f32_little_endian"
+      },
+      {
+        "statement": "compute::Element::write.1",
+        "test": "write_f64_little_endian"
+      },
+      {
+        "statement": "compute::Element::write.1",
+        "test": "write_vec2_components_in_order"
+      },
+      {
+        "statement": "compute::Element::write.1",
+        "test": "write_vec3_components_in_order"
+      },
+      {
+        "statement": "compute::Element::write.1",
+        "test": "write_vec4_components_in_order"
+      },
+      {
+        "statement": "compute::Element::write.1",
+        "test": "write_mat2x2_columns_in_order"
+      },
+      {
+        "statement": "compute::Element::write.1",
+        "test": "write_quat_xyzw_order"
+      },
+      {
+        "statement": "compute::Element::write.1",
+        "test": "write_complex_re_then_im"
+      },
+      {
+        "statement": "compute::Element::read.1",
+        "test": "read_bool_roundtrip"
+      },
+      {
+        "statement": "compute::Element::read.1",
+        "test": "read_u8_roundtrip"
+      },
+      {
+        "statement": "compute::Element::read.1",
+        "test": "read_u16_roundtrip"
+      },
+      {
+        "statement": "compute::Element::read.1",
+        "test": "read_u32_roundtrip"
+      },
+      {
+        "statement": "compute::Element::read.1",
+        "test": "read_u64_roundtrip"
+      },
+      {
+        "statement": "compute::Element::read.1",
+        "test": "read_i32_roundtrip"
+      },
+      {
+        "statement": "compute::Element::read.1",
+        "test": "read_f32_roundtrip"
+      },
+      {
+        "statement": "compute::Element::read.1",
+        "test": "read_f64_roundtrip"
+      },
+      {
+        "statement": "compute::Element::read.1",
+        "test": "read_vec2_roundtrip"
+      },
+      {
+        "statement": "compute::Element::read.1",
+        "test": "read_vec3_roundtrip"
+      },
+      {
+        "statement": "compute::Element::read.1",
+        "test": "read_mat2x2_roundtrip"
+      },
+      {
+        "statement": "compute::Element::read.1",
+        "test": "read_quat_roundtrip"
+      },
+      {
+        "statement": "compute::Element::read.1",
+        "test": "read_complex_roundtrip"
+      },
+      {
+        "statement": "compute::Element::write.2",
+        "test": "write_u32_panics_on_short_buffer"
+      },
+      {
+        "statement": "compute::Element::write.2",
+        "test": "read_u32_panics_on_short_buffer"
+      },
+      {
+        "statement": "compute::Element::write.2",
+        "test": "write_u64_panics_on_short_buffer"
+      },
+      {
+        "statement": "compute::Element::write.2",
+        "test": "read_u64_panics_on_short_buffer"
+      },
+      {
+        "statement": "compute::Element::write.2",
+        "test": "write_vec2_f32_panics_on_short_buffer"
+      },
+      {
+        "statement": "compute::Element::write.2",
+        "test": "read_vec2_f32_panics_on_short_buffer"
+      },
+      {
+        "statement": "compute::Element::write.2",
+        "test": "write_quat_f32_panics_on_short_buffer"
+      },
+      {
+        "statement": "compute::Element::write.2",
+        "test": "read_quat_f32_panics_on_short_buffer"
+      },
+      {
+        "statement": "compute::Element::write.2",
+        "test": "write_bool_panics_on_empty_buffer"
+      },
+      {
+        "statement": "compute::Element::write.2",
+        "test": "read_bool_panics_on_empty_buffer"
+      },
+      {
+        "statement": "compute::Element::write.2",
+        "test": "write_exact_size_does_not_panic"
+      },
+      {
+        "statement": "compute::Element::write.2",
+        "test": "read_exact_size_does_not_panic"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "other",
+        "statements": [
+          "compute::Element::write.2"
+        ],
+        "note": "The #[should_panic] tests pass in skeleton state because todo!() panics for any input, including the short-buffer case. After implementation, they will continue to pass only if the implementation panics for short buffers (which is the requirement). This is the correct behavior."
+      },
+      {
+        "cause": "other",
+        "statements": [
+          "compute::Element.2"
+        ],
+        "note": "external_element_impl_compiles_and_works passes in skeleton state because it uses a custom ExternalElement whose write/read are implemented directly in the test file, not using the skeleton's todo!() bodies."
+      }
+    ],
+    "acceptance": "cargo test -p compute --test element: FAILED (20 passed; 38 failed \u2014 all failures are todo!() in skeleton bodies, expected)\ncargo test -p compute --release --test element: FAILED (20 passed; 38 failed \u2014 same)\ncargo fmt -p compute --check: passed"
+  },
+  "stdout_tail": "_endian\"},\n    {\"statement\": \"compute::Element::write.1\", \"test\": \"write_u64_little_endian\"},\n    {\"statement\": \"compute::Element::write.1\", \"test\": \"write_i32_little_endian\"},\n    {\"statement\": \"compute::Element::write.1\", \"test\": \"write_f32_little_endian\"},\n    {\"statement\": \"compute::Element::write.1\", \"test\": \"write_f64_little_endian\"},\n    {\"statement\": \"compute::Element::write.1\", \"test\": \"write_vec2_components_in_order\"},\n    {\"statement\": \"compute::Element::write.1\", \"test\": \"write_vec3_components_in_order\"},\n    {\"statement\": \"compute::Element::write.1\", \"test\": \"write_vec4_components_in_order\"},\n    {\"statement\": \"compute::Element::write.1\", \"test\": \"write_mat2x2_columns_in_order\"},\n    {\"statement\": \"compute::Element::write.1\", \"test\": \"write_quat_xyzw_order\"},\n    {\"statement\": \"compute::Element::write.1\", \"test\": \"write_complex_re_then_im\"},\n    {\"statement\": \"compute::Element::read.1\", \"test\": \"read_bool_roundtrip\"},\n    {\"statement\": \"compute::Element::read.1\", \"test\": \"read_u8_roundtrip\"},\n    {\"statement\": \"compute::Element::read.1\", \"test\": \"read_u16_roundtrip\"},\n    {\"statement\": \"compute::Element::read.1\", \"test\": \"read_u32_roundtrip\"},\n    {\"statement\": \"compute::Element::read.1\", \"test\": \"read_u64_roundtrip\"},\n    {\"statement\": \"compute::Element::read.1\", \"test\": \"read_i32_roundtrip\"},\n    {\"statement\": \"compute::Element::read.1\", \"test\": \"read_f32_roundtrip\"},\n    {\"statement\": \"compute::Element::read.1\", \"test\": \"read_f64_roundtrip\"},\n    {\"statement\": \"compute::Element::read.1\", \"test\": \"read_vec2_roundtrip\"},\n    {\"statement\": \"compute::Element::read.1\", \"test\": \"read_vec3_roundtrip\"},\n    {\"statement\": \"compute::Element::read.1\", \"test\": \"read_mat2x2_roundtrip\"},\n    {\"statement\": \"compute::Element::read.1\", \"test\": \"read_quat_roundtrip\"},\n    {\"statement\": \"compute::Element::read.1\", \"test\": \"read_complex_roundtrip\"},\n    {\"statement\": \"compute::Element::write.2\", \"test\": \"write_u32_panics_on_short_buffer\"},\n    {\"statement\": \"compute::Element::write.2\", \"test\": \"read_u32_panics_on_short_buffer\"},\n    {\"statement\": \"compute::Element::write.2\", \"test\": \"write_u64_panics_on_short_buffer\"},\n    {\"statement\": \"compute::Element::write.2\", \"test\": \"read_u64_panics_on_short_buffer\"},\n    {\"statement\": \"compute::Element::write.2\", \"test\": \"write_vec2_f32_panics_on_short_buffer\"},\n    {\"statement\": \"compute::Element::write.2\", \"test\": \"read_vec2_f32_panics_on_short_buffer\"},\n    {\"statement\": \"compute::Element::write.2\", \"test\": \"write_quat_f32_panics_on_short_buffer\"},\n    {\"statement\": \"compute::Element::write.2\", \"test\": \"read_quat_f32_panics_on_short_buffer\"},\n    {\"statement\": \"compute::Element::write.2\", \"test\": \"write_bool_panics_on_empty_buffer\"},\n    {\"statement\": \"compute::Element::write.2\", \"test\": \"read_bool_panics_on_empty_buffer\"},\n    {\"statement\": \"compute::Element::write.2\", \"test\": \"write_exact_size_does_not_panic\"},\n    {\"statement\": \"compute::Element::write.2\", \"test\": \"read_exact_size_does_not_panic\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"other\",\n      \"statements\": [\"compute::Element::write.2\"],\n      \"note\": \"The #[should_panic] tests pass in skeleton state because todo!() panics for any input, including the short-buffer case. After implementation, they will continue to pass only if the implementation panics for short buffers (which is the requirement). This is the correct behavior.\"\n    },\n    {\n      \"cause\": \"other\",\n      \"statements\": [\"compute::Element.2\"],\n      \"note\": \"external_element_impl_compiles_and_works passes in skeleton state because it uses a custom ExternalElement whose write/read are implemented directly in the test file, not using the skeleton's todo!() bodies.\"\n    }\n  ],\n  \"acceptance\": \"cargo test -p compute --test element: FAILED (20 passed; 38 failed \u2014 all failures are todo!() in skeleton bodies, expected)\\ncargo test -p compute --release --test element: FAILED (20 passed; 38 failed \u2014 same)\\ncargo fmt -p compute --check: passed\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/element.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test element --no-run",
+      "exit": 0,
+      "output": "val.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n  Executable tests/element.rs (target/debug/build/compute/5efbcea7988cbc58/out/element-5efbcea7988cbc58)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test element --no-run",
+      "exit": 0,
+      "output": "pute/src/eval.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/element.rs (target/release/build/compute/04720181fcae9836/out/element-04720181fcae9836)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

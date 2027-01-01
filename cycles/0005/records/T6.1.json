@@ -1,0 +1,173 @@
+{
+  "task": "T6",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/vec4_ops.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Vector.1",
+        "test": "index_zero_is_x"
+      },
+      {
+        "statement": "num::Vector.1",
+        "test": "index_one_is_y"
+      },
+      {
+        "statement": "num::Vector.1",
+        "test": "index_two_is_z"
+      },
+      {
+        "statement": "num::Vector.1",
+        "test": "index_three_is_w"
+      },
+      {
+        "statement": "num::Vector.1",
+        "test": "index_mut_zero_modifies_x"
+      },
+      {
+        "statement": "num::Vector.1",
+        "test": "index_mut_one_modifies_y"
+      },
+      {
+        "statement": "num::Vector.1",
+        "test": "index_mut_two_modifies_z"
+      },
+      {
+        "statement": "num::Vector.1",
+        "test": "index_mut_three_modifies_w"
+      },
+      {
+        "statement": "num::Vector.2",
+        "test": "index_at_dim_panics"
+      },
+      {
+        "statement": "num::Vector.2",
+        "test": "index_beyond_dim_panics"
+      },
+      {
+        "statement": "num::Vector.3",
+        "test": "add_is_component_wise"
+      },
+      {
+        "statement": "num::Vector.3",
+        "test": "sub_is_component_wise"
+      },
+      {
+        "statement": "num::Vector.3",
+        "test": "mul_vec_is_component_wise"
+      },
+      {
+        "statement": "num::Vector.3",
+        "test": "div_vec_is_component_wise"
+      },
+      {
+        "statement": "num::Vector.3",
+        "test": "rem_vec_is_component_wise"
+      },
+      {
+        "statement": "num::Vector.4",
+        "test": "mul_scalar_applies_to_each_component"
+      },
+      {
+        "statement": "num::Vector.4",
+        "test": "div_scalar_right_operand"
+      },
+      {
+        "statement": "num::Vector.4",
+        "test": "rem_scalar_right_operand"
+      },
+      {
+        "statement": "num::Vector.5",
+        "test": "add_assign_matches_add"
+      },
+      {
+        "statement": "num::Vector.5",
+        "test": "sub_assign_matches_sub"
+      },
+      {
+        "statement": "num::Vector.5",
+        "test": "mul_assign_vec_matches_mul"
+      },
+      {
+        "statement": "num::Vector.5",
+        "test": "div_assign_vec_matches_div"
+      },
+      {
+        "statement": "num::Vector.5",
+        "test": "rem_assign_vec_matches_rem"
+      },
+      {
+        "statement": "num::Vector.5",
+        "test": "mul_assign_scalar_matches_mul_scalar"
+      },
+      {
+        "statement": "num::Vector.5",
+        "test": "div_assign_scalar_matches_div_scalar"
+      },
+      {
+        "statement": "num::Vector.5",
+        "test": "rem_assign_scalar_matches_rem_scalar"
+      },
+      {
+        "statement": "num::Vec4.3",
+        "test": "mul_assign_scalar_exists_and_works"
+      },
+      {
+        "statement": "num::Vec4.3",
+        "test": "div_assign_scalar_exists_and_works"
+      },
+      {
+        "statement": "num::Vec4.3",
+        "test": "rem_assign_scalar_exists_and_works"
+      },
+      {
+        "statement": "num::Vec4.4",
+        "test": "neg_i32_negates_each_component"
+      },
+      {
+        "statement": "num::Vec4.4",
+        "test": "neg_f64_negates_each_component"
+      },
+      {
+        "statement": "num::Vec4.4",
+        "test": "neg_f32_negates_each_component"
+      },
+      {
+        "statement": "num::Vec4.4",
+        "test": "neg_i64_negates_each_component"
+      }
+    ],
+    "untestable": [],
+    "concerns": [],
+    "acceptance": "cargo test -p num --test vec4_ops: FAILED. 2 passed; 31 failed (all todo!() panics, as expected for skeleton)\ncargo test -p num --release --test vec4_ops: FAILED. 2 passed; 31 failed (same)\ncargo fmt -p num --check: passed (no output)"
+  },
+  "stdout_tail": "All three acceptance commands passed. The 2 tests that pass are the `#[should_panic]` panic tests, which pass because the skeleton bodies are `todo!()` \u2014 those will still pass on a correct implementation since a correct implementation must also panic on out-of-bounds indexing.\n\n```json\n{\"status\": \"DONE\", \"files\": [\"crates/num/tests/vec4_ops.rs\"],\n \"tests\": [\n   {\"statement\": \"num::Vector.1\", \"test\": \"index_zero_is_x\"},\n   {\"statement\": \"num::Vector.1\", \"test\": \"index_one_is_y\"},\n   {\"statement\": \"num::Vector.1\", \"test\": \"index_two_is_z\"},\n   {\"statement\": \"num::Vector.1\", \"test\": \"index_three_is_w\"},\n   {\"statement\": \"num::Vector.1\", \"test\": \"index_mut_zero_modifies_x\"},\n   {\"statement\": \"num::Vector.1\", \"test\": \"index_mut_one_modifies_y\"},\n   {\"statement\": \"num::Vector.1\", \"test\": \"index_mut_two_modifies_z\"},\n   {\"statement\": \"num::Vector.1\", \"test\": \"index_mut_three_modifies_w\"},\n   {\"statement\": \"num::Vector.2\", \"test\": \"index_at_dim_panics\"},\n   {\"statement\": \"num::Vector.2\", \"test\": \"index_beyond_dim_panics\"},\n   {\"statement\": \"num::Vector.3\", \"test\": \"add_is_component_wise\"},\n   {\"statement\": \"num::Vector.3\", \"test\": \"sub_is_component_wise\"},\n   {\"statement\": \"num::Vector.3\", \"test\": \"mul_vec_is_component_wise\"},\n   {\"statement\": \"num::Vector.3\", \"test\": \"div_vec_is_component_wise\"},\n   {\"statement\": \"num::Vector.3\", \"test\": \"rem_vec_is_component_wise\"},\n   {\"statement\": \"num::Vector.4\", \"test\": \"mul_scalar_applies_to_each_component\"},\n   {\"statement\": \"num::Vector.4\", \"test\": \"div_scalar_right_operand\"},\n   {\"statement\": \"num::Vector.4\", \"test\": \"rem_scalar_right_operand\"},\n   {\"statement\": \"num::Vector.5\", \"test\": \"add_assign_matches_add\"},\n   {\"statement\": \"num::Vector.5\", \"test\": \"sub_assign_matches_sub\"},\n   {\"statement\": \"num::Vector.5\", \"test\": \"mul_assign_vec_matches_mul\"},\n   {\"statement\": \"num::Vector.5\", \"test\": \"div_assign_vec_matches_div\"},\n   {\"statement\": \"num::Vector.5\", \"test\": \"rem_assign_vec_matches_rem\"},\n   {\"statement\": \"num::Vector.5\", \"test\": \"mul_assign_scalar_matches_mul_scalar\"},\n   {\"statement\": \"num::Vector.5\", \"test\": \"div_assign_scalar_matches_div_scalar\"},\n   {\"statement\": \"num::Vector.5\", \"test\": \"rem_assign_scalar_matches_rem_scalar\"},\n   {\"statement\": \"num::Vec4.3\", \"test\": \"mul_assign_scalar_exists_and_works\"},\n   {\"statement\": \"num::Vec4.3\", \"test\": \"div_assign_scalar_exists_and_works\"},\n   {\"statement\": \"num::Vec4.3\", \"test\": \"rem_assign_scalar_exists_and_works\"},\n   {\"statement\": \"num::Vec4.4\", \"test\": \"neg_i32_negates_each_component\"},\n   {\"statement\": \"num::Vec4.4\", \"test\": \"neg_f64_negates_each_component\"},\n   {\"statement\": \"num::Vec4.4\", \"test\": \"neg_f32_negates_each_component\"},\n   {\"statement\": \"num::Vec4.4\", \"test\": \"neg_i64_negates_each_component\"}\n ],\n \"untestable\": [],\n \"concerns\": [],\n \"acceptance\": \"cargo test -p num --test vec4_ops: FAILED. 2 passed; 31 failed (all todo!() panics, as expected for skeleton)\\ncargo test -p num --release --test vec4_ops: FAILED. 2 passed; 31 failed (same)\\ncargo fmt -p num --check: passed (no output)\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/vec4_ops.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test vec4_ops --no-run",
+      "exit": 0,
+      "output": "re: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat4x4.rs:81:21\n   |\n81 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:103:18\n    |\n103 |     fn add(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:110:18\n    |\n110 |     fn sub(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:117:18\n    |\n117 |     fn mul(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:124:18\n    |\n124 |     fn mul(self, other: Vec4<T>) -> Vec4<T> {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:131:18\n    |\n131 |     fn mul(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:138:18\n    |\n138 |     fn div(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:145:18\n    |\n145 |     fn rem(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:151:30\n    |\n151 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:157:30\n    |\n157 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:163:30\n    |\n163 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:169:30\n    |\n169 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:175:30\n    |\n175 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:181:30\n    |\n181 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:195:21\n    |\n195 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:201:29\n    |\n201 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 122 warnings (run `cargo fix --lib -p num` to apply 122 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/vec4_ops.rs (target/debug/build/num/98969677b4673128/out/vec4_ops-98969677b4673128)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test vec4_ops --no-run",
+      "exit": 0,
+      "output": " underscore: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat4x4.rs:81:21\n   |\n81 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:103:18\n    |\n103 |     fn add(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:110:18\n    |\n110 |     fn sub(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:117:18\n    |\n117 |     fn mul(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:124:18\n    |\n124 |     fn mul(self, other: Vec4<T>) -> Vec4<T> {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:131:18\n    |\n131 |     fn mul(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:138:18\n    |\n138 |     fn div(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:145:18\n    |\n145 |     fn rem(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:151:30\n    |\n151 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:157:30\n    |\n157 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:163:30\n    |\n163 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:169:30\n    |\n169 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:175:30\n    |\n175 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:181:30\n    |\n181 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:195:21\n    |\n195 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:201:29\n    |\n201 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 122 warnings (run `cargo fix --lib -p num` to apply 122 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/vec4_ops.rs (target/release/build/num/0efc4de12171fb72/out/vec4_ops-0efc4de12171fb72)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

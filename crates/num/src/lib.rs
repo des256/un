@@ -33,3 +33,9 @@ pub use mat3x3::*;
 
 mod mat4x4;
 pub use mat4x4::*;
+
+mod complex;
+pub use complex::*;
+
+mod quat;
+pub use quat::*;

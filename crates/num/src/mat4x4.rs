@@ -1,5 +1,5 @@
 use {
-    crate::{Float, Mat3x3, Matrix, Scalar, Signed, Vec3, Vec4},
+    crate::{Float, Mat3x3, Matrix, Quat, Scalar, Signed, Vec3, Vec4},
     std::ops::{
         Add, AddAssign, Div, DivAssign, Index, IndexMut, Mul, MulAssign, Neg, Rem, RemAssign, Sub,
         SubAssign,
@@ -68,6 +68,10 @@ impl<T: Float> Mat4x4<T> {
 
     pub fn from_axis_angle(axis: Vec3<T>, radians: T) -> Self {
         Mat4x4::from_mat3x3(Mat3x3::from_axis_angle(axis, radians))
+    }
+
+    pub fn from_quat(q: Quat<T>) -> Self {
+        todo!()
     }
 
     pub fn look_at(eye: Vec3<T>, target: Vec3<T>, up: Vec3<T>) -> Self {

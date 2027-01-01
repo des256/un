@@ -28,7 +28,7 @@ Once done, integration tests are run and feedback is produced back to `genus/` (
 
 ## Ownership
 
-The `.rs` files in `genus/` are human-only, defining the API contracts. The `.md` files are human + AI.
+The `.rs` files in `genus/` are human-reviewed and define the API contracts: AI may draft and change them while the genus is being edited (phase 1), and a human reviews every such change before it is committed. Later phases only read them. The `.md` files are human + AI.
 
 ## Terms
 

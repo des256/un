@@ -1,4 +1,4 @@
-# Workspace of the skeleton: only used to check that the human-written `.rs` files
+# Workspace of the skeleton: only used to check that the human-reviewed `.rs` files
 # in `genus/` are valid Rust. The implementation lives in its own workspace.
 [workspace]
 resolver = "3"

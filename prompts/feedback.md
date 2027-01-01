@@ -39,8 +39,8 @@ The first four causes concern `genus/`. For each such finding write one file
 - two or three ways to change the specification or the skeleton, with their trade-offs,
   and the one you recommend
 
-Do not edit any other file under `genus/`. A human decides what to change, and only a
-human edits the `.rs` files.
+Do not edit any other file under `genus/`. A human decides what to change; the `.rs`
+files are only changed while the genus is being edited, and a human reviews that.
 
 ## Report to the pipeline
 

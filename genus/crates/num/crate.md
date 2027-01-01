@@ -10,7 +10,7 @@ A method that has the name of a method of the Rust primitives behaves as that me
 
 - **primitive**: One of the Rust number types `u8`, `u16`, `u32`, `u64`, `usize`, `i8`, `i16`, `i32`, `i64`, `isize`, `f32` and `f64`.
 - **scalar**: A value of a type that implements `Scalar`.
-- **component**: One of the scalars a vector is made of. Components are numbered from 0 in field order, so `x` is component 0 and `y` is component 1.
+- **component**: One of the scalars a vector is made of. Components are numbered from 0 in field order, so `x`, `y`, `z` and `w` are components 0, 1, 2 and 3.
 - **component-wise**: An operation on vectors is component-wise when component `i` of the result is computed from component `i` of each operand and from nothing else.
 - **transcendental method**: One of the `Float` methods `cbrt()`, `powi()`, `powf()`, `exp()`, `exp2()`, `exp_m1()`, `ln()`, `log2()`, `log10()`, `ln_1p()`, `sin()`, `cos()`, `tan()`, `asin()`, `acos()`, `atan()`, `atan2()`, `sin_cos()`, `sinh()`, `cosh()`, `tanh()`, `asinh()`, `acosh()`, `atanh()` and `hypot()`.
 - **mask**: A vector with `bool` components that holds the outcome of a component-wise test.
@@ -143,6 +143,32 @@ A method that has the name of a method of the Rust primitives behaves as that me
 - [num::Vec2::X.1] `Vec2::X` is the vector `(1, 0)`.
 - [num::Vec2::Y.1] `Vec2::Y` is the vector `(0, 1)`.
 - [num::Vec2.4] `-` applied to a single `Vec2<T>` negates each component, for every `T` that implements `Signed`.
+- [num::Vec2::extend.1] `extend()` returns the `Vec3<T>` `(self.x, self.y, z)`.
+
+### `Vec3`
+
+- [num::Vec3.1] `Vec3<T>` implements `Vector` for every `T` that implements `Scalar`, with `T` as its `Scalar` and `Vec3<bool>` as its `Mask`.
+- [num::Vec3.2] `Vec3<T>` stores `x` followed by `y` followed by `z`, with the layout of a C struct.
+- [num::Vec3.3] `Vec3<T>` has the assigning forms of `*`, `/` and `%` with a `T` as the right operand.
+- [num::Vec3::X.1] `Vec3::X` is the vector `(1, 0, 0)`.
+- [num::Vec3::Y.1] `Vec3::Y` is the vector `(0, 1, 0)`.
+- [num::Vec3::Z.1] `Vec3::Z` is the vector `(0, 0, 1)`.
+- [num::Vec3.4] `-` applied to a single `Vec3<T>` negates each component, for every `T` that implements `Signed`.
+- [num::Vec3::extend.1] `extend()` returns the `Vec4<T>` `(self.x, self.y, self.z, w)`.
+- [num::Vec3::truncate.1] `truncate()` returns the `Vec2<T>` `(self.x, self.y)`.
+- [num::Vec3::cross.1] `cross()` returns the vector `(self.y * other.z - self.z * other.y, self.z * other.x - self.x * other.z, self.x * other.y - self.y * other.x)`.
+
+### `Vec4`
+
+- [num::Vec4.1] `Vec4<T>` implements `Vector` for every `T` that implements `Scalar`, with `T` as its `Scalar` and `Vec4<bool>` as its `Mask`.
+- [num::Vec4.2] `Vec4<T>` stores `x` followed by `y` followed by `z` followed by `w`, with the layout of a C struct.
+- [num::Vec4.3] `Vec4<T>` has the assigning forms of `*`, `/` and `%` with a `T` as the right operand.
+- [num::Vec4::X.1] `Vec4::X` is the vector `(1, 0, 0, 0)`.
+- [num::Vec4::Y.1] `Vec4::Y` is the vector `(0, 1, 0, 0)`.
+- [num::Vec4::Z.1] `Vec4::Z` is the vector `(0, 0, 1, 0)`.
+- [num::Vec4::W.1] `Vec4::W` is the vector `(0, 0, 0, 1)`.
+- [num::Vec4.4] `-` applied to a single `Vec4<T>` negates each component, for every `T` that implements `Signed`.
+- [num::Vec4::truncate.1] `truncate()` returns the `Vec3<T>` `(self.x, self.y, self.z)`.
 
 ### `Matrix`
 
@@ -178,6 +204,41 @@ A method that has the name of a method of the Rust primitives behaves as that me
 - [num::Mat2x2.2] `Mat2x2<T>` stores column 0 as `x` followed by column 1 as `y`, with the layout of a C struct.
 - [num::Mat2x2.3] `-` applied to a single `Mat2x2<T>` negates each column, for every `T` that implements `Signed`.
 - [num::Mat2x2::from_angle.1] `from_angle()` returns the matrix with column 0 equal to `(radians.cos(), radians.sin())` and column 1 equal to `(-radians.sin(), radians.cos())`.
+
+### `Mat3x3`
+
+- [num::Mat3x3.1] `Mat3x3<T>` implements `Matrix` for every `T` that implements `Scalar`, with `T` as its `Scalar` and `Vec3<T>` as its `Vector`.
+- [num::Mat3x3.2] `Mat3x3<T>` stores column 0 as `x`, followed by column 1 as `y`, followed by column 2 as `z`, with the layout of a C struct.
+- [num::Mat3x3.3] `-` applied to a single `Mat3x3<T>` negates each column, for every `T` that implements `Signed`.
+- [num::Mat3x3::from_mat2x2.1] `from_mat2x2()` returns the matrix with column 0 equal to `m.x.extend(0)`, column 1 equal to `m.y.extend(0)` and column 2 equal to `(0, 0, 1)`.
+- [num::Mat3x3::to_mat2x2.1] `to_mat2x2()` returns the `Mat2x2<T>` with column 0 equal to `self.x.truncate()` and column 1 equal to `self.y.truncate()`.
+- [num::Mat3x3.4] In the statements about rotations, `c` is `radians.cos()` and `s` is `radians.sin()`.
+- [num::Mat3x3::from_rotation_x.1] `from_rotation_x()` returns the matrix with column 0 equal to `(1, 0, 0)`, column 1 equal to `(0, c, s)` and column 2 equal to `(0, -s, c)`.
+- [num::Mat3x3::from_rotation_y.1] `from_rotation_y()` returns the matrix with column 0 equal to `(c, 0, -s)`, column 1 equal to `(0, 1, 0)` and column 2 equal to `(s, 0, c)`.
+- [num::Mat3x3::from_rotation_z.1] `from_rotation_z()` returns the matrix with column 0 equal to `(c, s, 0)`, column 1 equal to `(-s, c, 0)` and column 2 equal to `(0, 0, 1)`.
+- [num::Mat3x3::from_axis_angle.1] `from_axis_angle()` returns, with `t` equal to `1 - c` and `(x, y, z)` the components of `axis`, the matrix with column 0 equal to `(t * x * x + c, t * x * y + s * z, t * x * z - s * y)`, column 1 equal to `(t * x * y - s * z, t * y * y + c, t * y * z + s * x)` and column 2 equal to `(t * x * z + s * y, t * y * z - s * x, t * z * z + c)`.
+- [num::Mat3x3::from_axis_angle.2] `from_axis_angle()` uses `axis` as given and does not normalize it.
+
+### `Mat4x4`
+
+- [num::Mat4x4.1] `Mat4x4<T>` implements `Matrix` for every `T` that implements `Scalar`, with `T` as its `Scalar` and `Vec4<T>` as its `Vector`.
+- [num::Mat4x4.2] `Mat4x4<T>` stores column 0 as `x`, followed by column 1 as `y`, followed by column 2 as `z`, followed by column 3 as `w`, with the layout of a C struct.
+- [num::Mat4x4.3] `-` applied to a single `Mat4x4<T>` negates each column, for every `T` that implements `Signed`.
+- [num::Mat4x4::from_mat3x3.1] `from_mat3x3()` returns the matrix with column 0 equal to `m.x.extend(0)`, column 1 equal to `m.y.extend(0)`, column 2 equal to `m.z.extend(0)` and column 3 equal to `(0, 0, 0, 1)`.
+- [num::Mat4x4::to_mat3x3.1] `to_mat3x3()` returns the `Mat3x3<T>` with column 0 equal to `self.x.truncate()`, column 1 equal to `self.y.truncate()` and column 2 equal to `self.z.truncate()`.
+- [num::Mat4x4::from_translation.1] `from_translation()` returns the matrix with columns 0, 1 and 2 equal to those of `Matrix::IDENTITY` and column 3 equal to `translation.extend(1)`.
+- [num::Mat4x4::from_scale.1] `from_scale()` returns `Matrix::from_diagonal(scale.extend(1))`.
+- [num::Mat4x4::from_rotation_x.1] `from_rotation_x()` returns `Mat4x4::from_mat3x3(Mat3x3::from_rotation_x(radians))`.
+- [num::Mat4x4::from_rotation_y.1] `from_rotation_y()` returns `Mat4x4::from_mat3x3(Mat3x3::from_rotation_y(radians))`.
+- [num::Mat4x4::from_rotation_z.1] `from_rotation_z()` returns `Mat4x4::from_mat3x3(Mat3x3::from_rotation_z(radians))`.
+- [num::Mat4x4::from_axis_angle.1] `from_axis_angle()` returns `Mat4x4::from_mat3x3(Mat3x3::from_axis_angle(axis, radians))`.
+- [num::Mat4x4.4] View space is right-handed: x points right, y points up, and the viewer looks along negative z.
+- [num::Mat4x4.5] In clip space after division by `w`, x and y keep the direction they have in view space, and depth runs from 0 at the near plane to 1 at the far plane.
+- [num::Mat4x4::look_at.1] `look_at()` computes `f = (target - eye).normalize()`, `r = f.cross(up).normalize()` and `u = r.cross(f)`, and returns the matrix with column 0 equal to `(r.x, u.x, -f.x, 0)`, column 1 equal to `(r.y, u.y, -f.y, 0)`, column 2 equal to `(r.z, u.z, -f.z, 0)` and column 3 equal to `(-r.dot(eye), -u.dot(eye), f.dot(eye), 1)`.
+- [num::Mat4x4::perspective.1] `perspective()` computes `h = 1 / (fov_y / 2).tan()` and `d = far / (near - far)`, and returns the matrix with column 0 equal to `(h / aspect, 0, 0, 0)`, column 1 equal to `(0, h, 0, 0)`, column 2 equal to `(0, 0, d, -1)` and column 3 equal to `(0, 0, d * near, 0)`.
+- [num::Mat4x4::perspective.2] In `perspective()`, `fov_y` is the vertical field of view, `aspect` is width divided by height, and `near` and `far` are the positive distances from the viewer to the near and far planes.
+- [num::Mat4x4::orthographic.1] `orthographic()` computes `w = 1 / (right - left)`, `h = 1 / (top - bottom)` and `d = 1 / (near - far)`, and returns the matrix with column 0 equal to `(2 * w, 0, 0, 0)`, column 1 equal to `(0, 2 * h, 0, 0)`, column 2 equal to `(0, 0, d, 0)` and column 3 equal to `(-(right + left) * w, -(top + bottom) * h, d * near, 1)`.
+- [num::Mat4x4::orthographic.2] In `orthographic()`, `left`, `right`, `bottom` and `top` are view-space coordinates of the sides of the viewed box, and `near` and `far` are the positive distances from the viewer to its near and far planes.
 
 ## External Dependencies
 

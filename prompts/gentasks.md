@@ -13,7 +13,7 @@ and not the other tasks.
 - `genus/crates/<crate>/` is the specification of the crate implemented in
   `crates/<crate>/`. A skeleton file `genus/crates/<crate>/<path>.rs` corresponds to
   `crates/<crate>/src/<path>.rs`. Tests live in `crates/<crate>/tests/`.
-- The skeleton `.rs` files are written by a human and fix the public API. Code that is
+- The skeleton `.rs` files are reviewed by a human and fix the public API. Code that is
   written out in the skeleton goes into the implementation unchanged. A `todo!()` body
   or a `// TODO` comment marks work for a worker; a neighbouring item that is written
   out is the pattern to follow.

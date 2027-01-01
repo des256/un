@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Skeleton check: verifies the human-written `.rs` files in `genus/` before
+# Skeleton check: verifies the human-reviewed `.rs` files in `genus/` before
 # normalization. Read-only; it never modifies anything under `genus/`.
 # Exit status is the number of failed checks.
 set -u

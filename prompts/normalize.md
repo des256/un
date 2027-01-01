@@ -13,7 +13,7 @@ a problem.
 
 ## Files
 
-- `.rs` files are written by a human and define the API contract. Read them; never
+- `.rs` files are reviewed by a human and define the API contract. Read them; never
   edit them.
 - `.md` files are yours to edit. Keep the section headings a file already has.
 

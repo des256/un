@@ -1,5 +1,5 @@
 use {
-    crate::{Scalar, Signed, Vector},
+    crate::{Scalar, Signed, Vec3, Vector},
     std::ops::{
         Add, AddAssign, Div, DivAssign, Index, IndexMut, Mul, MulAssign, Neg, Rem, RemAssign, Sub,
         SubAssign,
@@ -22,6 +22,10 @@ impl<T: Scalar> Vec2<T> {
         x: T::ZERO,
         y: T::ONE,
     };
+
+    pub fn extend(self, z: T) -> Vec3<T> {
+        todo!()
+    }
 }
 
 impl<T: Scalar> Vector for Vec2<T> {

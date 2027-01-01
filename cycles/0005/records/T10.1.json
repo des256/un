@@ -1,0 +1,165 @@
+{
+  "task": "T10",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/mat4x4.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Mat4x4.1",
+        "test": "mat4x4_implements_matrix_for_scalar"
+      },
+      {
+        "statement": "num::Mat4x4.1",
+        "test": "mat4x4_associated_types"
+      },
+      {
+        "statement": "num::Mat4x4.2",
+        "test": "mat4x4_field_x_is_column_0"
+      },
+      {
+        "statement": "num::Mat4x4.2",
+        "test": "mat4x4_field_y_is_column_1"
+      },
+      {
+        "statement": "num::Mat4x4.2",
+        "test": "mat4x4_field_z_is_column_2"
+      },
+      {
+        "statement": "num::Mat4x4.2",
+        "test": "mat4x4_field_w_is_column_3"
+      },
+      {
+        "statement": "num::Mat4x4.2",
+        "test": "mat4x4_memory_layout"
+      },
+      {
+        "statement": "num::Mat4x4::from_mat3x3.1",
+        "test": "from_mat3x3_columns_f32"
+      },
+      {
+        "statement": "num::Mat4x4::from_mat3x3.1",
+        "test": "from_mat3x3_columns_i32"
+      },
+      {
+        "statement": "num::Mat4x4::to_mat3x3.1",
+        "test": "to_mat3x3_columns_f32"
+      },
+      {
+        "statement": "num::Mat4x4::to_mat3x3.1",
+        "test": "to_mat3x3_columns_i32"
+      },
+      {
+        "statement": "num::Matrix.1",
+        "test": "mat4x4_is_square"
+      },
+      {
+        "statement": "num::Matrix::IDENTITY.1",
+        "test": "identity_diagonal_one_rest_zero_f32"
+      },
+      {
+        "statement": "num::Matrix::IDENTITY.1",
+        "test": "identity_diagonal_one_rest_zero_i32"
+      },
+      {
+        "statement": "num::Matrix::from_fn.1",
+        "test": "from_fn_column_i_is_f_of_i"
+      },
+      {
+        "statement": "num::Matrix::from_fn.2",
+        "test": "from_fn_calls_in_order"
+      },
+      {
+        "statement": "num::Matrix::column.1",
+        "test": "column_returns_correct_column"
+      },
+      {
+        "statement": "num::Matrix::column.2",
+        "test": "column_panics_out_of_bounds"
+      },
+      {
+        "statement": "num::Matrix::transpose.1",
+        "test": "transpose_swaps_rows_and_columns"
+      },
+      {
+        "statement": "num::Matrix::transpose.1",
+        "test": "transpose_twice_is_original"
+      },
+      {
+        "statement": "num::Matrix::determinant.1",
+        "test": "determinant_identity_is_one"
+      },
+      {
+        "statement": "num::Matrix::determinant.1",
+        "test": "determinant_diagonal_matrix"
+      },
+      {
+        "statement": "num::Matrix::determinant.1",
+        "test": "determinant_block_diagonal"
+      },
+      {
+        "statement": "num::Matrix::determinant.1",
+        "test": "determinant_singular_is_zero"
+      },
+      {
+        "statement": "num::Matrix::inverse.1",
+        "test": "inverse_some_for_invertible"
+      },
+      {
+        "statement": "num::Matrix::inverse.1",
+        "test": "inverse_product_is_identity"
+      },
+      {
+        "statement": "num::Matrix::inverse.1",
+        "test": "inverse_none_for_zero_determinant"
+      },
+      {
+        "statement": "num::Matrix::inverse.1",
+        "test": "inverse_none_for_nan_determinant"
+      },
+      {
+        "statement": "num::Matrix::inverse.1",
+        "test": "inverse_none_for_infinite_determinant"
+      },
+      {
+        "statement": "num::Matrix::inverse.2",
+        "test": "inverse_exact_zero_returns_none"
+      },
+      {
+        "statement": "num::Matrix::inverse.3",
+        "test": "inverse_near_zero_det_not_rejected"
+      }
+    ],
+    "untestable": [],
+    "concerns": [],
+    "acceptance": "=== cargo test -p num --test mat4x4 ===\ntest result: FAILED. 4 passed; 27 failed; 0 ignored; 0 measured; 0 filtered out (all 27 failures are todo!() panics)\n\n=== cargo test -p num --release --test mat4x4 ===\ntest result: FAILED. 4 passed; 27 failed; 0 ignored; 0 measured; 0 filtered out (all 27 failures are todo!() panics)\n\n=== cargo fmt -p num --check ===\nOK"
+  },
+  "stdout_tail": "All acceptance commands satisfied. 4 structural/compile-time tests pass already; 27 fail only due to `todo!()` bodies.\n\n```json\n{\"status\": \"DONE\", \"files\": [\"crates/num/tests/mat4x4.rs\"],\n \"tests\": [\n   {\"statement\": \"num::Mat4x4.1\", \"test\": \"mat4x4_implements_matrix_for_scalar\"},\n   {\"statement\": \"num::Mat4x4.1\", \"test\": \"mat4x4_associated_types\"},\n   {\"statement\": \"num::Mat4x4.2\", \"test\": \"mat4x4_field_x_is_column_0\"},\n   {\"statement\": \"num::Mat4x4.2\", \"test\": \"mat4x4_field_y_is_column_1\"},\n   {\"statement\": \"num::Mat4x4.2\", \"test\": \"mat4x4_field_z_is_column_2\"},\n   {\"statement\": \"num::Mat4x4.2\", \"test\": \"mat4x4_field_w_is_column_3\"},\n   {\"statement\": \"num::Mat4x4.2\", \"test\": \"mat4x4_memory_layout\"},\n   {\"statement\": \"num::Mat4x4::from_mat3x3.1\", \"test\": \"from_mat3x3_columns_f32\"},\n   {\"statement\": \"num::Mat4x4::from_mat3x3.1\", \"test\": \"from_mat3x3_columns_i32\"},\n   {\"statement\": \"num::Mat4x4::to_mat3x3.1\", \"test\": \"to_mat3x3_columns_f32\"},\n   {\"statement\": \"num::Mat4x4::to_mat3x3.1\", \"test\": \"to_mat3x3_columns_i32\"},\n   {\"statement\": \"num::Matrix.1\", \"test\": \"mat4x4_is_square\"},\n   {\"statement\": \"num::Matrix::IDENTITY.1\", \"test\": \"identity_diagonal_one_rest_zero_f32\"},\n   {\"statement\": \"num::Matrix::IDENTITY.1\", \"test\": \"identity_diagonal_one_rest_zero_i32\"},\n   {\"statement\": \"num::Matrix::from_fn.1\", \"test\": \"from_fn_column_i_is_f_of_i\"},\n   {\"statement\": \"num::Matrix::from_fn.2\", \"test\": \"from_fn_calls_in_order\"},\n   {\"statement\": \"num::Matrix::column.1\", \"test\": \"column_returns_correct_column\"},\n   {\"statement\": \"num::Matrix::column.2\", \"test\": \"column_panics_out_of_bounds\"},\n   {\"statement\": \"num::Matrix::transpose.1\", \"test\": \"transpose_swaps_rows_and_columns\"},\n   {\"statement\": \"num::Matrix::transpose.1\", \"test\": \"transpose_twice_is_original\"},\n   {\"statement\": \"num::Matrix::determinant.1\", \"test\": \"determinant_identity_is_one\"},\n   {\"statement\": \"num::Matrix::determinant.1\", \"test\": \"determinant_diagonal_matrix\"},\n   {\"statement\": \"num::Matrix::determinant.1\", \"test\": \"determinant_block_diagonal\"},\n   {\"statement\": \"num::Matrix::determinant.1\", \"test\": \"determinant_singular_is_zero\"},\n   {\"statement\": \"num::Matrix::inverse.1\", \"test\": \"inverse_some_for_invertible\"},\n   {\"statement\": \"num::Matrix::inverse.1\", \"test\": \"inverse_product_is_identity\"},\n   {\"statement\": \"num::Matrix::inverse.1\", \"test\": \"inverse_none_for_zero_determinant\"},\n   {\"statement\": \"num::Matrix::inverse.1\", \"test\": \"inverse_none_for_nan_determinant\"},\n   {\"statement\": \"num::Matrix::inverse.1\", \"test\": \"inverse_none_for_infinite_determinant\"},\n   {\"statement\": \"num::Matrix::inverse.2\", \"test\": \"inverse_exact_zero_returns_none\"},\n   {\"statement\": \"num::Matrix::inverse.3\", \"test\": \"inverse_near_zero_det_not_rejected\"}\n ],\n \"untestable\": [],\n \"concerns\": [],\n \"acceptance\": \"=== cargo test -p num --test mat4x4 ===\\ntest result: FAILED. 4 passed; 27 failed; 0 ignored; 0 measured; 0 filtered out (all 27 failures are todo!() panics)\\n\\n=== cargo test -p num --release --test mat4x4 ===\\ntest result: FAILED. 4 passed; 27 failed; 0 ignored; 0 measured; 0 filtered out (all 27 failures are todo!() panics)\\n\\n=== cargo fmt -p num --check ===\\nOK\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/mat4x4.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test mat4x4 --no-run",
+      "exit": 0,
+      "output": "rscore: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat4x4.rs:81:21\n   |\n81 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:103:18\n    |\n103 |     fn add(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:110:18\n    |\n110 |     fn sub(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:117:18\n    |\n117 |     fn mul(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:124:18\n    |\n124 |     fn mul(self, other: Vec4<T>) -> Vec4<T> {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:131:18\n    |\n131 |     fn mul(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:138:18\n    |\n138 |     fn div(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:145:18\n    |\n145 |     fn rem(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:151:30\n    |\n151 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:157:30\n    |\n157 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:163:30\n    |\n163 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:169:30\n    |\n169 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:175:30\n    |\n175 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:181:30\n    |\n181 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:195:21\n    |\n195 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:201:29\n    |\n201 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 122 warnings (run `cargo fix --lib -p num` to apply 122 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/mat4x4.rs (target/debug/build/num/dca05be4791dad98/out/mat4x4-dca05be4791dad98)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test mat4x4 --no-run",
+      "exit": 0,
+      "output": "h an underscore: `_f`\n\nwarning: unused variable: `n`\n  --> crates/num/src/mat4x4.rs:81:21\n   |\n81 |     fn column(self, n: usize) -> Self::Vector {\n   |                     ^ help: if this is intentional, prefix it with an underscore: `_n`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:103:18\n    |\n103 |     fn add(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:110:18\n    |\n110 |     fn sub(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:117:18\n    |\n117 |     fn mul(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:124:18\n    |\n124 |     fn mul(self, other: Vec4<T>) -> Vec4<T> {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:131:18\n    |\n131 |     fn mul(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:138:18\n    |\n138 |     fn div(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:145:18\n    |\n145 |     fn rem(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:151:30\n    |\n151 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:157:30\n    |\n157 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:163:30\n    |\n163 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:169:30\n    |\n169 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:175:30\n    |\n175 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/mat4x4.rs:181:30\n    |\n181 |     fn rem_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:195:21\n    |\n195 |     fn index(&self, index: usize) -> &Self::Output {\n    |                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: unused variable: `index`\n   --> crates/num/src/mat4x4.rs:201:29\n    |\n201 |     fn index_mut(&mut self, index: usize) -> &mut Self::Output {\n    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_index`\n\nwarning: `num` (lib) generated 122 warnings (run `cargo fix --lib -p num` to apply 122 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/mat4x4.rs (target/release/build/num/df2d4160e4d3cccb/out/mat4x4-df2d4160e4d3cccb)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

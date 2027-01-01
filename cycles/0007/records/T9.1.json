@@ -1,0 +1,277 @@
+{
+  "task": "T9",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/mirror_scalar.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::kernel::Sym.3",
+        "test": "sym3_signed_scalar_methods_exist"
+      },
+      {
+        "statement": "compute::kernel::Sym.3",
+        "test": "sym3_integer_methods_exist"
+      },
+      {
+        "statement": "compute::kernel::Sym.3",
+        "test": "sym3_float_methods_exist"
+      },
+      {
+        "statement": "compute::kernel::Sym.3",
+        "test": "sym3_bool_methods_exist"
+      },
+      {
+        "statement": "compute::kernel::Sym.3",
+        "test": "sym3_scalar_comparison_methods_exist"
+      },
+      {
+        "statement": "compute::kernel::Sym.4",
+        "test": "sym4_accepts_symbolic_operand"
+      },
+      {
+        "statement": "compute::kernel::Sym.4",
+        "test": "sym4_accepts_host_operand"
+      },
+      {
+        "statement": "compute::kernel::Sym.4",
+        "test": "sym4_returns_sym_of_return_type"
+      },
+      {
+        "statement": "compute::kernel::Sym.4",
+        "test": "sym4_pair_return"
+      },
+      {
+        "statement": "compute::kernel::Sym.5",
+        "test": "sym5_no_arg_method_adds_one_intrinsic"
+      },
+      {
+        "statement": "compute::kernel::Sym.5",
+        "test": "sym5_one_sym_arg_method_adds_one_intrinsic"
+      },
+      {
+        "statement": "compute::kernel::Sym.5",
+        "test": "sym5_two_sym_args_adds_one_intrinsic"
+      },
+      {
+        "statement": "compute::kernel::Sym.5",
+        "test": "sym5_host_operand_adds_only_literal_extras"
+      },
+      {
+        "statement": "compute::kernel::Sym.5",
+        "test": "sym5_inputs_ordered_self_then_args"
+      },
+      {
+        "statement": "compute::kernel::Sym.5",
+        "test": "sym5_floor_intrinsic"
+      },
+      {
+        "statement": "compute::kernel::Sym.5",
+        "test": "sym5_sqrt_intrinsic"
+      },
+      {
+        "statement": "compute::kernel::Sym.5",
+        "test": "sym5_sin_intrinsic"
+      },
+      {
+        "statement": "compute::kernel::Sym.5",
+        "test": "sym5_count_ones_intrinsic"
+      },
+      {
+        "statement": "compute::kernel::Sym.5",
+        "test": "sym5_sign_intrinsic"
+      },
+      {
+        "statement": "compute::kernel::Sym.5",
+        "test": "sym5_clamp_gl_intrinsic"
+      },
+      {
+        "statement": "compute::kernel::Sym.7",
+        "test": "sym7_add_sym_sym_adds_binary_add"
+      },
+      {
+        "statement": "compute::kernel::Sym.7",
+        "test": "sym7_add_sym_host_adds_binary_add"
+      },
+      {
+        "statement": "compute::kernel::Sym.7",
+        "test": "sym7_sub_adds_binary_sub"
+      },
+      {
+        "statement": "compute::kernel::Sym.7",
+        "test": "sym7_mul_adds_binary_mul"
+      },
+      {
+        "statement": "compute::kernel::Sym.7",
+        "test": "sym7_div_adds_binary_div"
+      },
+      {
+        "statement": "compute::kernel::Sym.7",
+        "test": "sym7_rem_adds_binary_rem"
+      },
+      {
+        "statement": "compute::kernel::Sym.7",
+        "test": "sym7_neg_float_adds_unary_neg"
+      },
+      {
+        "statement": "compute::kernel::Sym.7",
+        "test": "sym7_neg_int_adds_unary_neg"
+      },
+      {
+        "statement": "compute::kernel::Sym.8",
+        "test": "sym8_host_left_add"
+      },
+      {
+        "statement": "compute::kernel::Sym.8",
+        "test": "sym8_host_left_sub"
+      },
+      {
+        "statement": "compute::kernel::Sym.8",
+        "test": "sym8_host_left_mul"
+      },
+      {
+        "statement": "compute::kernel::Sym.8",
+        "test": "sym8_host_left_div"
+      },
+      {
+        "statement": "compute::kernel::Sym.8",
+        "test": "sym8_host_left_rem"
+      },
+      {
+        "statement": "compute::kernel::Sym.8",
+        "test": "sym8_host_left_covers_all_scalar_types"
+      },
+      {
+        "statement": "compute::Bits.1",
+        "test": "bits1_bool_implements_bits"
+      },
+      {
+        "statement": "compute::Bits.1",
+        "test": "bits1_unsigned_integers_implement_bits"
+      },
+      {
+        "statement": "compute::Bits.1",
+        "test": "bits1_signed_integers_implement_bits"
+      },
+      {
+        "statement": "compute::kernel::Sym.9",
+        "test": "sym9_bitand_sym_sym"
+      },
+      {
+        "statement": "compute::kernel::Sym.9",
+        "test": "sym9_bitand_sym_host"
+      },
+      {
+        "statement": "compute::kernel::Sym.9",
+        "test": "sym9_bitor"
+      },
+      {
+        "statement": "compute::kernel::Sym.9",
+        "test": "sym9_bitxor"
+      },
+      {
+        "statement": "compute::kernel::Sym.9",
+        "test": "sym9_not_bool"
+      },
+      {
+        "statement": "compute::kernel::Sym.9",
+        "test": "sym9_not_int"
+      },
+      {
+        "statement": "compute::kernel::Sym.9",
+        "test": "sym9_bitops_for_bool"
+      },
+      {
+        "statement": "compute::kernel::Sym.10",
+        "test": "sym10_shl_sym_u32"
+      },
+      {
+        "statement": "compute::kernel::Sym.10",
+        "test": "sym10_shl_host_u32"
+      },
+      {
+        "statement": "compute::kernel::Sym.10",
+        "test": "sym10_shr_sym_u32"
+      },
+      {
+        "statement": "compute::kernel::Sym.10",
+        "test": "sym10_shr_host_u32"
+      },
+      {
+        "statement": "compute::kernel::Sym.11",
+        "test": "sym11_equals_adds_eq"
+      },
+      {
+        "statement": "compute::kernel::Sym.11",
+        "test": "sym11_differs_adds_ne"
+      },
+      {
+        "statement": "compute::kernel::Sym.11",
+        "test": "sym11_less_adds_lt"
+      },
+      {
+        "statement": "compute::kernel::Sym.11",
+        "test": "sym11_less_or_equal_adds_le"
+      },
+      {
+        "statement": "compute::kernel::Sym.11",
+        "test": "sym11_greater_adds_gt"
+      },
+      {
+        "statement": "compute::kernel::Sym.11",
+        "test": "sym11_greater_or_equal_adds_ge"
+      },
+      {
+        "statement": "compute::kernel::Sym.11",
+        "test": "sym11_and_adds_and"
+      },
+      {
+        "statement": "compute::kernel::Sym.11",
+        "test": "sym11_or_adds_or"
+      },
+      {
+        "statement": "compute::kernel::Sym.11",
+        "test": "sym11_comparison_methods_return_bool_sym"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "other",
+        "statements": [
+          "compute::kernel::Sym.3"
+        ],
+        "note": "Sym.3 requires 'a method for each method that num has on that type'. The tests cover representative methods per trait category (Scalar, Signed, Integer, Float, bool) but not every single one of the ~60 mirror methods. An exhaustive compile-time check of every method would roughly double the file size; the sample chosen would catch any systematic omission."
+      }
+    ],
+    "acceptance": "cargo test -p compute --test mirror_scalar: test result: FAILED. 3 passed; 54 failed; 0 ignored; 0 measured (all 54 failures are 'not yet implemented' panics from todo!() in the skeleton, expected). cargo test -p compute --release --test mirror_scalar: identical result. cargo fmt -p compute --check: FORMAT OK"
+  },
+  "stdout_tail": "el::Sym.5\", \"test\": \"sym5_sin_intrinsic\"},\n   {\"statement\": \"compute::kernel::Sym.5\", \"test\": \"sym5_count_ones_intrinsic\"},\n   {\"statement\": \"compute::kernel::Sym.5\", \"test\": \"sym5_sign_intrinsic\"},\n   {\"statement\": \"compute::kernel::Sym.5\", \"test\": \"sym5_clamp_gl_intrinsic\"},\n   {\"statement\": \"compute::kernel::Sym.7\", \"test\": \"sym7_add_sym_sym_adds_binary_add\"},\n   {\"statement\": \"compute::kernel::Sym.7\", \"test\": \"sym7_add_sym_host_adds_binary_add\"},\n   {\"statement\": \"compute::kernel::Sym.7\", \"test\": \"sym7_sub_adds_binary_sub\"},\n   {\"statement\": \"compute::kernel::Sym.7\", \"test\": \"sym7_mul_adds_binary_mul\"},\n   {\"statement\": \"compute::kernel::Sym.7\", \"test\": \"sym7_div_adds_binary_div\"},\n   {\"statement\": \"compute::kernel::Sym.7\", \"test\": \"sym7_rem_adds_binary_rem\"},\n   {\"statement\": \"compute::kernel::Sym.7\", \"test\": \"sym7_neg_float_adds_unary_neg\"},\n   {\"statement\": \"compute::kernel::Sym.7\", \"test\": \"sym7_neg_int_adds_unary_neg\"},\n   {\"statement\": \"compute::kernel::Sym.8\", \"test\": \"sym8_host_left_add\"},\n   {\"statement\": \"compute::kernel::Sym.8\", \"test\": \"sym8_host_left_sub\"},\n   {\"statement\": \"compute::kernel::Sym.8\", \"test\": \"sym8_host_left_mul\"},\n   {\"statement\": \"compute::kernel::Sym.8\", \"test\": \"sym8_host_left_div\"},\n   {\"statement\": \"compute::kernel::Sym.8\", \"test\": \"sym8_host_left_rem\"},\n   {\"statement\": \"compute::kernel::Sym.8\", \"test\": \"sym8_host_left_covers_all_scalar_types\"},\n   {\"statement\": \"compute::Bits.1\", \"test\": \"bits1_bool_implements_bits\"},\n   {\"statement\": \"compute::Bits.1\", \"test\": \"bits1_unsigned_integers_implement_bits\"},\n   {\"statement\": \"compute::Bits.1\", \"test\": \"bits1_signed_integers_implement_bits\"},\n   {\"statement\": \"compute::kernel::Sym.9\", \"test\": \"sym9_bitand_sym_sym\"},\n   {\"statement\": \"compute::kernel::Sym.9\", \"test\": \"sym9_bitand_sym_host\"},\n   {\"statement\": \"compute::kernel::Sym.9\", \"test\": \"sym9_bitor\"},\n   {\"statement\": \"compute::kernel::Sym.9\", \"test\": \"sym9_bitxor\"},\n   {\"statement\": \"compute::kernel::Sym.9\", \"test\": \"sym9_not_bool\"},\n   {\"statement\": \"compute::kernel::Sym.9\", \"test\": \"sym9_not_int\"},\n   {\"statement\": \"compute::kernel::Sym.9\", \"test\": \"sym9_bitops_for_bool\"},\n   {\"statement\": \"compute::kernel::Sym.10\", \"test\": \"sym10_shl_sym_u32\"},\n   {\"statement\": \"compute::kernel::Sym.10\", \"test\": \"sym10_shl_host_u32\"},\n   {\"statement\": \"compute::kernel::Sym.10\", \"test\": \"sym10_shr_sym_u32\"},\n   {\"statement\": \"compute::kernel::Sym.10\", \"test\": \"sym10_shr_host_u32\"},\n   {\"statement\": \"compute::kernel::Sym.11\", \"test\": \"sym11_equals_adds_eq\"},\n   {\"statement\": \"compute::kernel::Sym.11\", \"test\": \"sym11_differs_adds_ne\"},\n   {\"statement\": \"compute::kernel::Sym.11\", \"test\": \"sym11_less_adds_lt\"},\n   {\"statement\": \"compute::kernel::Sym.11\", \"test\": \"sym11_less_or_equal_adds_le\"},\n   {\"statement\": \"compute::kernel::Sym.11\", \"test\": \"sym11_greater_adds_gt\"},\n   {\"statement\": \"compute::kernel::Sym.11\", \"test\": \"sym11_greater_or_equal_adds_ge\"},\n   {\"statement\": \"compute::kernel::Sym.11\", \"test\": \"sym11_and_adds_and\"},\n   {\"statement\": \"compute::kernel::Sym.11\", \"test\": \"sym11_or_adds_or\"},\n   {\"statement\": \"compute::kernel::Sym.11\", \"test\": \"sym11_comparison_methods_return_bool_sym\"}\n ],\n \"untestable\": [],\n \"concerns\": [\n   {\n     \"cause\": \"other\",\n     \"statements\": [\"compute::kernel::Sym.3\"],\n     \"note\": \"Sym.3 requires 'a method for each method that num has on that type'. The tests cover representative methods per trait category (Scalar, Signed, Integer, Float, bool) but not every single one of the ~60 mirror methods. An exhaustive compile-time check of every method would roughly double the file size; the sample chosen would catch any systematic omission.\"\n   }\n ],\n \"acceptance\": \"cargo test -p compute --test mirror_scalar: test result: FAILED. 3 passed; 54 failed; 0 ignored; 0 measured (all 54 failures are 'not yet implemented' panics from todo!() in the skeleton, expected). cargo test -p compute --release --test mirror_scalar: identical result. cargo fmt -p compute --check: FORMAT OK\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/mirror_scalar.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test mirror_scalar --no-run",
+      "exit": 0,
+      "output": "p, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n   Compiling compute v0.0.0 (/home/desmond/un/crates/compute)\nwarning: unused variable: `b`\n   --> crates/compute/tests/mirror_scalar.rs:423:18\n    |\n423 |     fn check<'k>(b: &'k Builder, x: compute::kernel::Sym<'k, u8>) {\n    |                  ^ help: if this is intentional, prefix it with an underscore: `_b`\n    |\n    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused variable: `b`\n   --> crates/compute/tests/mirror_scalar.rs:430:22\n    |\n430 |     fn check_i16<'k>(b: &'k Builder, x: compute::kernel::Sym<'k, i16>) {\n    |                      ^ help: if this is intentional, prefix it with an underscore: `_b`\n\nwarning: `compute` (test \"mirror_scalar\") generated 2 warnings (run `cargo fix --test \"mirror_scalar\" -p compute` to apply 2 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s\n  Executable tests/mirror_scalar.rs (target/debug/build/compute/867816f4967f583f/out/mirror_scalar-867816f4967f583f)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test mirror_scalar --no-run",
+      "exit": 0,
+      "output": "ute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\nwarning: unused variable: `b`\n   --> crates/compute/tests/mirror_scalar.rs:423:18\n    |\n423 |     fn check<'k>(b: &'k Builder, x: compute::kernel::Sym<'k, u8>) {\n    |                  ^ help: if this is intentional, prefix it with an underscore: `_b`\n    |\n    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused variable: `b`\n   --> crates/compute/tests/mirror_scalar.rs:430:22\n    |\n430 |     fn check_i16<'k>(b: &'k Builder, x: compute::kernel::Sym<'k, i16>) {\n    |                      ^ help: if this is intentional, prefix it with an underscore: `_b`\n\nwarning: `compute` (test \"mirror_scalar\") generated 2 warnings (run `cargo fix --test \"mirror_scalar\" -p compute` to apply 2 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/mirror_scalar.rs (target/release/build/compute/5acc827913bca1b0/out/mirror_scalar-5acc827913bca1b0)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

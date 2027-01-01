@@ -1,0 +1,165 @@
+{
+  "task": "T2",
+  "kind": "skeleton",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/Cargo.toml",
+      "crates/compute/src/lib.rs",
+      "crates/compute/src/error.rs",
+      "crates/compute/src/element.rs",
+      "crates/compute/src/shape.rs",
+      "crates/compute/src/store.rs",
+      "crates/compute/src/ir.rs",
+      "crates/compute/src/record.rs",
+      "crates/compute/src/kernel.rs",
+      "crates/compute/src/mirror.rs",
+      "crates/compute/src/graph.rs",
+      "crates/compute/src/buffer.rs",
+      "crates/compute/src/eval.rs",
+      "crates/compute/src/eval_scalar.rs",
+      "crates/compute/src/eval_vector.rs",
+      "crates/compute/src/eval_matrix.rs",
+      "crates/compute/src/eval_quat.rs",
+      "crates/compute/src/eval_complex.rs",
+      "crates/compute/src/cpu.rs"
+    ],
+    "concerns": [],
+    "acceptance": "All 18 cmp checks passed (byte-for-byte identical to genus skeletons). cargo build -p compute: 0 errors, 302 warnings. cargo build -p compute --release: 0 errors, 302 warnings. cargo fmt -p compute --check: no output (format clean)."
+  },
+  "stdout_tail": "All acceptance commands passed.\n\n```json\n{\"status\": \"DONE\", \"files\": [\"crates/compute/Cargo.toml\", \"crates/compute/src/lib.rs\", \"crates/compute/src/error.rs\", \"crates/compute/src/element.rs\", \"crates/compute/src/shape.rs\", \"crates/compute/src/store.rs\", \"crates/compute/src/ir.rs\", \"crates/compute/src/record.rs\", \"crates/compute/src/kernel.rs\", \"crates/compute/src/mirror.rs\", \"crates/compute/src/graph.rs\", \"crates/compute/src/buffer.rs\", \"crates/compute/src/eval.rs\", \"crates/compute/src/eval_scalar.rs\", \"crates/compute/src/eval_vector.rs\", \"crates/compute/src/eval_matrix.rs\", \"crates/compute/src/eval_quat.rs\", \"crates/compute/src/eval_complex.rs\", \"crates/compute/src/cpu.rs\"], \"concerns\": [], \"acceptance\": \"All 18 cmp checks passed (byte-for-byte identical to genus skeletons). cargo build -p compute: 0 errors, 302 warnings. cargo build -p compute --release: 0 errors, 302 warnings. cargo fmt -p compute --check: no output (format clean).\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "Cargo.lock",
+    "crates/compute/Cargo.toml",
+    "crates/compute/src/buffer.rs",
+    "crates/compute/src/cpu.rs",
+    "crates/compute/src/element.rs",
+    "crates/compute/src/error.rs",
+    "crates/compute/src/eval.rs",
+    "crates/compute/src/eval_complex.rs",
+    "crates/compute/src/eval_matrix.rs",
+    "crates/compute/src/eval_quat.rs",
+    "crates/compute/src/eval_scalar.rs",
+    "crates/compute/src/eval_vector.rs",
+    "crates/compute/src/graph.rs",
+    "crates/compute/src/ir.rs",
+    "crates/compute/src/kernel.rs",
+    "crates/compute/src/lib.rs",
+    "crates/compute/src/mirror.rs",
+    "crates/compute/src/record.rs",
+    "crates/compute/src/shape.rs",
+    "crates/compute/src/store.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cmp genus/crates/compute/lib.rs crates/compute/src/lib.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/error.rs crates/compute/src/error.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/element.rs crates/compute/src/element.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/shape.rs crates/compute/src/shape.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/store.rs crates/compute/src/store.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/ir.rs crates/compute/src/ir.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/record.rs crates/compute/src/record.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/kernel.rs crates/compute/src/kernel.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/mirror.rs crates/compute/src/mirror.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/graph.rs crates/compute/src/graph.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/buffer.rs crates/compute/src/buffer.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/eval.rs crates/compute/src/eval.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/eval_scalar.rs crates/compute/src/eval_scalar.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/eval_vector.rs crates/compute/src/eval_vector.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/eval_matrix.rs crates/compute/src/eval_matrix.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/eval_quat.rs crates/compute/src/eval_quat.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/eval_complex.rs crates/compute/src/eval_complex.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cmp genus/crates/compute/cpu.rs crates/compute/src/cpu.rs",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "cargo build -p compute",
+      "exit": 0,
+      "output": "val_step(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n  --> crates/compute/src/eval.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s\n"
+    },
+    {
+      "cmd": "cargo build -p compute --release",
+      "exit": 0,
+      "output": "crate) fn eval_step(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n  --> crates/compute/src/eval.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "task": "T12",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/mirror_quat_complex.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "quat_field_x_adds_field_0"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "quat_field_y_adds_field_1"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "quat_field_z_adds_field_2"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "quat_field_w_adds_field_3"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "quat_fields_xyzw_have_distinct_indices"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_from_vec4_adds_intrinsic_from_vec4"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_from_axis_angle_adds_intrinsic_from_axis_angle"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_from_rotation_x_adds_intrinsic_from_rotation_x"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_from_rotation_y_adds_intrinsic_from_rotation_y"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_from_rotation_z_adds_intrinsic_from_rotation_z"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_from_mat3x3_adds_intrinsic_from_mat3x3"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_to_vec4_adds_intrinsic_to_vec4"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_to_mat3x3_adds_intrinsic_to_mat3x3"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_to_mat4x4_adds_intrinsic_to_mat4x4"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_dot_adds_intrinsic_dot"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_length_adds_intrinsic_length"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_length_squared_adds_intrinsic_length_squared"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_normalize_adds_intrinsic_normalize"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_conj_adds_intrinsic_conj"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_inverse_adds_intrinsic_inverse"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_lerp_adds_intrinsic_lerp"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_slerp_adds_intrinsic_slerp"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_is_nan_adds_intrinsic_is_nan"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_is_finite_adds_intrinsic_is_finite"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_to_axis_angle_adds_intrinsic_to_axis_angle_with_two_outputs"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "quat_to_axis_angle_pair_both_outputs_are_accessible"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "complex_field_re_adds_field_0"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "complex_field_im_adds_field_1"
+      },
+      {
+        "statement": "compute::kernel::Sym.12",
+        "test": "complex_fields_re_im_have_distinct_indices"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "complex_from_polar_adds_intrinsic_from_polar"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "complex_abs_adds_intrinsic_abs"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "complex_abs_squared_adds_intrinsic_abs_squared"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "complex_arg_adds_intrinsic_arg"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "complex_conj_adds_intrinsic_conj"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "complex_recip_adds_intrinsic_recip"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "complex_exp_adds_intrinsic_exp"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "complex_ln_adds_intrinsic_ln"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "complex_sqrt_adds_intrinsic_sqrt"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "complex_powf_adds_intrinsic_powf"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "complex_is_nan_adds_intrinsic_is_nan"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "complex_is_finite_adds_intrinsic_is_finite"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "complex_to_polar_adds_intrinsic_to_polar_with_two_outputs"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "intrinsic_name_quat_exclusive_variants"
+      },
+      {
+        "statement": "compute::ir::Intrinsic.1",
+        "test": "intrinsic_name_complex_exclusive_variants"
+      }
+    ],
+    "untestable": [
+      {
+        "statement": "compute::kernel::Sym.3",
+        "reason": "Compile-time structural check: the test file not compiling would be the signal, but that is not a runnable test function that can fail on a wrong implementation. Coverage falls to the compilation of all method-call tests in this file."
+      },
+      {
+        "statement": "compute::kernel::Sym.4",
+        "reason": "Signature correctness is a compile-time check; verified implicitly by the test file compiling with the correct argument and return types."
+      }
+    ],
+    "concerns": [
+      {
+        "cause": "ambiguous",
+        "statements": [
+          "compute::kernel::Sym.12"
+        ],
+        "note": "The spec does not explicitly assign index numbers to Quat fields (x,y,z,w) or Complex fields (re,im). Tests pin Op::Field(0..3) and Op::Field(0..1) respectively, inferred from the Element::write ordering ('x,y,z,w' and 're,im') and the convention established by the vector field tests. A correct implementation must match this ordering for Element::read/write consistency, but if a correct implementation used a different field-index scheme the hardcoded-index tests would spuriously fail. The distinct-index tests (quat_fields_xyzw_have_distinct_indices, complex_fields_re_im_have_distinct_indices) are the conservative fallback that avoids the assumption."
+      }
+    ],
+    "acceptance": "cargo test -p compute --test mirror_quat_complex: FAILED. 0 passed; 44 failed (all todo!() panics \u2014 expected against skeleton)\ncargo test -p compute --release --test mirror_quat_complex: FAILED. 0 passed; 44 failed (all todo!() panics \u2014 expected against skeleton)\ncargo fmt -p compute --check: FORMAT OK"
+  },
+  "stdout_tail": "_adds_intrinsic_conj\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"quat_inverse_adds_intrinsic_inverse\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"quat_lerp_adds_intrinsic_lerp\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"quat_slerp_adds_intrinsic_slerp\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"quat_is_nan_adds_intrinsic_is_nan\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"quat_is_finite_adds_intrinsic_is_finite\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"quat_to_axis_angle_adds_intrinsic_to_axis_angle_with_two_outputs\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"quat_to_axis_angle_pair_both_outputs_are_accessible\"},\n   {\"statement\": \"compute::kernel::Sym.12\", \"test\": \"complex_field_re_adds_field_0\"},\n   {\"statement\": \"compute::kernel::Sym.12\", \"test\": \"complex_field_im_adds_field_1\"},\n   {\"statement\": \"compute::kernel::Sym.12\", \"test\": \"complex_fields_re_im_have_distinct_indices\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"complex_from_polar_adds_intrinsic_from_polar\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"complex_abs_adds_intrinsic_abs\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"complex_abs_squared_adds_intrinsic_abs_squared\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"complex_arg_adds_intrinsic_arg\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"complex_conj_adds_intrinsic_conj\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"complex_recip_adds_intrinsic_recip\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"complex_exp_adds_intrinsic_exp\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"complex_ln_adds_intrinsic_ln\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"complex_sqrt_adds_intrinsic_sqrt\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"complex_powf_adds_intrinsic_powf\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"complex_is_nan_adds_intrinsic_is_nan\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"complex_is_finite_adds_intrinsic_is_finite\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"complex_to_polar_adds_intrinsic_to_polar_with_two_outputs\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"intrinsic_name_quat_exclusive_variants\"},\n   {\"statement\": \"compute::ir::Intrinsic.1\", \"test\": \"intrinsic_name_complex_exclusive_variants\"}\n ],\n \"untestable\": [\n   {\"statement\": \"compute::kernel::Sym.3\", \"reason\": \"Compile-time structural check: the test file not compiling would be the signal, but that is not a runnable test function that can fail on a wrong implementation. Coverage falls to the compilation of all method-call tests in this file.\"},\n   {\"statement\": \"compute::kernel::Sym.4\", \"reason\": \"Signature correctness is a compile-time check; verified implicitly by the test file compiling with the correct argument and return types.\"}\n ],\n \"concerns\": [\n   {\"cause\": \"ambiguous\", \"statements\": [\"compute::kernel::Sym.12\"], \"note\": \"The spec does not explicitly assign index numbers to Quat fields (x,y,z,w) or Complex fields (re,im). Tests pin Op::Field(0..3) and Op::Field(0..1) respectively, inferred from the Element::write ordering ('x,y,z,w' and 're,im') and the convention established by the vector field tests. A correct implementation must match this ordering for Element::read/write consistency, but if a correct implementation used a different field-index scheme the hardcoded-index tests would spuriously fail. The distinct-index tests (quat_fields_xyzw_have_distinct_indices, complex_fields_re_im_have_distinct_indices) are the conservative fallback that avoids the assumption.\"}\n ],\n \"acceptance\": \"cargo test -p compute --test mirror_quat_complex: FAILED. 0 passed; 44 failed (all todo!() panics \u2014 expected against skeleton)\\ncargo test -p compute --release --test mirror_quat_complex: FAILED. 0 passed; 44 failed (all todo!() panics \u2014 expected against skeleton)\\ncargo fmt -p compute --check: FORMAT OK\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/mirror_quat_complex.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test mirror_quat_complex --no-run",
+      "exit": 0,
+      "output": "ub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n  Executable tests/mirror_quat_complex.rs (target/debug/build/compute/837acc7bc99fe61c/out/mirror_quat_complex-837acc7bc99fe61c)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test mirror_quat_complex --no-run",
+      "exit": 0,
+      "output": "  |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/mirror_quat_complex.rs (target/release/build/compute/df6a0b4b3361f778/out/mirror_quat_complex-df6a0b4b3361f778)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

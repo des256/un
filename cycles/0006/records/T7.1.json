@@ -1,0 +1,109 @@
+{
+  "task": "T7",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/quat_rotation.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Quat::from_axis_angle.1",
+        "test": "from_axis_angle_zero_angle_exact"
+      },
+      {
+        "statement": "num::Quat::from_axis_angle.1",
+        "test": "from_axis_angle_components_x_axis_f32"
+      },
+      {
+        "statement": "num::Quat::from_axis_angle.1",
+        "test": "from_axis_angle_all_components_nonzero_f64"
+      },
+      {
+        "statement": "num::Quat::from_axis_angle.2",
+        "test": "from_axis_angle_unnormalized_axis_is_used_as_given"
+      },
+      {
+        "statement": "num::Quat::to_axis_angle.1",
+        "test": "to_axis_angle_zero_s_returns_x_axis_zero_angle"
+      },
+      {
+        "statement": "num::Quat::to_axis_angle.1",
+        "test": "to_axis_angle_zero_s_negative_w"
+      },
+      {
+        "statement": "num::Quat::to_axis_angle.1",
+        "test": "to_axis_angle_z1_w0"
+      },
+      {
+        "statement": "num::Quat::to_axis_angle.1",
+        "test": "to_axis_angle_components_match_formula"
+      },
+      {
+        "statement": "num::Quat::from_rotation_x.1",
+        "test": "from_rotation_x_equals_from_axis_angle_x"
+      },
+      {
+        "statement": "num::Quat::from_rotation_y.1",
+        "test": "from_rotation_y_equals_from_axis_angle_y"
+      },
+      {
+        "statement": "num::Quat::from_rotation_z.1",
+        "test": "from_rotation_z_equals_from_axis_angle_z"
+      },
+      {
+        "statement": "num::Quat::lerp.1",
+        "test": "lerp_formula_exact"
+      },
+      {
+        "statement": "num::Quat::lerp.2",
+        "test": "lerp_does_not_normalize"
+      },
+      {
+        "statement": "num::Quat::slerp.1",
+        "test": "slerp_identical_quaternions_returns_self"
+      },
+      {
+        "statement": "num::Quat::slerp.1",
+        "test": "slerp_sign_correction_negative_dot"
+      },
+      {
+        "statement": "num::Quat::slerp.1",
+        "test": "slerp_general_formula_f64"
+      },
+      {
+        "statement": "num::Quat::slerp.1",
+        "test": "slerp_sign_correction_shorter_arc"
+      }
+    ],
+    "untestable": [],
+    "concerns": [],
+    "acceptance": "cargo test -p num --test quat_rotation: FAILED. 0 passed; 17 failed (all todo!()); cargo test -p num --release --test quat_rotation: FAILED. 0 passed; 17 failed (all todo!()); cargo fmt -p num --check: clean"
+  },
+  "stdout_tail": "All 17 tests compile and fail with `todo!()` in both debug and release; formatting passes.\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/num/tests/quat_rotation.rs\"],\n  \"tests\": [\n    {\"statement\": \"num::Quat::from_axis_angle.1\", \"test\": \"from_axis_angle_zero_angle_exact\"},\n    {\"statement\": \"num::Quat::from_axis_angle.1\", \"test\": \"from_axis_angle_components_x_axis_f32\"},\n    {\"statement\": \"num::Quat::from_axis_angle.1\", \"test\": \"from_axis_angle_all_components_nonzero_f64\"},\n    {\"statement\": \"num::Quat::from_axis_angle.2\", \"test\": \"from_axis_angle_unnormalized_axis_is_used_as_given\"},\n    {\"statement\": \"num::Quat::to_axis_angle.1\", \"test\": \"to_axis_angle_zero_s_returns_x_axis_zero_angle\"},\n    {\"statement\": \"num::Quat::to_axis_angle.1\", \"test\": \"to_axis_angle_zero_s_negative_w\"},\n    {\"statement\": \"num::Quat::to_axis_angle.1\", \"test\": \"to_axis_angle_z1_w0\"},\n    {\"statement\": \"num::Quat::to_axis_angle.1\", \"test\": \"to_axis_angle_components_match_formula\"},\n    {\"statement\": \"num::Quat::from_rotation_x.1\", \"test\": \"from_rotation_x_equals_from_axis_angle_x\"},\n    {\"statement\": \"num::Quat::from_rotation_y.1\", \"test\": \"from_rotation_y_equals_from_axis_angle_y\"},\n    {\"statement\": \"num::Quat::from_rotation_z.1\", \"test\": \"from_rotation_z_equals_from_axis_angle_z\"},\n    {\"statement\": \"num::Quat::lerp.1\", \"test\": \"lerp_formula_exact\"},\n    {\"statement\": \"num::Quat::lerp.2\", \"test\": \"lerp_does_not_normalize\"},\n    {\"statement\": \"num::Quat::slerp.1\", \"test\": \"slerp_identical_quaternions_returns_self\"},\n    {\"statement\": \"num::Quat::slerp.1\", \"test\": \"slerp_sign_correction_negative_dot\"},\n    {\"statement\": \"num::Quat::slerp.1\", \"test\": \"slerp_general_formula_f64\"},\n    {\"statement\": \"num::Quat::slerp.1\", \"test\": \"slerp_sign_correction_shorter_arc\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [],\n  \"acceptance\": \"cargo test -p num --test quat_rotation: FAILED. 0 passed; 17 failed (all todo!()); cargo test -p num --release --test quat_rotation: FAILED. 0 passed; 17 failed (all todo!()); cargo fmt -p num --check: clean\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/quat_rotation.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test quat_rotation --no-run",
+      "exit": 0,
+      "output": "al, prefix it with an underscore: `_m`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:63:22\n   |\n63 |     pub fn dot(self, other: Self) -> T {\n   |                      ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:87:23\n   |\n87 |     pub fn lerp(self, other: Self, t: T) -> Self {\n   |                       ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `t`\n  --> crates/num/src/quat.rs:87:36\n   |\n87 |     pub fn lerp(self, other: Self, t: T) -> Self {\n   |                                    ^ help: if this is intentional, prefix it with an underscore: `_t`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:91:24\n   |\n91 |     pub fn slerp(self, other: Self, t: T) -> Self {\n   |                        ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `t`\n  --> crates/num/src/quat.rs:91:37\n   |\n91 |     pub fn slerp(self, other: Self, t: T) -> Self {\n   |                                     ^ help: if this is intentional, prefix it with an underscore: `_t`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:106:18\n    |\n106 |     fn add(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:113:18\n    |\n113 |     fn sub(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:120:18\n    |\n120 |     fn mul(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:127:18\n    |\n127 |     fn mul(self, other: Vec3<T>) -> Vec3<T> {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:134:18\n    |\n134 |     fn mul(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:141:18\n    |\n141 |     fn div(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:147:30\n    |\n147 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:153:30\n    |\n153 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:159:30\n    |\n159 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:165:30\n    |\n165 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:171:30\n    |\n171 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: `num` (lib) generated 41 warnings (run `cargo fix --lib -p num` to apply 41 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/quat_rotation.rs (target/debug/build/num/6da706585dfe1751/out/quat_rotation-6da706585dfe1751)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test quat_rotation --no-run",
+      "exit": 0,
+      "output": "intentional, prefix it with an underscore: `_m`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:63:22\n   |\n63 |     pub fn dot(self, other: Self) -> T {\n   |                      ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:87:23\n   |\n87 |     pub fn lerp(self, other: Self, t: T) -> Self {\n   |                       ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `t`\n  --> crates/num/src/quat.rs:87:36\n   |\n87 |     pub fn lerp(self, other: Self, t: T) -> Self {\n   |                                    ^ help: if this is intentional, prefix it with an underscore: `_t`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:91:24\n   |\n91 |     pub fn slerp(self, other: Self, t: T) -> Self {\n   |                        ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `t`\n  --> crates/num/src/quat.rs:91:37\n   |\n91 |     pub fn slerp(self, other: Self, t: T) -> Self {\n   |                                     ^ help: if this is intentional, prefix it with an underscore: `_t`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:106:18\n    |\n106 |     fn add(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:113:18\n    |\n113 |     fn sub(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:120:18\n    |\n120 |     fn mul(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:127:18\n    |\n127 |     fn mul(self, other: Vec3<T>) -> Vec3<T> {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:134:18\n    |\n134 |     fn mul(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:141:18\n    |\n141 |     fn div(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:147:30\n    |\n147 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:153:30\n    |\n153 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:159:30\n    |\n159 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:165:30\n    |\n165 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:171:30\n    |\n171 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: `num` (lib) generated 41 warnings (run `cargo fix --lib -p num` to apply 41 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/quat_rotation.rs (target/release/build/num/3900fe033c654c6d/out/quat_rotation-3900fe033c654c6d)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

@@ -6,6 +6,8 @@ The numeric vocabulary of the library: traits that classify the primitive number
 
 A method that has the name of a method of the Rust primitives behaves as that method does. Where GLSL 4.60 defines the same operation differently, the GLSL form is a separate method with the suffix `_gl`, so that code can be moved between shaders and Rust without changing results.
 
+The `compute` crate mirrors the methods and operators of this crate on its symbolic values, in two hand-written lists (`mirror.rs` and `ir::Intrinsic` in `genus/crates/compute/`). A method or type that is added, removed or renamed here needs the same change there.
+
 ## Terms
 
 - **primitive**: One of the Rust number types `u8`, `u16`, `u32`, `u64`, `usize`, `i8`, `i16`, `i32`, `i64`, `isize`, `f32` and `f64`.

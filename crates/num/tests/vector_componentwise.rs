@@ -1,5 +1,25 @@
 use num::{Float, Scalar, Signed, Vec2, Vector};
 
+// Checks Float.7 tolerance: |r - p| <= 4 * EPSILON * |p|.
+// Also encodes Float.8 special cases (NaN, infinity, zero).
+fn check_transcendental<T: Float>(r: T, p: T, name: &str) {
+    if p.is_nan() {
+        assert!(r.is_nan(), "{name}: expected NaN, got {r:?}");
+        return;
+    }
+    if p.is_infinite() {
+        assert_eq!(r, p, "{name}: expected {p:?}, got {r:?}");
+        return;
+    }
+    let four = T::TWO + T::TWO;
+    let tol = four * T::EPSILON * p.abs();
+    let diff = (r - p).abs();
+    assert!(
+        diff <= tol,
+        "{name}: |r-p|={diff:?} > 4*EPSILON*|p|={tol:?} (r={r:?}, p={p:?})"
+    );
+}
+
 // [num::Vector.7]
 #[test]
 fn vec2_clamp_gl_componentwise() {
@@ -152,12 +172,19 @@ fn vec2_modulo_componentwise() {
 }
 
 // [num::Vector.7]
+// [num::Float.6]
 #[test]
-fn vec2_sqrt_componentwise() {
+fn vec2_sqrt_componentwise_exact() {
+    // sqrt is not transcendental: result must equal the primitive exactly (Float.6)
     let v: Vec2<f32> = Vec2 { x: 4.0, y: 9.0 };
     let r = v.sqrt();
     assert_eq!(r.x, f32::sqrt(v.x));
     assert_eq!(r.y, f32::sqrt(v.y));
+    // irrational sqrt: also must be exact (not just within tolerance)
+    let v2: Vec2<f32> = Vec2 { x: 2.0, y: 3.0 };
+    let r2 = v2.sqrt();
+    assert_eq!(r2.x, f32::sqrt(v2.x));
+    assert_eq!(r2.y, f32::sqrt(v2.y));
 }
 
 // [num::Vector.7]
@@ -179,176 +206,195 @@ fn vec2_recip_componentwise() {
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_powf_componentwise() {
     let v: Vec2<f32> = Vec2 { x: 2.0, y: 3.0 };
-    let exp: Vec2<f32> = Vec2 { x: 3.0, y: 2.0 };
+    let exp: Vec2<f32> = Vec2 { x: 1.5, y: 0.7 };
     let r = v.powf(exp);
-    assert_eq!(r.x, f32::powf(v.x, exp.x));
-    assert_eq!(r.y, f32::powf(v.y, exp.y));
+    check_transcendental(r.x, f32::powf(v.x, exp.x), "powf x");
+    check_transcendental(r.y, f32::powf(v.y, exp.y), "powf y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_exp_componentwise() {
     let v: Vec2<f32> = Vec2 { x: 1.0, y: 2.0 };
     let r = v.exp();
-    assert_eq!(r.x, f32::exp(v.x));
-    assert_eq!(r.y, f32::exp(v.y));
+    check_transcendental(r.x, f32::exp(v.x), "exp x");
+    check_transcendental(r.y, f32::exp(v.y), "exp y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_exp2_componentwise() {
-    let v: Vec2<f32> = Vec2 { x: 2.0, y: 3.0 };
+    let v: Vec2<f32> = Vec2 { x: 1.5, y: 2.5 };
     let r = v.exp2();
-    assert_eq!(r.x, f32::exp2(v.x));
-    assert_eq!(r.y, f32::exp2(v.y));
+    check_transcendental(r.x, f32::exp2(v.x), "exp2 x");
+    check_transcendental(r.y, f32::exp2(v.y), "exp2 y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_exp_m1_componentwise() {
     let v: Vec2<f32> = Vec2 { x: 1.0, y: 0.5 };
     let r = v.exp_m1();
-    assert_eq!(r.x, f32::exp_m1(v.x));
-    assert_eq!(r.y, f32::exp_m1(v.y));
+    check_transcendental(r.x, f32::exp_m1(v.x), "exp_m1 x");
+    check_transcendental(r.y, f32::exp_m1(v.y), "exp_m1 y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_ln_componentwise() {
-    let v: Vec2<f32> = Vec2 { x: 1.0, y: 2.0 };
+    let v: Vec2<f32> = Vec2 { x: 2.0, y: 5.0 };
     let r = v.ln();
-    assert_eq!(r.x, f32::ln(v.x));
-    assert_eq!(r.y, f32::ln(v.y));
+    check_transcendental(r.x, f32::ln(v.x), "ln x");
+    check_transcendental(r.y, f32::ln(v.y), "ln y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_log2_componentwise() {
-    let v: Vec2<f32> = Vec2 { x: 2.0, y: 4.0 };
+    let v: Vec2<f32> = Vec2 { x: 3.0, y: 5.0 };
     let r = v.log2();
-    assert_eq!(r.x, f32::log2(v.x));
-    assert_eq!(r.y, f32::log2(v.y));
+    check_transcendental(r.x, f32::log2(v.x), "log2 x");
+    check_transcendental(r.y, f32::log2(v.y), "log2 y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_sin_componentwise() {
-    let v: Vec2<f32> = Vec2 { x: 0.0, y: 1.0 };
+    let v: Vec2<f32> = Vec2 { x: 0.5, y: 1.0 };
     let r = v.sin();
-    assert_eq!(r.x, f32::sin(v.x));
-    assert_eq!(r.y, f32::sin(v.y));
+    check_transcendental(r.x, f32::sin(v.x), "sin x");
+    check_transcendental(r.y, f32::sin(v.y), "sin y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_cos_componentwise() {
-    let v: Vec2<f32> = Vec2 { x: 0.0, y: 1.0 };
+    let v: Vec2<f32> = Vec2 { x: 0.5, y: 1.0 };
     let r = v.cos();
-    assert_eq!(r.x, f32::cos(v.x));
-    assert_eq!(r.y, f32::cos(v.y));
+    check_transcendental(r.x, f32::cos(v.x), "cos x");
+    check_transcendental(r.y, f32::cos(v.y), "cos y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_tan_componentwise() {
-    let v: Vec2<f32> = Vec2 { x: 0.0, y: 0.5 };
+    let v: Vec2<f32> = Vec2 { x: 0.5, y: 0.25 };
     let r = v.tan();
-    assert_eq!(r.x, f32::tan(v.x));
-    assert_eq!(r.y, f32::tan(v.y));
+    check_transcendental(r.x, f32::tan(v.x), "tan x");
+    check_transcendental(r.y, f32::tan(v.y), "tan y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_asin_componentwise() {
-    let v: Vec2<f32> = Vec2 { x: 0.0, y: 0.5 };
+    let v: Vec2<f32> = Vec2 { x: 0.5, y: -0.5 };
     let r = v.asin();
-    assert_eq!(r.x, f32::asin(v.x));
-    assert_eq!(r.y, f32::asin(v.y));
+    check_transcendental(r.x, f32::asin(v.x), "asin x");
+    check_transcendental(r.y, f32::asin(v.y), "asin y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_acos_componentwise() {
-    let v: Vec2<f32> = Vec2 { x: 0.0, y: 0.5 };
+    let v: Vec2<f32> = Vec2 { x: 0.5, y: -0.5 };
     let r = v.acos();
-    assert_eq!(r.x, f32::acos(v.x));
-    assert_eq!(r.y, f32::acos(v.y));
+    check_transcendental(r.x, f32::acos(v.x), "acos x");
+    check_transcendental(r.y, f32::acos(v.y), "acos y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_atan_componentwise() {
-    let v: Vec2<f32> = Vec2 { x: 0.0, y: 1.0 };
+    let v: Vec2<f32> = Vec2 { x: 0.5, y: 1.5 };
     let r = v.atan();
-    assert_eq!(r.x, f32::atan(v.x));
-    assert_eq!(r.y, f32::atan(v.y));
+    check_transcendental(r.x, f32::atan(v.x), "atan x");
+    check_transcendental(r.y, f32::atan(v.y), "atan y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_atan2_componentwise() {
     let v: Vec2<f32> = Vec2 { x: 1.0, y: -1.0 };
-    let other: Vec2<f32> = Vec2 { x: 1.0, y: 1.0 };
+    let other: Vec2<f32> = Vec2 { x: 2.0, y: 3.0 };
     let r = v.atan2(other);
-    assert_eq!(r.x, f32::atan2(v.x, other.x));
-    assert_eq!(r.y, f32::atan2(v.y, other.y));
+    check_transcendental(r.x, f32::atan2(v.x, other.x), "atan2 x");
+    check_transcendental(r.y, f32::atan2(v.y, other.y), "atan2 y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_sinh_componentwise() {
-    let v: Vec2<f32> = Vec2 { x: 0.0, y: 1.0 };
+    let v: Vec2<f32> = Vec2 { x: 0.5, y: 1.5 };
     let r = v.sinh();
-    assert_eq!(r.x, f32::sinh(v.x));
-    assert_eq!(r.y, f32::sinh(v.y));
+    check_transcendental(r.x, f32::sinh(v.x), "sinh x");
+    check_transcendental(r.y, f32::sinh(v.y), "sinh y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_cosh_componentwise() {
-    let v: Vec2<f32> = Vec2 { x: 0.0, y: 1.0 };
+    let v: Vec2<f32> = Vec2 { x: 0.5, y: 1.5 };
     let r = v.cosh();
-    assert_eq!(r.x, f32::cosh(v.x));
-    assert_eq!(r.y, f32::cosh(v.y));
+    check_transcendental(r.x, f32::cosh(v.x), "cosh x");
+    check_transcendental(r.y, f32::cosh(v.y), "cosh y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_tanh_componentwise() {
-    let v: Vec2<f32> = Vec2 { x: 0.0, y: 1.0 };
+    let v: Vec2<f32> = Vec2 { x: 0.5, y: 1.5 };
     let r = v.tanh();
-    assert_eq!(r.x, f32::tanh(v.x));
-    assert_eq!(r.y, f32::tanh(v.y));
+    check_transcendental(r.x, f32::tanh(v.x), "tanh x");
+    check_transcendental(r.y, f32::tanh(v.y), "tanh y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_asinh_componentwise() {
-    let v: Vec2<f32> = Vec2 { x: 0.0, y: 1.0 };
+    let v: Vec2<f32> = Vec2 { x: 0.5, y: 2.0 };
     let r = v.asinh();
-    assert_eq!(r.x, f32::asinh(v.x));
-    assert_eq!(r.y, f32::asinh(v.y));
+    check_transcendental(r.x, f32::asinh(v.x), "asinh x");
+    check_transcendental(r.y, f32::asinh(v.y), "asinh y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_acosh_componentwise() {
-    let v: Vec2<f32> = Vec2 { x: 1.0, y: 2.0 };
+    let v: Vec2<f32> = Vec2 { x: 1.5, y: 3.0 };
     let r = v.acosh();
-    assert_eq!(r.x, f32::acosh(v.x));
-    assert_eq!(r.y, f32::acosh(v.y));
+    check_transcendental(r.x, f32::acosh(v.x), "acosh x");
+    check_transcendental(r.y, f32::acosh(v.y), "acosh y");
 }
 
 // [num::Vector.7]
+// [num::Float.7]
 #[test]
 fn vec2_atanh_componentwise() {
-    let v: Vec2<f32> = Vec2 { x: 0.0, y: 0.5 };
+    let v: Vec2<f32> = Vec2 { x: 0.5, y: -0.5 };
     let r = v.atanh();
-    assert_eq!(r.x, f32::atanh(v.x));
-    assert_eq!(r.y, f32::atanh(v.y));
+    check_transcendental(r.x, f32::atanh(v.x), "atanh x");
+    check_transcendental(r.y, f32::atanh(v.y), "atanh y");
 }
 
 // [num::Vector.7]
@@ -380,11 +426,62 @@ fn vec2_mul_add_componentwise() {
     assert_eq!(r.y, f32::mul_add(v.y, a.y, b.y));
 }
 
+// [num::Float.8]
+#[test]
+fn vec2_transcendental_nan_input_produces_nan() {
+    // When primitive returns NaN, vector transcendental method must also return NaN.
+    let nan_vec: Vec2<f32> = Vec2 {
+        x: f32::NAN,
+        y: f32::NAN,
+    };
+    let r = nan_vec.sin();
+    assert!(r.x.is_nan(), "sin(NaN) x");
+    assert!(r.y.is_nan(), "sin(NaN) y");
+
+    let r = nan_vec.exp();
+    assert!(r.x.is_nan(), "exp(NaN) x");
+    assert!(r.y.is_nan(), "exp(NaN) y");
+
+    let r = nan_vec.ln();
+    assert!(r.x.is_nan(), "ln(NaN) x");
+    assert!(r.y.is_nan(), "ln(NaN) y");
+}
+
+// [num::Float.8]
+#[test]
+fn vec2_transcendental_zero_output_matches_primitive() {
+    // sin(0) = 0, etc.
+    let zero_vec: Vec2<f32> = Vec2 { x: 0.0, y: 0.0 };
+    let r = zero_vec.sin();
+    check_transcendental(r.x, f32::sin(0.0), "sin(0) x");
+    check_transcendental(r.y, f32::sin(0.0), "sin(0) y");
+
+    let r = zero_vec.exp_m1();
+    check_transcendental(r.x, f32::exp_m1(0.0), "exp_m1(0) x");
+    check_transcendental(r.y, f32::exp_m1(0.0), "exp_m1(0) y");
+}
+
+// [num::Float.8]
+#[test]
+fn vec2_transcendental_infinity_output_matches_primitive() {
+    // ln(0) = -inf, exp(+inf) = +inf
+    let zero_vec: Vec2<f32> = Vec2 { x: 0.0, y: 0.0 };
+    let r = zero_vec.ln();
+    check_transcendental(r.x, f32::ln(0.0), "ln(0) x");
+    check_transcendental(r.y, f32::ln(0.0), "ln(0) y");
+
+    let inf_vec: Vec2<f32> = Vec2 {
+        x: f32::INFINITY,
+        y: f32::INFINITY,
+    };
+    let r = inf_vec.exp();
+    check_transcendental(r.x, f32::exp(f32::INFINITY), "exp(+inf) x");
+    check_transcendental(r.y, f32::exp(f32::INFINITY), "exp(+inf) y");
+}
+
 // [num::Vector::min.1]
 #[test]
 fn min_other_component_when_other_less() {
-    // other.x (2) < self.x (5): result.x = other.x
-    // other.y (7) not < self.y (3): result.y = self.y
     let a: Vec2<i32> = Vec2 { x: 5, y: 3 };
     let b: Vec2<i32> = Vec2 { x: 2, y: 7 };
     assert_eq!(a.min(b), Vec2 { x: 2, y: 3 });
@@ -393,8 +490,6 @@ fn min_other_component_when_other_less() {
 // [num::Vector::min.1]
 #[test]
 fn min_self_component_when_other_not_less() {
-    // other.x (5) not < self.x (2): result.x = self.x
-    // other.y (1) not < self.y (1) (equal): result.y = self.y
     let a: Vec2<i32> = Vec2 { x: 2, y: 1 };
     let b: Vec2<i32> = Vec2 { x: 5, y: 1 };
     assert_eq!(a.min(b), Vec2 { x: 2, y: 1 });
@@ -403,8 +498,6 @@ fn min_self_component_when_other_not_less() {
 // [num::Vector::min.1]
 #[test]
 fn min_nan_self_returns_self() {
-    // other.x (5.0) < self.x (NaN): false -> result.x = self.x = NaN
-    // other.y (NaN) < self.y (3.0): false -> result.y = self.y = 3.0
     let a: Vec2<f32> = Vec2 {
         x: f32::NAN,
         y: 3.0,
@@ -421,8 +514,6 @@ fn min_nan_self_returns_self() {
 // [num::Vector::max.1]
 #[test]
 fn max_other_component_when_self_less() {
-    // self.x (2) < other.x (5): result.x = other.x
-    // self.y (7) not < other.y (3): result.y = self.y
     let a: Vec2<i32> = Vec2 { x: 2, y: 7 };
     let b: Vec2<i32> = Vec2 { x: 5, y: 3 };
     assert_eq!(a.max(b), Vec2 { x: 5, y: 7 });
@@ -431,8 +522,6 @@ fn max_other_component_when_self_less() {
 // [num::Vector::max.1]
 #[test]
 fn max_self_component_when_self_not_less() {
-    // self.x (5) not < other.x (2): result.x = self.x
-    // self.y (3) not < other.y (3) (equal): result.y = self.y
     let a: Vec2<i32> = Vec2 { x: 5, y: 3 };
     let b: Vec2<i32> = Vec2 { x: 2, y: 3 };
     assert_eq!(a.max(b), Vec2 { x: 5, y: 3 });
@@ -441,8 +530,6 @@ fn max_self_component_when_self_not_less() {
 // [num::Vector::max.1]
 #[test]
 fn max_nan_self_returns_self() {
-    // self.x (5.0) < other.x (NaN): false -> result.x = self.x = 5.0
-    // self.y (NaN) < other.y (3.0): false -> result.y = self.y = NaN
     let a: Vec2<f32> = Vec2 {
         x: 5.0,
         y: f32::NAN,

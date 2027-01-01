@@ -1,0 +1,117 @@
+{
+  "task": "T3",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/num/tests/complex_ops.rs"
+    ],
+    "tests": [
+      {
+        "statement": "num::Complex.2",
+        "test": "add_re_is_sum_of_re_im_is_sum_of_im"
+      },
+      {
+        "statement": "num::Complex.2",
+        "test": "sub_re_is_diff_of_re_im_is_diff_of_im"
+      },
+      {
+        "statement": "num::Complex.3",
+        "test": "mul_complex_re_is_re_re_minus_im_im"
+      },
+      {
+        "statement": "num::Complex.3",
+        "test": "mul_complex_i_times_i_is_neg_one"
+      },
+      {
+        "statement": "num::Complex.3",
+        "test": "mul_complex_conjugate_gives_real"
+      },
+      {
+        "statement": "num::Complex.3",
+        "test": "mul_complex_f32"
+      },
+      {
+        "statement": "num::Complex.4",
+        "test": "div_complex_uses_formula_with_abs_squared"
+      },
+      {
+        "statement": "num::Complex.4",
+        "test": "div_complex_by_one_returns_same_value"
+      },
+      {
+        "statement": "num::Complex.4",
+        "test": "div_complex_f32"
+      },
+      {
+        "statement": "num::Complex.5",
+        "test": "mul_scalar_applies_mul_to_re_and_im"
+      },
+      {
+        "statement": "num::Complex.5",
+        "test": "div_scalar_applies_div_to_re_and_im"
+      },
+      {
+        "statement": "num::Complex.6",
+        "test": "add_assign_matches_add"
+      },
+      {
+        "statement": "num::Complex.6",
+        "test": "sub_assign_matches_sub"
+      },
+      {
+        "statement": "num::Complex.6",
+        "test": "mul_assign_complex_matches_mul"
+      },
+      {
+        "statement": "num::Complex.6",
+        "test": "div_assign_complex_matches_div"
+      },
+      {
+        "statement": "num::Complex.6",
+        "test": "mul_assign_scalar_matches_mul_scalar"
+      },
+      {
+        "statement": "num::Complex.6",
+        "test": "div_assign_scalar_matches_div_scalar"
+      },
+      {
+        "statement": "num::Complex.7",
+        "test": "neg_negates_re_and_im"
+      },
+      {
+        "statement": "num::Complex.7",
+        "test": "neg_f32_negates_re_and_im"
+      }
+    ],
+    "untestable": [],
+    "concerns": [],
+    "acceptance": "cargo test -p num --test complex_ops: FAILED. 0 passed; 19 failed (all due to todo!())\ncargo test -p num --release --test complex_ops: FAILED. 0 passed; 19 failed (all due to todo!())\ncargo fmt -p num --check: clean (no output)"
+  },
+  "stdout_tail": "All 19 tests compile and fail only due to `todo!()`. Format check passed (no output = clean).\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/num/tests/complex_ops.rs\"],\n  \"tests\": [\n    {\"statement\": \"num::Complex.2\", \"test\": \"add_re_is_sum_of_re_im_is_sum_of_im\"},\n    {\"statement\": \"num::Complex.2\", \"test\": \"sub_re_is_diff_of_re_im_is_diff_of_im\"},\n    {\"statement\": \"num::Complex.3\", \"test\": \"mul_complex_re_is_re_re_minus_im_im\"},\n    {\"statement\": \"num::Complex.3\", \"test\": \"mul_complex_i_times_i_is_neg_one\"},\n    {\"statement\": \"num::Complex.3\", \"test\": \"mul_complex_conjugate_gives_real\"},\n    {\"statement\": \"num::Complex.3\", \"test\": \"mul_complex_f32\"},\n    {\"statement\": \"num::Complex.4\", \"test\": \"div_complex_uses_formula_with_abs_squared\"},\n    {\"statement\": \"num::Complex.4\", \"test\": \"div_complex_by_one_returns_same_value\"},\n    {\"statement\": \"num::Complex.4\", \"test\": \"div_complex_f32\"},\n    {\"statement\": \"num::Complex.5\", \"test\": \"mul_scalar_applies_mul_to_re_and_im\"},\n    {\"statement\": \"num::Complex.5\", \"test\": \"div_scalar_applies_div_to_re_and_im\"},\n    {\"statement\": \"num::Complex.6\", \"test\": \"add_assign_matches_add\"},\n    {\"statement\": \"num::Complex.6\", \"test\": \"sub_assign_matches_sub\"},\n    {\"statement\": \"num::Complex.6\", \"test\": \"mul_assign_complex_matches_mul\"},\n    {\"statement\": \"num::Complex.6\", \"test\": \"div_assign_complex_matches_div\"},\n    {\"statement\": \"num::Complex.6\", \"test\": \"mul_assign_scalar_matches_mul_scalar\"},\n    {\"statement\": \"num::Complex.6\", \"test\": \"div_assign_scalar_matches_div_scalar\"},\n    {\"statement\": \"num::Complex.7\", \"test\": \"neg_negates_re_and_im\"},\n    {\"statement\": \"num::Complex.7\", \"test\": \"neg_f32_negates_re_and_im\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [],\n  \"acceptance\": \"cargo test -p num --test complex_ops: FAILED. 0 passed; 19 failed (all due to todo!())\\ncargo test -p num --release --test complex_ops: FAILED. 0 passed; 19 failed (all due to todo!())\\ncargo fmt -p num --check: clean (no output)\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/num/tests/complex_ops.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p num --test complex_ops --no-run",
+      "exit": 0,
+      "output": "tional, prefix it with an underscore: `_m`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:63:22\n   |\n63 |     pub fn dot(self, other: Self) -> T {\n   |                      ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:87:23\n   |\n87 |     pub fn lerp(self, other: Self, t: T) -> Self {\n   |                       ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `t`\n  --> crates/num/src/quat.rs:87:36\n   |\n87 |     pub fn lerp(self, other: Self, t: T) -> Self {\n   |                                    ^ help: if this is intentional, prefix it with an underscore: `_t`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:91:24\n   |\n91 |     pub fn slerp(self, other: Self, t: T) -> Self {\n   |                        ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `t`\n  --> crates/num/src/quat.rs:91:37\n   |\n91 |     pub fn slerp(self, other: Self, t: T) -> Self {\n   |                                     ^ help: if this is intentional, prefix it with an underscore: `_t`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:106:18\n    |\n106 |     fn add(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:113:18\n    |\n113 |     fn sub(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:120:18\n    |\n120 |     fn mul(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:127:18\n    |\n127 |     fn mul(self, other: Vec3<T>) -> Vec3<T> {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:134:18\n    |\n134 |     fn mul(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:141:18\n    |\n141 |     fn div(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:147:30\n    |\n147 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:153:30\n    |\n153 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:159:30\n    |\n159 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:165:30\n    |\n165 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:171:30\n    |\n171 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: `num` (lib) generated 41 warnings (run `cargo fix --lib -p num` to apply 41 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n  Executable tests/complex_ops.rs (target/debug/build/num/6cf85f1a044f61f5/out/complex_ops-6cf85f1a044f61f5)\n"
+    },
+    {
+      "cmd": "cargo test -p num --release --test complex_ops --no-run",
+      "exit": 0,
+      "output": " is intentional, prefix it with an underscore: `_m`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:63:22\n   |\n63 |     pub fn dot(self, other: Self) -> T {\n   |                      ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:87:23\n   |\n87 |     pub fn lerp(self, other: Self, t: T) -> Self {\n   |                       ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `t`\n  --> crates/num/src/quat.rs:87:36\n   |\n87 |     pub fn lerp(self, other: Self, t: T) -> Self {\n   |                                    ^ help: if this is intentional, prefix it with an underscore: `_t`\n\nwarning: unused variable: `other`\n  --> crates/num/src/quat.rs:91:24\n   |\n91 |     pub fn slerp(self, other: Self, t: T) -> Self {\n   |                        ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `t`\n  --> crates/num/src/quat.rs:91:37\n   |\n91 |     pub fn slerp(self, other: Self, t: T) -> Self {\n   |                                     ^ help: if this is intentional, prefix it with an underscore: `_t`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:106:18\n    |\n106 |     fn add(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:113:18\n    |\n113 |     fn sub(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:120:18\n    |\n120 |     fn mul(self, other: Self) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:127:18\n    |\n127 |     fn mul(self, other: Vec3<T>) -> Vec3<T> {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:134:18\n    |\n134 |     fn mul(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:141:18\n    |\n141 |     fn div(self, other: T) -> Self {\n    |                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:147:30\n    |\n147 |     fn add_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:153:30\n    |\n153 |     fn sub_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:159:30\n    |\n159 |     fn mul_assign(&mut self, other: Self) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:165:30\n    |\n165 |     fn mul_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: unused variable: `other`\n   --> crates/num/src/quat.rs:171:30\n    |\n171 |     fn div_assign(&mut self, other: T) {\n    |                              ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`\n\nwarning: `num` (lib) generated 41 warnings (run `cargo fix --lib -p num` to apply 41 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.00s\n  Executable tests/complex_ops.rs (target/release/build/num/eda5578579a1de17/out/complex_ops-eda5578579a1de17)\n"
+    },
+    {
+      "cmd": "cargo fmt -p num --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

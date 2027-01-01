@@ -1,0 +1,211 @@
+{
+  "task": "T8",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/kernel.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::kernel::Builder::new.1",
+        "test": "builder_new_empty"
+      },
+      {
+        "statement": "compute::kernel::Builder::param.1",
+        "test": "builder_param_adds_element_type"
+      },
+      {
+        "statement": "compute::kernel::Builder::param.1",
+        "test": "builder_param_returns_sym_for_first_value"
+      },
+      {
+        "statement": "compute::kernel::Builder::literal.1",
+        "test": "builder_literal_float_variant"
+      },
+      {
+        "statement": "compute::kernel::Builder::literal.1",
+        "test": "builder_literal_signed_int_variant"
+      },
+      {
+        "statement": "compute::kernel::Builder::literal.1",
+        "test": "builder_literal_uint_variant"
+      },
+      {
+        "statement": "compute::kernel::Builder::literal.1",
+        "test": "builder_literal_bool_variant"
+      },
+      {
+        "statement": "compute::kernel::Builder::literal.1",
+        "test": "builder_literal_int_as_conversion"
+      },
+      {
+        "statement": "compute::kernel::Builder::select.1",
+        "test": "builder_select_adds_select_step"
+      },
+      {
+        "statement": "compute::kernel::Builder::construct.1",
+        "test": "builder_construct_adds_construct_step"
+      },
+      {
+        "statement": "compute::kernel::Builder::intrinsic.1",
+        "test": "builder_intrinsic_single_output"
+      },
+      {
+        "statement": "compute::kernel::Builder::intrinsic_pair.1",
+        "test": "builder_intrinsic_pair_two_outputs"
+      },
+      {
+        "statement": "compute::kernel::Builder::constant.1",
+        "test": "builder_constant_scalar_is_literal"
+      },
+      {
+        "statement": "compute::kernel::Builder::constant.1",
+        "test": "builder_constant_vector_has_construct_and_literals"
+      },
+      {
+        "statement": "compute::kernel::Sym::field.1",
+        "test": "sym_field_adds_field_step"
+      },
+      {
+        "statement": "compute::kernel::Builder.1",
+        "test": "builder_construct_wrong_field_count_panics"
+      },
+      {
+        "statement": "compute::kernel::Builder.1",
+        "test": "sym_field_on_scalar_panics"
+      },
+      {
+        "statement": "compute::kernel::Builder.1",
+        "test": "builder_intrinsic_wrong_input_count_panics"
+      },
+      {
+        "statement": "compute::kernel::Builder.1",
+        "test": "builder_intrinsic_pair_wrong_input_count_panics"
+      },
+      {
+        "statement": "compute::kernel::Builder::branch.1",
+        "test": "builder_branch_adds_if_step_with_two_functions"
+      },
+      {
+        "statement": "compute::kernel::Builder::branch.1",
+        "test": "builder_branch_calls_closures_once_each"
+      },
+      {
+        "statement": "compute::kernel::Builder::repeat.1",
+        "test": "builder_repeat_adds_loop_step_with_one_function"
+      },
+      {
+        "statement": "compute::kernel::Builder::repeat.1",
+        "test": "builder_repeat_body_called_once"
+      },
+      {
+        "statement": "compute::kernel::Builder.2",
+        "test": "builder_branch_captures_outer_value_as_input"
+      },
+      {
+        "statement": "compute::kernel::Builder.2",
+        "test": "builder_branch_outer_value_becomes_inner_param"
+      },
+      {
+        "statement": "compute::kernel::Builder.2",
+        "test": "builder_repeat_captures_outer_value_as_input"
+      },
+      {
+        "statement": "compute::kernel::Sym::value.1",
+        "test": "sym_value_returns_correct_value_id"
+      },
+      {
+        "statement": "compute::kernel::Sym::builder.1",
+        "test": "sym_builder_returns_same_builder"
+      },
+      {
+        "statement": "compute::kernel::Builder.3",
+        "test": "builder_all_steps_in_root_region"
+      },
+      {
+        "statement": "compute::kernel::Sym.1",
+        "test": "sym_different_builders_panics"
+      },
+      {
+        "statement": "compute::kernel::Sym.2",
+        "test": "sym_inner_scope_value_after_return_panics"
+      },
+      {
+        "statement": "compute::kernel::SymOption::new.1",
+        "test": "sym_option_new_stores_both_values"
+      },
+      {
+        "statement": "compute::kernel::SymOption::is_some.1",
+        "test": "sym_option_is_some_returns_bool_sym"
+      },
+      {
+        "statement": "compute::kernel::SymOption::is_none.1",
+        "test": "sym_option_is_none_adds_not_step"
+      },
+      {
+        "statement": "compute::kernel::SymOption::unwrap_or.1",
+        "test": "sym_option_unwrap_or_adds_select_step"
+      },
+      {
+        "statement": "compute::kernel::SymOption::unchecked.1",
+        "test": "sym_option_unchecked_returns_value_no_step"
+      },
+      {
+        "statement": "compute::kernel::Operand::sym.1",
+        "test": "operand_sym_symbolic_identity"
+      },
+      {
+        "statement": "compute::kernel::Operand::sym.1",
+        "test": "operand_sym_host_becomes_constant"
+      },
+      {
+        "statement": "compute::kernel::Builder::finish.1",
+        "test": "builder_finish_returns_named_function_with_result"
+      },
+      {
+        "statement": "compute::kernel::Builder::finish.1",
+        "test": "builder_finish_includes_all_params_and_steps"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "test",
+        "statements": [
+          "compute::kernel::Sym.1",
+          "compute::kernel::Sym.2",
+          "compute::kernel::Builder.1"
+        ],
+        "note": "The six #[should_panic] tests pass trivially against the skeleton because todo!() itself panics. They will only distinguish correct from incorrect implementations once the public methods are implemented."
+      }
+    ],
+    "acceptance": "cargo test -p compute --test kernel: FAILED. 6 passed; 34 failed (todo!() skeleton). cargo test -p compute --release --test kernel: FAILED. 6 passed; 34 failed. cargo fmt -p compute --check: ok (no diff)."
+  },
+  "stdout_tail": "t_step\"},\n   {\"statement\": \"compute::kernel::Builder::intrinsic.1\",     \"test\": \"builder_intrinsic_single_output\"},\n   {\"statement\": \"compute::kernel::Builder::intrinsic_pair.1\",\"test\": \"builder_intrinsic_pair_two_outputs\"},\n   {\"statement\": \"compute::kernel::Builder::constant.1\",      \"test\": \"builder_constant_scalar_is_literal\"},\n   {\"statement\": \"compute::kernel::Builder::constant.1\",      \"test\": \"builder_constant_vector_has_construct_and_literals\"},\n   {\"statement\": \"compute::kernel::Sym::field.1\",             \"test\": \"sym_field_adds_field_step\"},\n   {\"statement\": \"compute::kernel::Builder.1\",                \"test\": \"builder_construct_wrong_field_count_panics\"},\n   {\"statement\": \"compute::kernel::Builder.1\",                \"test\": \"sym_field_on_scalar_panics\"},\n   {\"statement\": \"compute::kernel::Builder.1\",                \"test\": \"builder_intrinsic_wrong_input_count_panics\"},\n   {\"statement\": \"compute::kernel::Builder.1\",                \"test\": \"builder_intrinsic_pair_wrong_input_count_panics\"},\n   {\"statement\": \"compute::kernel::Builder::branch.1\",        \"test\": \"builder_branch_adds_if_step_with_two_functions\"},\n   {\"statement\": \"compute::kernel::Builder::branch.1\",        \"test\": \"builder_branch_calls_closures_once_each\"},\n   {\"statement\": \"compute::kernel::Builder::repeat.1\",        \"test\": \"builder_repeat_adds_loop_step_with_one_function\"},\n   {\"statement\": \"compute::kernel::Builder::repeat.1\",        \"test\": \"builder_repeat_body_called_once\"},\n   {\"statement\": \"compute::kernel::Builder.2\",                \"test\": \"builder_branch_captures_outer_value_as_input\"},\n   {\"statement\": \"compute::kernel::Builder.2\",                \"test\": \"builder_branch_outer_value_becomes_inner_param\"},\n   {\"statement\": \"compute::kernel::Builder.2\",                \"test\": \"builder_repeat_captures_outer_value_as_input\"},\n   {\"statement\": \"compute::kernel::Sym::value.1\",             \"test\": \"sym_value_returns_correct_value_id\"},\n   {\"statement\": \"compute::kernel::Sym::builder.1\",           \"test\": \"sym_builder_returns_same_builder\"},\n   {\"statement\": \"compute::kernel::Builder.3\",                \"test\": \"builder_all_steps_in_root_region\"},\n   {\"statement\": \"compute::kernel::Sym.1\",                    \"test\": \"sym_different_builders_panics\"},\n   {\"statement\": \"compute::kernel::Sym.2\",                    \"test\": \"sym_inner_scope_value_after_return_panics\"},\n   {\"statement\": \"compute::kernel::SymOption::new.1\",         \"test\": \"sym_option_new_stores_both_values\"},\n   {\"statement\": \"compute::kernel::SymOption::is_some.1\",     \"test\": \"sym_option_is_some_returns_bool_sym\"},\n   {\"statement\": \"compute::kernel::SymOption::is_none.1\",     \"test\": \"sym_option_is_none_adds_not_step\"},\n   {\"statement\": \"compute::kernel::SymOption::unwrap_or.1\",   \"test\": \"sym_option_unwrap_or_adds_select_step\"},\n   {\"statement\": \"compute::kernel::SymOption::unchecked.1\",   \"test\": \"sym_option_unchecked_returns_value_no_step\"},\n   {\"statement\": \"compute::kernel::Operand::sym.1\",           \"test\": \"operand_sym_symbolic_identity\"},\n   {\"statement\": \"compute::kernel::Operand::sym.1\",           \"test\": \"operand_sym_host_becomes_constant\"},\n   {\"statement\": \"compute::kernel::Builder::finish.1\",        \"test\": \"builder_finish_returns_named_function_with_result\"},\n   {\"statement\": \"compute::kernel::Builder::finish.1\",        \"test\": \"builder_finish_includes_all_params_and_steps\"}\n ],\n \"untestable\": [],\n \"concerns\": [\n   {\"cause\": \"test\",\n    \"statements\": [\"compute::kernel::Sym.1\", \"compute::kernel::Sym.2\", \"compute::kernel::Builder.1\"],\n    \"note\": \"The six #[should_panic] tests pass trivially against the skeleton because todo!() itself panics. They will only distinguish correct from incorrect implementations once the public methods are implemented.\"}\n ],\n \"acceptance\": \"cargo test -p compute --test kernel: FAILED. 6 passed; 34 failed (todo!() skeleton). cargo test -p compute --release --test kernel: FAILED. 6 passed; 34 failed. cargo fmt -p compute --check: ok (no diff).\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/kernel.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test kernel --no-run",
+      "exit": 0,
+      "output": "/eval.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n  Executable tests/kernel.rs (target/debug/build/compute/e6ba5380a7ec6d28/out/kernel-e6ba5380a7ec6d28)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test kernel --no-run",
+      "exit": 0,
+      "output": "ompute/src/eval.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/kernel.rs (target/release/build/compute/0cb21ac5bfa517fb/out/kernel-0cb21ac5bfa517fb)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

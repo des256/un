@@ -1,0 +1,32 @@
+{
+  "findings": [
+    {
+      "cause": "decomposition",
+      "tasks": ["T4", "T7", "T9", "T13"],
+      "statements": ["num::Vector.2", "num::Matrix::column.2", "num::Matrix.8"],
+      "file": null,
+      "summary": "#[should_panic] tests for out-of-range indices passed against the skeleton, because todo!() panics too. Same finding as in cycle 0002; the tests are correct but were never seen failing for the specified reason, and the runner cannot tell the two kinds of panic apart. A test could name the expected message, but no statement fixes one."
+    },
+    {
+      "cause": "test",
+      "tasks": ["T12"],
+      "statements": ["num::Mat4x4.4", "num::Mat4x4.5", "num::Mat4x4.6"],
+      "file": null,
+      "summary": "The three convention statements have no item of their own to call. T12 tested them through look_at, perspective and orthographic (column structure, signs of the scale factors, depth of points at the near and far planes) and reported this as a concern, not as untestable. The reading is correct and nothing in the specification needs to change."
+    },
+    {
+      "cause": "decomposition",
+      "tasks": ["T7", "T10", "T17", "T18"],
+      "statements": ["num::Matrix::determinant.1", "num::Matrix::inverse.1"],
+      "file": null,
+      "summary": "The determinant and inverse of Mat3x3 and Mat4x4 are new code, but their statements already existed and were not in the diff. The plan listed them in the test tasks under a separate heading ('existing statements of this task, which also apply to Mat4x4'); without that, the new implementations would have had no tests. prompts/gentasks.md only speaks of added, changed and removed statements and does not cover an existing statement that gains a new implementor. Checked after the cycle with properties the workers' tests do not use: for 2000 random matrices each, m * m.inverse() is the identity to 1e-8 (4x4) and 1e-9 (3x3), det(m) equals det of the transpose, det(m * m) equals det(m) squared, and from_axis_angle about an arbitrary unit axis keeps the axis and has determinant 1."
+    },
+    {
+      "cause": "decomposition",
+      "tasks": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18"],
+      "statements": [],
+      "file": null,
+      "summary": "Measurement: 18 tasks, all DONE on the first attempt, no retries, no BLOCKED, no untestable statements, and every task changed files. One impl task per source file, with acceptance lists limited to test files of tasks it depends on: no task did another's work (compare T18/T20/T22/T27 in cycle 0002 and T3 in cycle 0004). After the cycle every file in crates/num/src/ has the same macros, constants, impls and signatures as its skeleton file. Contexts of up to 64 KB (all 187 statements plus up to eleven skeleton files) caused no reported problem. Integration passes in both profiles (1533 test results, none failing). No finding concerns genus/, so no feedback file was written. This was the first cycle in which the skeleton files were drafted by AI and reviewed by a human."
+    }
+  ]
+}

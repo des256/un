@@ -34,6 +34,12 @@ Order them `skeleton`, then `test`, then `impl`, and express that order in
 different workers. A removed statement produces one `impl` task that removes its tests
 and the code that only existed for it.
 
+An unchanged statement about a trait also needs tasks when the diff adds a type that
+implements the trait: the statement then applies to code that does not exist yet. List
+such a statement in the `test` task and the `impl` task for the new type, and mark it in
+`context` as an existing statement that also applies to that type. It may appear in one
+pair of tasks per new type.
+
 ## Size
 
 A task must be completable and verifiable on its own. Aim for one Rust item or a few

@@ -1,0 +1,225 @@
+{
+  "task": "T17",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/ref_scalar.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::ir::Op::Literal.1",
+        "test": "literal_float_evaluated_as_f32"
+      },
+      {
+        "statement": "compute::ir::Op::Literal.1",
+        "test": "literal_float_evaluated_as_f64"
+      },
+      {
+        "statement": "compute::ir::Op::Literal.1",
+        "test": "literal_int_evaluated_as_i32"
+      },
+      {
+        "statement": "compute::ir::Op::Literal.1",
+        "test": "literal_uint_evaluated_as_u32"
+      },
+      {
+        "statement": "compute::ir::Op::Literal.1",
+        "test": "literal_bool_true_evaluated"
+      },
+      {
+        "statement": "compute::ir::Op::Literal.1",
+        "test": "literal_bool_false_evaluated"
+      },
+      {
+        "statement": "compute::ir::Op::Unary.1",
+        "test": "unary_one_input_one_output"
+      },
+      {
+        "statement": "compute::ir::Op::Binary.1",
+        "test": "binary_two_inputs_one_output_add"
+      },
+      {
+        "statement": "compute::ir::Op::Binary.1",
+        "test": "binary_two_inputs_one_output_mul_f32"
+      },
+      {
+        "statement": "compute::ir::BinaryOp.1",
+        "test": "binary_eq_returns_bool"
+      },
+      {
+        "statement": "compute::ir::BinaryOp.1",
+        "test": "binary_ne_returns_bool"
+      },
+      {
+        "statement": "compute::ir::BinaryOp.1",
+        "test": "binary_lt_returns_bool"
+      },
+      {
+        "statement": "compute::ir::BinaryOp.1",
+        "test": "binary_le_returns_bool"
+      },
+      {
+        "statement": "compute::ir::BinaryOp.1",
+        "test": "binary_gt_returns_bool"
+      },
+      {
+        "statement": "compute::ir::BinaryOp.1",
+        "test": "binary_ge_returns_bool"
+      },
+      {
+        "statement": "compute::ir::BinaryOp.1",
+        "test": "binary_and_takes_bools"
+      },
+      {
+        "statement": "compute::ir::BinaryOp.1",
+        "test": "binary_or_takes_bools"
+      },
+      {
+        "statement": "compute::ir::BinaryOp.2",
+        "test": "binary_bitand_integers"
+      },
+      {
+        "statement": "compute::ir::BinaryOp.2",
+        "test": "binary_bitor_integers"
+      },
+      {
+        "statement": "compute::ir::BinaryOp.2",
+        "test": "binary_bitxor_integers"
+      },
+      {
+        "statement": "compute::ir::BinaryOp.2",
+        "test": "binary_shl_integer_by_u32"
+      },
+      {
+        "statement": "compute::ir::BinaryOp.2",
+        "test": "binary_shr_integer_by_u32"
+      },
+      {
+        "statement": "compute::ir::BinaryOp.2",
+        "test": "unary_not_integer"
+      },
+      {
+        "statement": "compute::ir::BinaryOp.2",
+        "test": "unary_not_bool"
+      },
+      {
+        "statement": "compute::ir::BinaryOp.2",
+        "test": "binary_bitand_bool"
+      },
+      {
+        "statement": "compute::ir::Op::Select.1",
+        "test": "select_true_gives_second_input"
+      },
+      {
+        "statement": "compute::ir::Op::Select.1",
+        "test": "select_false_gives_third_input"
+      },
+      {
+        "statement": "compute::ir::Op::Select.1",
+        "test": "select_mixed_inputs"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_abs_computes_signed_method"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_floor_computes_float_method"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.1",
+        "test": "intrinsic_wrapping_add_computes_integer_method"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.2",
+        "test": "intrinsic_sin_cos_first_output_is_sin"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.2",
+        "test": "intrinsic_sin_cos_second_output_is_cos"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.3",
+        "test": "intrinsic_checked_add_some_gives_true_bool"
+      },
+      {
+        "statement": "compute::ir::Op::Intrinsic.3",
+        "test": "intrinsic_checked_add_second_output_is_value"
+      },
+      {
+        "statement": "compute::ir::Op::Map.1",
+        "test": "map_output_shape_matches_input_shape"
+      },
+      {
+        "statement": "compute::ir::Op::Map.2",
+        "test": "map_applies_kernel_element_at_each_position"
+      },
+      {
+        "statement": "compute::ir::Op::Map.2",
+        "test": "map_output_position_corresponds_to_input_position"
+      },
+      {
+        "statement": "compute::cpu::Reference.2",
+        "test": "reference_evaluates_kernel_function_not_call"
+      },
+      {
+        "statement": "compute::cpu::Reference.3",
+        "test": "reference_unary_neg_uses_rust_op"
+      },
+      {
+        "statement": "compute::cpu::Reference.3",
+        "test": "reference_unary_not_is_bitwise_complement_on_integer"
+      },
+      {
+        "statement": "compute::cpu::Reference.3",
+        "test": "reference_binary_shr_signed_is_arithmetic"
+      },
+      {
+        "statement": "compute::cpu::Reference.3",
+        "test": "reference_binary_div_truncates_toward_zero"
+      },
+      {
+        "statement": "compute::cpu::Reference.3",
+        "test": "reference_binary_shr_unsigned_is_logical"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "interface",
+        "statements": [
+          "compute::ir::Op::Map.1"
+        ],
+        "note": "The statement says Op::Map takes 'one or more' tensors, implying multi-input maps are possible. Buffer::map() only takes one input buffer and the Kernel trait has one input type, so only the single-input case is exercised here. The multi-input path is not reachable from the public API as given in the skeleton."
+      }
+    ],
+    "acceptance": "cargo test -p compute --test ref_scalar: FAILED. 0 passed; 44 failed (all todo!() panics \u2014 implementation not yet written). cargo test -p compute --release --test ref_scalar: same. cargo fmt -p compute --check: OK."
+  },
+  "stdout_tail": "ry_one_input_one_output\"},\n   {\"statement\": \"compute::ir::Op::Binary.1\", \"test\": \"binary_two_inputs_one_output_add\"},\n   {\"statement\": \"compute::ir::Op::Binary.1\", \"test\": \"binary_two_inputs_one_output_mul_f32\"},\n   {\"statement\": \"compute::ir::BinaryOp.1\", \"test\": \"binary_eq_returns_bool\"},\n   {\"statement\": \"compute::ir::BinaryOp.1\", \"test\": \"binary_ne_returns_bool\"},\n   {\"statement\": \"compute::ir::BinaryOp.1\", \"test\": \"binary_lt_returns_bool\"},\n   {\"statement\": \"compute::ir::BinaryOp.1\", \"test\": \"binary_le_returns_bool\"},\n   {\"statement\": \"compute::ir::BinaryOp.1\", \"test\": \"binary_gt_returns_bool\"},\n   {\"statement\": \"compute::ir::BinaryOp.1\", \"test\": \"binary_ge_returns_bool\"},\n   {\"statement\": \"compute::ir::BinaryOp.1\", \"test\": \"binary_and_takes_bools\"},\n   {\"statement\": \"compute::ir::BinaryOp.1\", \"test\": \"binary_or_takes_bools\"},\n   {\"statement\": \"compute::ir::BinaryOp.2\", \"test\": \"binary_bitand_integers\"},\n   {\"statement\": \"compute::ir::BinaryOp.2\", \"test\": \"binary_bitor_integers\"},\n   {\"statement\": \"compute::ir::BinaryOp.2\", \"test\": \"binary_bitxor_integers\"},\n   {\"statement\": \"compute::ir::BinaryOp.2\", \"test\": \"binary_shl_integer_by_u32\"},\n   {\"statement\": \"compute::ir::BinaryOp.2\", \"test\": \"binary_shr_integer_by_u32\"},\n   {\"statement\": \"compute::ir::BinaryOp.2\", \"test\": \"unary_not_integer\"},\n   {\"statement\": \"compute::ir::BinaryOp.2\", \"test\": \"unary_not_bool\"},\n   {\"statement\": \"compute::ir::BinaryOp.2\", \"test\": \"binary_bitand_bool\"},\n   {\"statement\": \"compute::ir::Op::Select.1\", \"test\": \"select_true_gives_second_input\"},\n   {\"statement\": \"compute::ir::Op::Select.1\", \"test\": \"select_false_gives_third_input\"},\n   {\"statement\": \"compute::ir::Op::Select.1\", \"test\": \"select_mixed_inputs\"},\n   {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_abs_computes_signed_method\"},\n   {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_floor_computes_float_method\"},\n   {\"statement\": \"compute::ir::Op::Intrinsic.1\", \"test\": \"intrinsic_wrapping_add_computes_integer_method\"},\n   {\"statement\": \"compute::ir::Op::Intrinsic.2\", \"test\": \"intrinsic_sin_cos_first_output_is_sin\"},\n   {\"statement\": \"compute::ir::Op::Intrinsic.2\", \"test\": \"intrinsic_sin_cos_second_output_is_cos\"},\n   {\"statement\": \"compute::ir::Op::Intrinsic.3\", \"test\": \"intrinsic_checked_add_some_gives_true_bool\"},\n   {\"statement\": \"compute::ir::Op::Intrinsic.3\", \"test\": \"intrinsic_checked_add_second_output_is_value\"},\n   {\"statement\": \"compute::ir::Op::Map.1\", \"test\": \"map_output_shape_matches_input_shape\"},\n   {\"statement\": \"compute::ir::Op::Map.2\", \"test\": \"map_applies_kernel_element_at_each_position\"},\n   {\"statement\": \"compute::ir::Op::Map.2\", \"test\": \"map_output_position_corresponds_to_input_position\"},\n   {\"statement\": \"compute::cpu::Reference.2\", \"test\": \"reference_evaluates_kernel_function_not_call\"},\n   {\"statement\": \"compute::cpu::Reference.3\", \"test\": \"reference_unary_neg_uses_rust_op\"},\n   {\"statement\": \"compute::cpu::Reference.3\", \"test\": \"reference_unary_not_is_bitwise_complement_on_integer\"},\n   {\"statement\": \"compute::cpu::Reference.3\", \"test\": \"reference_binary_shr_signed_is_arithmetic\"},\n   {\"statement\": \"compute::cpu::Reference.3\", \"test\": \"reference_binary_div_truncates_toward_zero\"},\n   {\"statement\": \"compute::cpu::Reference.3\", \"test\": \"reference_binary_shr_unsigned_is_logical\"}\n ],\n \"untestable\": [],\n \"concerns\": [\n   {\"cause\": \"interface\", \"statements\": [\"compute::ir::Op::Map.1\"], \"note\": \"The statement says Op::Map takes 'one or more' tensors, implying multi-input maps are possible. Buffer::map() only takes one input buffer and the Kernel trait has one input type, so only the single-input case is exercised here. The multi-input path is not reachable from the public API as given in the skeleton.\"}\n ],\n \"acceptance\": \"cargo test -p compute --test ref_scalar: FAILED. 0 passed; 44 failed (all todo!() panics \u2014 implementation not yet written). cargo test -p compute --release --test ref_scalar: same. cargo fmt -p compute --check: OK.\"}\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/ref_scalar.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test ref_scalar --no-run",
+      "exit": 0,
+      "output": ":43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n  Executable tests/ref_scalar.rs (target/debug/build/compute/01feb14f11132911/out/ref_scalar-01feb14f11132911)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test ref_scalar --no-run",
+      "exit": 0,
+      "output": "rc/eval.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/ref_scalar.rs (target/release/build/compute/9fc26e99cb2acd8d/out/ref_scalar-9fc26e99cb2acd8d)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

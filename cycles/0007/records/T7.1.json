@@ -1,0 +1,189 @@
+{
+  "task": "T7",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/ir.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::ir::Function::value_count.1",
+        "test": "value_count_no_params_no_steps"
+      },
+      {
+        "statement": "compute::ir::Function::value_count.1",
+        "test": "value_count_params_only"
+      },
+      {
+        "statement": "compute::ir::Function::value_count.1",
+        "test": "value_count_params_plus_step_outputs"
+      },
+      {
+        "statement": "compute::ir::Function::value_type.1",
+        "test": "value_type_of_each_param"
+      },
+      {
+        "statement": "compute::ir::Function::value_type.1",
+        "test": "value_type_of_step_output"
+      },
+      {
+        "statement": "compute::ir::Function::value_type.1",
+        "test": "value_type_of_second_output_in_step"
+      },
+      {
+        "statement": "compute::ir::Function::value_type.1",
+        "test": "value_type_none_for_out_of_range"
+      },
+      {
+        "statement": "compute::ir::Function::check.1",
+        "test": "check_ok_empty_function"
+      },
+      {
+        "statement": "compute::ir::Function::check.1",
+        "test": "check_ok_with_step_and_result"
+      },
+      {
+        "statement": "compute::ir::Function::check.1",
+        "test": "check_err_step_uses_nonexistent_value"
+      },
+      {
+        "statement": "compute::ir::Function::check.1",
+        "test": "check_err_step_uses_forward_reference"
+      },
+      {
+        "statement": "compute::ir::Function::check.1",
+        "test": "check_err_step_names_nonexistent_region"
+      },
+      {
+        "statement": "compute::ir::Function::check.1",
+        "test": "check_err_wrong_input_count"
+      },
+      {
+        "statement": "compute::ir::Function::check.1",
+        "test": "check_err_wrong_output_count"
+      },
+      {
+        "statement": "compute::ir::Function::check.1",
+        "test": "check_err_wrong_function_count"
+      },
+      {
+        "statement": "compute::ir::Function::check.1",
+        "test": "check_err_reports_first_malformed_step"
+      },
+      {
+        "statement": "compute::ir::Function::check.2",
+        "test": "check_err_invalid_result_index_equals_step_count_zero"
+      },
+      {
+        "statement": "compute::ir::Function::check.2",
+        "test": "check_err_invalid_result_index_equals_step_count_one"
+      },
+      {
+        "statement": "compute::ir::Function::check.3",
+        "test": "check_ok_with_valid_if_step"
+      },
+      {
+        "statement": "compute::ir::Function::check.3",
+        "test": "check_err_inner_function_malformed"
+      },
+      {
+        "statement": "compute::ir::Function::digest.1",
+        "test": "digest_same_for_equal_functions"
+      },
+      {
+        "statement": "compute::ir::Function::digest.1",
+        "test": "digest_ignores_function_name"
+      },
+      {
+        "statement": "compute::ir::Function::digest.2",
+        "test": "digest_differs_on_params_change"
+      },
+      {
+        "statement": "compute::ir::Function::digest.2",
+        "test": "digest_differs_on_steps_change"
+      },
+      {
+        "statement": "compute::ir::Function::digest.2",
+        "test": "digest_differs_on_results_change"
+      },
+      {
+        "statement": "compute::ir::Function::digest.2",
+        "test": "digest_differs_on_regions_change"
+      },
+      {
+        "statement": "compute::ir::Function::digest.2",
+        "test": "digest_differs_on_sizes_change"
+      },
+      {
+        "statement": "compute::ir::Function::digest.2",
+        "test": "digest_differs_on_inner_function_change"
+      },
+      {
+        "statement": "compute::ir::Function::ROOT.1",
+        "test": "root_is_region_id_zero"
+      },
+      {
+        "statement": "compute::ir::Function::ROOT.1",
+        "test": "root_region_has_correct_properties"
+      },
+      {
+        "statement": "compute::ir::Intrinsic::name.1",
+        "test": "intrinsic_name_spec_examples"
+      },
+      {
+        "statement": "compute::ir::Intrinsic::name.1",
+        "test": "intrinsic_name_standard_cases"
+      }
+    ],
+    "untestable": [
+      {
+        "statement": "compute::ir::Function::digest.3",
+        "reason": "The statement explicitly says 'which bytes Function::digest() hashes is not specified beyond [digest.1] and [digest.2]' \u2014 there is no behaviour to verify beyond what digest.1 and digest.2 already test."
+      }
+    ],
+    "concerns": [
+      {
+        "cause": "ambiguous",
+        "statements": [
+          "compute::ir::Function::check.3"
+        ],
+        "note": "The spec says check.3 'checks the functions that steps own in the same way', but does not specify what step index is in the Malformed error when an inner function is malformed. The test uses assert!(f.check().is_err()) rather than checking the exact Malformed { step } value."
+      },
+      {
+        "cause": "ambiguous",
+        "statements": [
+          "compute::ir::Function::ROOT.1"
+        ],
+        "note": "ROOT.1 says 'Function::ROOT is the region every function has: the name root, the licence Licence::Exact and no parent.' The test root_region_has_correct_properties checks that Function::ROOT.0 == 0 (implicitly, via vector access) and that a conventionally-constructed function's region at that index has those properties, but check() does not validate the root region's name/licence/parent, so no test can enforce the documented properties via the implementation."
+      }
+    ],
+    "acceptance": "cargo test -p compute --test ir: FAILED. 2 passed; 30 failed (all from todo!() panics in skeleton bodies)\ncargo test -p compute --release --test ir: FAILED. 2 passed; 30 failed (all from todo!() panics)\ncargo fmt -p compute --check: passed (exit 0)"
+  },
+  "stdout_tail": "te::ir::Function::check.1\", \"test\": \"check_ok_empty_function\"},\n    {\"statement\": \"compute::ir::Function::check.1\", \"test\": \"check_ok_with_step_and_result\"},\n    {\"statement\": \"compute::ir::Function::check.1\", \"test\": \"check_err_step_uses_nonexistent_value\"},\n    {\"statement\": \"compute::ir::Function::check.1\", \"test\": \"check_err_step_uses_forward_reference\"},\n    {\"statement\": \"compute::ir::Function::check.1\", \"test\": \"check_err_step_names_nonexistent_region\"},\n    {\"statement\": \"compute::ir::Function::check.1\", \"test\": \"check_err_wrong_input_count\"},\n    {\"statement\": \"compute::ir::Function::check.1\", \"test\": \"check_err_wrong_output_count\"},\n    {\"statement\": \"compute::ir::Function::check.1\", \"test\": \"check_err_wrong_function_count\"},\n    {\"statement\": \"compute::ir::Function::check.1\", \"test\": \"check_err_reports_first_malformed_step\"},\n    {\"statement\": \"compute::ir::Function::check.2\", \"test\": \"check_err_invalid_result_index_equals_step_count_zero\"},\n    {\"statement\": \"compute::ir::Function::check.2\", \"test\": \"check_err_invalid_result_index_equals_step_count_one\"},\n    {\"statement\": \"compute::ir::Function::check.3\", \"test\": \"check_ok_with_valid_if_step\"},\n    {\"statement\": \"compute::ir::Function::check.3\", \"test\": \"check_err_inner_function_malformed\"},\n    {\"statement\": \"compute::ir::Function::digest.1\", \"test\": \"digest_same_for_equal_functions\"},\n    {\"statement\": \"compute::ir::Function::digest.1\", \"test\": \"digest_ignores_function_name\"},\n    {\"statement\": \"compute::ir::Function::digest.2\", \"test\": \"digest_differs_on_params_change\"},\n    {\"statement\": \"compute::ir::Function::digest.2\", \"test\": \"digest_differs_on_steps_change\"},\n    {\"statement\": \"compute::ir::Function::digest.2\", \"test\": \"digest_differs_on_results_change\"},\n    {\"statement\": \"compute::ir::Function::digest.2\", \"test\": \"digest_differs_on_regions_change\"},\n    {\"statement\": \"compute::ir::Function::digest.2\", \"test\": \"digest_differs_on_sizes_change\"},\n    {\"statement\": \"compute::ir::Function::digest.2\", \"test\": \"digest_differs_on_inner_function_change\"},\n    {\"statement\": \"compute::ir::Function::ROOT.1\", \"test\": \"root_is_region_id_zero\"},\n    {\"statement\": \"compute::ir::Function::ROOT.1\", \"test\": \"root_region_has_correct_properties\"},\n    {\"statement\": \"compute::ir::Intrinsic::name.1\", \"test\": \"intrinsic_name_spec_examples\"},\n    {\"statement\": \"compute::ir::Intrinsic::name.1\", \"test\": \"intrinsic_name_standard_cases\"}\n  ],\n  \"untestable\": [\n    {\n      \"statement\": \"compute::ir::Function::digest.3\",\n      \"reason\": \"The statement explicitly says 'which bytes Function::digest() hashes is not specified beyond [digest.1] and [digest.2]' \u2014 there is no behaviour to verify beyond what digest.1 and digest.2 already test.\"\n    }\n  ],\n  \"concerns\": [\n    {\n      \"cause\": \"ambiguous\",\n      \"statements\": [\"compute::ir::Function::check.3\"],\n      \"note\": \"The spec says check.3 'checks the functions that steps own in the same way', but does not specify what step index is in the Malformed error when an inner function is malformed. The test uses assert!(f.check().is_err()) rather than checking the exact Malformed { step } value.\"\n    },\n    {\n      \"cause\": \"ambiguous\",\n      \"statements\": [\"compute::ir::Function::ROOT.1\"],\n      \"note\": \"ROOT.1 says 'Function::ROOT is the region every function has: the name root, the licence Licence::Exact and no parent.' The test root_region_has_correct_properties checks that Function::ROOT.0 == 0 (implicitly, via vector access) and that a conventionally-constructed function's region at that index has those properties, but check() does not validate the root region's name/licence/parent, so no test can enforce the documented properties via the implementation.\"\n    }\n  ],\n  \"acceptance\": \"cargo test -p compute --test ir: FAILED. 2 passed; 30 failed (all from todo!() panics in skeleton bodies)\\ncargo test -p compute --release --test ir: FAILED. 2 passed; 30 failed (all from todo!() panics)\\ncargo fmt -p compute --check: passed (exit 0)\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/ir.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test ir --no-run",
+      "exit": 0,
+      "output": "pute/src/eval.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s\n  Executable tests/ir.rs (target/debug/build/compute/20d3f95b43e1e8da/out/ir-20d3f95b43e1e8da)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test ir --no-run",
+      "exit": 0,
+      "output": "crates/compute/src/eval.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/ir.rs (target/release/build/compute/b74a950f3977a534/out/ir-b74a950f3977a534)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

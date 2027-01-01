@@ -1,0 +1,201 @@
+{
+  "task": "T11",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/mirror_matrix.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::kernel::Sym.13",
+        "test": "sym13_mat2x2_column_0_adds_field_0"
+      },
+      {
+        "statement": "compute::kernel::Sym.13",
+        "test": "sym13_mat2x2_column_1_adds_field_1"
+      },
+      {
+        "statement": "compute::kernel::Sym.13",
+        "test": "sym13_mat3x3_column_0_adds_field_0"
+      },
+      {
+        "statement": "compute::kernel::Sym.13",
+        "test": "sym13_mat3x3_column_1_adds_field_1"
+      },
+      {
+        "statement": "compute::kernel::Sym.13",
+        "test": "sym13_mat3x3_column_2_adds_field_2"
+      },
+      {
+        "statement": "compute::kernel::Sym.13",
+        "test": "sym13_mat4x4_column_0_adds_field_0"
+      },
+      {
+        "statement": "compute::kernel::Sym.13",
+        "test": "sym13_mat4x4_column_1_adds_field_1"
+      },
+      {
+        "statement": "compute::kernel::Sym.13",
+        "test": "sym13_mat4x4_column_2_adds_field_2"
+      },
+      {
+        "statement": "compute::kernel::Sym.13",
+        "test": "sym13_mat4x4_column_3_adds_field_3"
+      },
+      {
+        "statement": "compute::kernel::Sym.13",
+        "test": "sym13_column_index_matches_n_mat3x3"
+      },
+      {
+        "statement": "compute::kernel::Sym.13",
+        "test": "sym13_column_index_matches_n_mat4x4"
+      },
+      {
+        "statement": "compute::kernel::Sym.14",
+        "test": "sym14_mat2x2_row_0_adds_intrinsic_row"
+      },
+      {
+        "statement": "compute::kernel::Sym.14",
+        "test": "sym14_mat2x2_row_1_adds_intrinsic_row"
+      },
+      {
+        "statement": "compute::kernel::Sym.14",
+        "test": "sym14_mat3x3_row_2_adds_intrinsic_row"
+      },
+      {
+        "statement": "compute::kernel::Sym.14",
+        "test": "sym14_mat4x4_row_3_adds_intrinsic_row"
+      },
+      {
+        "statement": "compute::kernel::Sym.14",
+        "test": "sym14_row_also_adds_literal_for_n"
+      },
+      {
+        "statement": "compute::kernel::Sym.14",
+        "test": "sym14_mat2x2_row_0_literal_encodes_0"
+      },
+      {
+        "statement": "compute::kernel::Sym.14",
+        "test": "sym14_mat2x2_row_1_literal_encodes_1"
+      },
+      {
+        "statement": "compute::kernel::Sym.14",
+        "test": "sym14_mat3x3_row_2_literal_encodes_2"
+      },
+      {
+        "statement": "compute::kernel::Sym.14",
+        "test": "sym14_mat4x4_row_3_literal_encodes_3"
+      },
+      {
+        "statement": "compute::kernel::Sym.14",
+        "test": "sym14_row_intrinsic_first_input_is_matrix"
+      },
+      {
+        "statement": "compute::kernel::Sym.14",
+        "test": "sym14_row_adds_exactly_two_steps"
+      },
+      {
+        "statement": "compute::kernel::Sym.14",
+        "test": "sym14_different_n_produce_different_literals"
+      },
+      {
+        "statement": "compute::kernel::Sym.14",
+        "test": "sym14_row_intrinsic_has_two_inputs"
+      },
+      {
+        "statement": "compute::kernel::Sym.15",
+        "test": "sym15_mat2x2_column_at_dim_panics"
+      },
+      {
+        "statement": "compute::kernel::Sym.15",
+        "test": "sym15_mat2x2_column_beyond_dim_panics"
+      },
+      {
+        "statement": "compute::kernel::Sym.15",
+        "test": "sym15_mat3x3_column_at_dim_panics"
+      },
+      {
+        "statement": "compute::kernel::Sym.15",
+        "test": "sym15_mat4x4_column_at_dim_panics"
+      },
+      {
+        "statement": "compute::kernel::Sym.15",
+        "test": "sym15_mat2x2_row_at_dim_panics"
+      },
+      {
+        "statement": "compute::kernel::Sym.15",
+        "test": "sym15_mat2x2_row_beyond_dim_panics"
+      },
+      {
+        "statement": "compute::kernel::Sym.15",
+        "test": "sym15_mat3x3_row_at_dim_panics"
+      },
+      {
+        "statement": "compute::kernel::Sym.15",
+        "test": "sym15_mat4x4_row_at_dim_panics"
+      },
+      {
+        "statement": "compute::kernel::Sym.15",
+        "test": "sym15_mat2x2_column_last_valid_does_not_panic"
+      },
+      {
+        "statement": "compute::kernel::Sym.15",
+        "test": "sym15_mat3x3_column_last_valid_does_not_panic"
+      },
+      {
+        "statement": "compute::kernel::Sym.15",
+        "test": "sym15_mat4x4_column_last_valid_does_not_panic"
+      },
+      {
+        "statement": "compute::kernel::Sym.15",
+        "test": "sym15_mat2x2_row_last_valid_does_not_panic"
+      },
+      {
+        "statement": "compute::kernel::Sym.15",
+        "test": "sym15_mat3x3_row_last_valid_does_not_panic"
+      },
+      {
+        "statement": "compute::kernel::Sym.15",
+        "test": "sym15_mat4x4_row_last_valid_does_not_panic"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "interface",
+        "statements": [
+          "compute::kernel::Sym.14"
+        ],
+        "note": "Sym.14 says n is added 'as a literal'. The spec [compute::ir::Intrinsic::Row.1] confirms Row takes 'a u32 literal', and Builder::literal.1 maps u32 (unsigned) to Literal::Uint. Tests therefore assert Literal::Uint(n as u64). If the implementation uses a different Literal variant for the u32 index (e.g. Literal::Int), the literal-encoding tests will fail on a correct-but-unexpected implementation. This is a minor ambiguity the spec does not fully resolve."
+      }
+    ],
+    "acceptance": "cargo test -p compute --test mirror_matrix: FAILED. 8 passed; 30 failed (expected \u2013 todo!() bodies). cargo test -p compute --release --test mirror_matrix: FAILED. 8 passed; 30 failed (same). cargo fmt -p compute --check: FORMAT OK."
+  },
+  "stdout_tail": "t\": \"compute::kernel::Sym.13\", \"test\": \"sym13_mat3x3_column_2_adds_field_2\"},\n   {\"statement\": \"compute::kernel::Sym.13\", \"test\": \"sym13_mat4x4_column_0_adds_field_0\"},\n   {\"statement\": \"compute::kernel::Sym.13\", \"test\": \"sym13_mat4x4_column_1_adds_field_1\"},\n   {\"statement\": \"compute::kernel::Sym.13\", \"test\": \"sym13_mat4x4_column_2_adds_field_2\"},\n   {\"statement\": \"compute::kernel::Sym.13\", \"test\": \"sym13_mat4x4_column_3_adds_field_3\"},\n   {\"statement\": \"compute::kernel::Sym.13\", \"test\": \"sym13_column_index_matches_n_mat3x3\"},\n   {\"statement\": \"compute::kernel::Sym.13\", \"test\": \"sym13_column_index_matches_n_mat4x4\"},\n   {\"statement\": \"compute::kernel::Sym.14\", \"test\": \"sym14_mat2x2_row_0_adds_intrinsic_row\"},\n   {\"statement\": \"compute::kernel::Sym.14\", \"test\": \"sym14_mat2x2_row_1_adds_intrinsic_row\"},\n   {\"statement\": \"compute::kernel::Sym.14\", \"test\": \"sym14_mat3x3_row_2_adds_intrinsic_row\"},\n   {\"statement\": \"compute::kernel::Sym.14\", \"test\": \"sym14_mat4x4_row_3_adds_intrinsic_row\"},\n   {\"statement\": \"compute::kernel::Sym.14\", \"test\": \"sym14_row_also_adds_literal_for_n\"},\n   {\"statement\": \"compute::kernel::Sym.14\", \"test\": \"sym14_mat2x2_row_0_literal_encodes_0\"},\n   {\"statement\": \"compute::kernel::Sym.14\", \"test\": \"sym14_mat2x2_row_1_literal_encodes_1\"},\n   {\"statement\": \"compute::kernel::Sym.14\", \"test\": \"sym14_mat3x3_row_2_literal_encodes_2\"},\n   {\"statement\": \"compute::kernel::Sym.14\", \"test\": \"sym14_mat4x4_row_3_literal_encodes_3\"},\n   {\"statement\": \"compute::kernel::Sym.14\", \"test\": \"sym14_row_intrinsic_first_input_is_matrix\"},\n   {\"statement\": \"compute::kernel::Sym.14\", \"test\": \"sym14_row_adds_exactly_two_steps\"},\n   {\"statement\": \"compute::kernel::Sym.14\", \"test\": \"sym14_different_n_produce_different_literals\"},\n   {\"statement\": \"compute::kernel::Sym.14\", \"test\": \"sym14_row_intrinsic_has_two_inputs\"},\n   {\"statement\": \"compute::kernel::Sym.15\", \"test\": \"sym15_mat2x2_column_at_dim_panics\"},\n   {\"statement\": \"compute::kernel::Sym.15\", \"test\": \"sym15_mat2x2_column_beyond_dim_panics\"},\n   {\"statement\": \"compute::kernel::Sym.15\", \"test\": \"sym15_mat3x3_column_at_dim_panics\"},\n   {\"statement\": \"compute::kernel::Sym.15\", \"test\": \"sym15_mat4x4_column_at_dim_panics\"},\n   {\"statement\": \"compute::kernel::Sym.15\", \"test\": \"sym15_mat2x2_row_at_dim_panics\"},\n   {\"statement\": \"compute::kernel::Sym.15\", \"test\": \"sym15_mat2x2_row_beyond_dim_panics\"},\n   {\"statement\": \"compute::kernel::Sym.15\", \"test\": \"sym15_mat3x3_row_at_dim_panics\"},\n   {\"statement\": \"compute::kernel::Sym.15\", \"test\": \"sym15_mat4x4_row_at_dim_panics\"},\n   {\"statement\": \"compute::kernel::Sym.15\", \"test\": \"sym15_mat2x2_column_last_valid_does_not_panic\"},\n   {\"statement\": \"compute::kernel::Sym.15\", \"test\": \"sym15_mat3x3_column_last_valid_does_not_panic\"},\n   {\"statement\": \"compute::kernel::Sym.15\", \"test\": \"sym15_mat4x4_column_last_valid_does_not_panic\"},\n   {\"statement\": \"compute::kernel::Sym.15\", \"test\": \"sym15_mat2x2_row_last_valid_does_not_panic\"},\n   {\"statement\": \"compute::kernel::Sym.15\", \"test\": \"sym15_mat3x3_row_last_valid_does_not_panic\"},\n   {\"statement\": \"compute::kernel::Sym.15\", \"test\": \"sym15_mat4x4_row_last_valid_does_not_panic\"}\n ],\n \"untestable\": [],\n \"concerns\": [\n   {\"cause\": \"interface\", \"statements\": [\"compute::kernel::Sym.14\"],\n    \"note\": \"Sym.14 says n is added 'as a literal'. The spec [compute::ir::Intrinsic::Row.1] confirms Row takes 'a u32 literal', and Builder::literal.1 maps u32 (unsigned) to Literal::Uint. Tests therefore assert Literal::Uint(n as u64). If the implementation uses a different Literal variant for the u32 index (e.g. Literal::Int), the literal-encoding tests will fail on a correct-but-unexpected implementation. This is a minor ambiguity the spec does not fully resolve.\"}\n ],\n \"acceptance\": \"cargo test -p compute --test mirror_matrix: FAILED. 8 passed; 30 failed (expected \u2013 todo!() bodies). cargo test -p compute --release --test mirror_matrix: FAILED. 8 passed; 30 failed (same). cargo fmt -p compute --check: FORMAT OK.\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/mirror_matrix.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test mirror_matrix --no-run",
+      "exit": 0,
+      "output": "\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 639 warnings (340 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n  Executable tests/mirror_matrix.rs (target/debug/build/compute/9945c882da8c8fea/out/mirror_matrix-9945c882da8c8fea)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test mirror_matrix --no-run",
+      "exit": 0,
+      "output": "l.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 384 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 154 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/mirror_matrix.rs (target/release/build/compute/1502a245fdd4a224/out/mirror_matrix-1502a245fdd4a224)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

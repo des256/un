@@ -1,5 +1,5 @@
 use {
-    crate::{Float, Mat2x2, Matrix, Scalar, Signed, Vec3},
+    crate::{Float, Mat2x2, Matrix, Quat, Scalar, Signed, Vec3},
     std::ops::{
         Add, AddAssign, Div, DivAssign, Index, IndexMut, Mul, MulAssign, Neg, Rem, RemAssign, Sub,
         SubAssign,
@@ -38,6 +38,14 @@ impl<T: Float> Mat3x3<T> {
     }
 
     pub fn from_axis_angle(axis: Vec3<T>, radians: T) -> Self {
+        todo!()
+    }
+
+    pub fn from_quat(q: Quat<T>) -> Self {
+        todo!()
+    }
+
+    pub fn to_quat(self) -> Quat<T> {
         todo!()
     }
 }

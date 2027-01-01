@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The numeric vocabulary of the library: traits that classify the primitive number types, and small fixed-size vector and matrix types built on them, with the operations that shader languages offer. Everything in this crate is a `Copy` value; nothing allocates.
+The numeric vocabulary of the library: traits that classify the primitive number types, and small fixed-size vector, matrix, complex number and quaternion types built on them, with the operations that shader languages offer. Everything in this crate is a `Copy` value; nothing allocates.
 
 A method that has the name of a method of the Rust primitives behaves as that method does. Where GLSL 4.60 defines the same operation differently, the GLSL form is a separate method with the suffix `_gl`, so that code can be moved between shaders and Rust without changing results.
 
@@ -219,6 +219,8 @@ A method that has the name of a method of the Rust primitives behaves as that me
 - [num::Mat3x3::from_rotation_z.1] `from_rotation_z()` returns, with `c` equal to `radians.cos()` and `s` equal to `radians.sin()`, the matrix with column 0 equal to `(c, s, 0)`, column 1 equal to `(-s, c, 0)` and column 2 equal to `(0, 0, 1)`.
 - [num::Mat3x3::from_axis_angle.1] `from_axis_angle()` returns, with `c` equal to `radians.cos()`, `s` equal to `radians.sin()`, `t` equal to `1 - c` and `(x, y, z)` the components of `axis`, the matrix with column 0 equal to `(t * x * x + c, t * x * y + s * z, t * x * z - s * y)`, column 1 equal to `(t * x * y - s * z, t * y * y + c, t * y * z + s * x)` and column 2 equal to `(t * x * z + s * y, t * y * z - s * x, t * z * z + c)`.
 - [num::Mat3x3::from_axis_angle.2] `from_axis_angle()` uses `axis` as given and does not normalize it.
+- [num::Mat3x3::from_quat.1] `from_quat()` returns `q.to_mat3x3()`.
+- [num::Mat3x3::to_quat.1] `to_quat()` returns `Quat::from_mat3x3(self)`.
 
 ### `Mat4x4`
 
@@ -233,6 +235,7 @@ A method that has the name of a method of the Rust primitives behaves as that me
 - [num::Mat4x4::from_rotation_y.1] `from_rotation_y()` returns `Mat4x4::from_mat3x3(Mat3x3::from_rotation_y(radians))`.
 - [num::Mat4x4::from_rotation_z.1] `from_rotation_z()` returns `Mat4x4::from_mat3x3(Mat3x3::from_rotation_z(radians))`.
 - [num::Mat4x4::from_axis_angle.1] `from_axis_angle()` returns `Mat4x4::from_mat3x3(Mat3x3::from_axis_angle(axis, radians))`.
+- [num::Mat4x4::from_quat.1] `from_quat()` returns `q.to_mat4x4()`.
 - [num::Mat4x4.4] View space is right-handed: x points right, y points up, and the viewer looks along negative z.
 - [num::Mat4x4.5] In clip space after division by `w`, x and y keep the direction they have in view space.
 - [num::Mat4x4.6] In clip space after division by `w`, depth runs from 0 at the near plane to 1 at the far plane.
@@ -245,6 +248,72 @@ A method that has the name of a method of the Rust primitives behaves as that me
 - [num::Mat4x4::orthographic.2] In `orthographic()`, `left`, `right`, `bottom` and `top` are the view space coordinates of the sides of the viewed box.
 - [num::Mat4x4::orthographic.3] In `orthographic()`, `near` and `far` are the positive distances from the viewer to the near and far planes.
 
+### `Complex`
+
+- [num::Complex.1] `Complex<T>` stores `re` followed by `im`, with the layout of a C struct.
+- [num::Complex::ZERO.1] `Complex::ZERO` has `re` equal to 0 and `im` equal to 0.
+- [num::Complex::ONE.1] `Complex::ONE` has `re` equal to 1 and `im` equal to 0.
+- [num::Complex::I.1] `Complex::I` has `re` equal to 0 and `im` equal to 1.
+- [num::Complex.2] `+` and `-` between two `Complex<T>` apply the scalar operator of the same name to the two `re` and to the two `im`.
+- [num::Complex.3] `*` between two `Complex<T>` returns the complex number with `re` equal to `self.re * other.re - self.im * other.im` and `im` equal to `self.re * other.im + self.im * other.re`.
+- [num::Complex.4] `/` between two `Complex<T>` returns, with `d` equal to `other.abs_squared()`, the complex number with `re` equal to `(self.re * other.re + self.im * other.im) / d` and `im` equal to `(self.im * other.re - self.re * other.im) / d`.
+- [num::Complex.5] `*` and `/` between a `Complex<T>` and a `T` apply the scalar operator to `re` and to `im`, with the scalar as the right operand.
+- [num::Complex.6] Each assigning operator leaves the left operand with the value the matching non-assigning operator returns.
+- [num::Complex.7] `-` applied to a single `Complex<T>` negates `re` and `im`.
+- [num::Complex.8] Converting a `T` with `From` returns the complex number with `re` equal to the value and `im` equal to 0.
+- [num::Complex::from_polar.1] `from_polar()` returns the complex number with `re` equal to `abs * arg.cos()` and `im` equal to `abs * arg.sin()`.
+- [num::Complex::to_polar.1] `to_polar()` returns `(self.abs(), self.arg())`.
+- [num::Complex::abs.1] `abs()` returns `self.re.hypot(self.im)`.
+- [num::Complex::abs_squared.1] `abs_squared()` returns `self.re * self.re + self.im * self.im`.
+- [num::Complex::arg.1] `arg()` returns `self.im.atan2(self.re)`.
+- [num::Complex::conj.1] `conj()` returns the complex number with `re` equal to `self.re` and `im` equal to `-self.im`.
+- [num::Complex::recip.1] `recip()` returns, with `d` equal to `self.abs_squared()`, the complex number with `re` equal to `self.re / d` and `im` equal to `-self.im / d`.
+- [num::Complex::exp.1] `exp()` returns `Complex::from_polar(self.re.exp(), self.im)`.
+- [num::Complex::ln.1] `ln()` returns the complex number with `re` equal to `self.abs().ln()` and `im` equal to `self.arg()`.
+- [num::Complex::sqrt.1] `sqrt()` returns `Complex::from_polar(self.abs().sqrt(), self.arg() / 2)`.
+- [num::Complex::powi.1] `powi()` returns `Complex::from_polar(self.abs().powi(n), self.arg() * m)`, where `m` is `n` converted to `T`.
+- [num::Complex::powf.1] `powf()` returns `Complex::from_polar(self.abs().powf(n), self.arg() * n)`.
+- [num::Complex::is_nan.1] `is_nan()` returns whether `re` or `im` is NaN.
+- [num::Complex::is_finite.1] `is_finite()` returns whether `re` and `im` are both finite.
+
+### `Quat`
+
+- [num::Quat.1] `Quat<T>` stores `x` followed by `y` followed by `z` followed by `w`, with the layout of a C struct.
+- [num::Quat::IDENTITY.1] `Quat::IDENTITY` has `x`, `y` and `z` equal to 0 and `w` equal to 1.
+- [num::Quat.2] `+` and `-` between two `Quat<T>` apply the scalar operator of the same name to each pair of fields with the same name.
+- [num::Quat.3] `*` between two `Quat<T>` returns the quaternion with `x` equal to `self.w * other.x + self.x * other.w + self.y * other.z - self.z * other.y`, `y` equal to `self.w * other.y - self.x * other.z + self.y * other.w + self.z * other.x`, `z` equal to `self.w * other.z + self.x * other.y - self.y * other.x + self.z * other.w` and `w` equal to `self.w * other.w - self.x * other.x - self.y * other.y - self.z * other.z`.
+- [num::Quat.4] `*` between a `Quat<T>` and a `Vec3<T>` computes, with `u` the vector `(self.x, self.y, self.z)`, `t = u.cross(other) * 2`, and returns `other + t * self.w + u.cross(t)`.
+- [num::Quat.5] `*` and `/` between a `Quat<T>` and a `T` apply the scalar operator to each field, with the scalar as the right operand.
+- [num::Quat.6] Each assigning operator leaves the left operand with the value the matching non-assigning operator returns.
+- [num::Quat.7] `-` applied to a single `Quat<T>` negates each field.
+- [num::Quat::from_vec4.1] `from_vec4()` returns the quaternion whose fields are equal to the fields of `v` with the same name.
+- [num::Quat::to_vec4.1] `to_vec4()` returns the `Vec4<T>` whose fields are equal to the fields of `self` with the same name.
+- [num::Quat::from_axis_angle.1] `from_axis_angle()` computes `h = radians / 2` and `s = h.sin()`, and returns the quaternion with `x` equal to `axis.x * s`, `y` equal to `axis.y * s`, `z` equal to `axis.z * s` and `w` equal to `h.cos()`.
+- [num::Quat::from_axis_angle.2] `from_axis_angle()` uses `axis` as given and does not normalize it.
+- [num::Quat::to_axis_angle.1] `to_axis_angle()` computes `s = (self.x * self.x + self.y * self.y + self.z * self.z).sqrt()` and returns `(Vec3::X, 0)` when `s` is zero, and otherwise the vector `(self.x / s, self.y / s, self.z / s)` together with the angle `2 * s.atan2(self.w)`.
+- [num::Quat::from_rotation_x.1] `from_rotation_x()` returns `Quat::from_axis_angle(Vec3::X, radians)`.
+- [num::Quat::from_rotation_y.1] `from_rotation_y()` returns `Quat::from_axis_angle(Vec3::Y, radians)`.
+- [num::Quat::from_rotation_z.1] `from_rotation_z()` returns `Quat::from_axis_angle(Vec3::Z, radians)`.
+- [num::Quat::to_mat3x3.1] `to_mat3x3()` returns, with `x`, `y`, `z` and `w` the fields of `self`, the matrix with column 0 equal to `(1 - 2 * (y * y + z * z), 2 * (x * y + w * z), 2 * (x * z - w * y))`, column 1 equal to `(2 * (x * y - w * z), 1 - 2 * (x * x + z * z), 2 * (y * z + w * x))` and column 2 equal to `(2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y))`.
+- [num::Quat::to_mat3x3.2] `to_mat3x3()` uses `self` as given and does not normalize it.
+- [num::Quat::to_mat4x4.1] `to_mat4x4()` returns `Mat4x4::from_mat3x3(self.to_mat3x3())`.
+- [num::Quat::from_mat3x3.1] When, with `t` equal to `m.x.x + m.y.y + m.z.z`, `t` is greater than zero, `from_mat3x3()` computes `s = (t + 1).sqrt() * 2` and returns the quaternion with `x` equal to `(m.y.z - m.z.y) / s`, `y` equal to `(m.z.x - m.x.z) / s`, `z` equal to `(m.x.y - m.y.x) / s` and `w` equal to `s / 4`.
+- [num::Quat::from_mat3x3.2] When, with `t` equal to `m.x.x + m.y.y + m.z.z`, `t` is not greater than zero and `m.x.x` is greater than both `m.y.y` and `m.z.z`, `from_mat3x3()` computes `s = (1 + m.x.x - m.y.y - m.z.z).sqrt() * 2` and returns the quaternion with `x` equal to `s / 4`, `y` equal to `(m.y.x + m.x.y) / s`, `z` equal to `(m.z.x + m.x.z) / s` and `w` equal to `(m.y.z - m.z.y) / s`.
+- [num::Quat::from_mat3x3.3] When, with `t` equal to `m.x.x + m.y.y + m.z.z`, `t` is not greater than zero, `m.x.x` is not greater than both `m.y.y` and `m.z.z`, and `m.y.y` is greater than `m.z.z`, `from_mat3x3()` computes `s = (1 + m.y.y - m.x.x - m.z.z).sqrt() * 2` and returns the quaternion with `x` equal to `(m.y.x + m.x.y) / s`, `y` equal to `s / 4`, `z` equal to `(m.z.y + m.y.z) / s` and `w` equal to `(m.z.x - m.x.z) / s`.
+- [num::Quat::from_mat3x3.4] In every other case, `from_mat3x3()` computes `s = (1 + m.z.z - m.x.x - m.y.y).sqrt() * 2` and returns the quaternion with `x` equal to `(m.z.x + m.x.z) / s`, `y` equal to `(m.z.y + m.y.z) / s`, `z` equal to `s / 4` and `w` equal to `(m.x.y - m.y.x) / s`.
+- [num::Quat::from_mat3x3.5] `from_mat3x3()` does not check that `m` is a rotation.
+- [num::Quat::dot.1] `dot()` returns `self.x * other.x + self.y * other.y + self.z * other.z + self.w * other.w`.
+- [num::Quat::length_squared.1] `length_squared()` returns `self.dot(self)`.
+- [num::Quat::length.1] `length()` returns `self.length_squared().sqrt()`.
+- [num::Quat::normalize.1] `normalize()` returns `self / self.length()`.
+- [num::Quat::conj.1] `conj()` returns the quaternion with `x`, `y` and `z` negated and `w` unchanged.
+- [num::Quat::inverse.1] `inverse()` returns `self.conj() / self.length_squared()`.
+- [num::Quat::lerp.1] `lerp()` returns `self * (1 - t) + other * t`.
+- [num::Quat::lerp.2] `lerp()` does not normalize its result.
+- [num::Quat::slerp.1] `slerp()` computes `d = self.dot(other)`, replaces `d` by `-d` and takes `b = -other` when `d` is less than zero and `b = other` otherwise, computes `a = d.clamp(-1, 1).acos()` and `s = a.sin()`, and returns `self` when `s` is zero and `self * (((1 - t) * a).sin() / s) + b * ((t * a).sin() / s)` otherwise.
+- [num::Quat::is_nan.1] `is_nan()` returns whether any field is NaN.
+- [num::Quat::is_finite.1] `is_finite()` returns whether every field is finite.
+
 ## External Dependencies
 
 none.
@@ -252,3 +321,4 @@ none.
 ## Open Questions
 
 - [num.1], `Scalar`, `Signed`, `Integer`, `Float`: many statements define a method as "the behavior of the primitive's own method" or start with "for a float" or "for an integer"; what must an implementation for a type that is not a primitive satisfy?
+- [num::Complex::powi.1], `Complex::powi`: the statement multiplies the argument by `n` converted to `T`, but no item of `Float` converts an `i32`; should `powi()` be removed, or should a conversion be added?

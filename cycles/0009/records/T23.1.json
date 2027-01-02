@@ -1,0 +1,128 @@
+{
+  "task": "T23",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/macro_element.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute_macros::Element.1",
+        "test": "derive_implements_element_single_field"
+      },
+      {
+        "statement": "compute_macros::Element.1",
+        "test": "derive_implements_element_multi_field"
+      },
+      {
+        "statement": "compute_macros::Element.1",
+        "test": "derive_implements_element_with_vector_field"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "layout_variant_is_struct"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "layout_struct_name_is_struct_name"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "layout_has_one_field_per_struct_field"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "layout_fields_are_in_declaration_order"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "layout_field_layouts_match_field_types"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "layout_field_layout_reflects_vector_type"
+      },
+      {
+        "statement": "compute_macros::Element.3",
+        "test": "first_field_offset_is_zero"
+      },
+      {
+        "statement": "compute_macros::Element.3",
+        "test": "each_field_offset_is_sum_of_preceding_field_sizes"
+      },
+      {
+        "statement": "compute_macros::Element.3",
+        "test": "struct_size_is_sum_of_all_field_sizes"
+      },
+      {
+        "statement": "compute_macros::Element.3",
+        "test": "layout_size_returns_sum_of_field_sizes"
+      },
+      {
+        "statement": "compute_macros::Element.3",
+        "test": "nested_struct_field_offset_uses_full_inner_size"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "write_stores_each_field_at_its_offset"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "read_loads_each_field_from_its_offset"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "write_read_roundtrip"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "nested_struct_write_read_roundtrip"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "write_does_not_touch_bytes_outside_field_regions"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "test",
+        "statements": [
+          "compute_macros::Element.1",
+          "compute_macros::Element.2",
+          "compute_macros::Element.3",
+          "compute_macros::Element.4"
+        ],
+        "note": "All 19 tests already pass because the macro is already implemented (by a prior task) and element.rs is already implemented. The tests are written from the spec only and serve as a correct-implementation gate."
+      }
+    ],
+    "acceptance": "cargo test -p compute --test macro_element: 19 passed\ncargo test -p compute --release --test macro_element: 19 passed\ncargo fmt -p compute --check: no diffs"
+  },
+  "stdout_tail": "All 19 tests pass in both debug and release; format check passes. Let me write the final JSON.\n\n```json\n{\"status\": \"DONE\", \"files\": [\"crates/compute/tests/macro_element.rs\"],\n \"tests\": [\n   {\"statement\": \"compute_macros::Element.1\", \"test\": \"derive_implements_element_single_field\"},\n   {\"statement\": \"compute_macros::Element.1\", \"test\": \"derive_implements_element_multi_field\"},\n   {\"statement\": \"compute_macros::Element.1\", \"test\": \"derive_implements_element_with_vector_field\"},\n   {\"statement\": \"compute_macros::Element.2\", \"test\": \"layout_variant_is_struct\"},\n   {\"statement\": \"compute_macros::Element.2\", \"test\": \"layout_struct_name_is_struct_name\"},\n   {\"statement\": \"compute_macros::Element.2\", \"test\": \"layout_has_one_field_per_struct_field\"},\n   {\"statement\": \"compute_macros::Element.2\", \"test\": \"layout_fields_are_in_declaration_order\"},\n   {\"statement\": \"compute_macros::Element.2\", \"test\": \"layout_field_layouts_match_field_types\"},\n   {\"statement\": \"compute_macros::Element.2\", \"test\": \"layout_field_layout_reflects_vector_type\"},\n   {\"statement\": \"compute_macros::Element.3\", \"test\": \"first_field_offset_is_zero\"},\n   {\"statement\": \"compute_macros::Element.3\", \"test\": \"each_field_offset_is_sum_of_preceding_field_sizes\"},\n   {\"statement\": \"compute_macros::Element.3\", \"test\": \"struct_size_is_sum_of_all_field_sizes\"},\n   {\"statement\": \"compute_macros::Element.3\", \"test\": \"layout_size_returns_sum_of_field_sizes\"},\n   {\"statement\": \"compute_macros::Element.3\", \"test\": \"nested_struct_field_offset_uses_full_inner_size\"},\n   {\"statement\": \"compute_macros::Element.4\", \"test\": \"write_stores_each_field_at_its_offset\"},\n   {\"statement\": \"compute_macros::Element.4\", \"test\": \"read_loads_each_field_from_its_offset\"},\n   {\"statement\": \"compute_macros::Element.4\", \"test\": \"write_read_roundtrip\"},\n   {\"statement\": \"compute_macros::Element.4\", \"test\": \"nested_struct_write_read_roundtrip\"},\n   {\"statement\": \"compute_macros::Element.4\", \"test\": \"write_does_not_touch_bytes_outside_field_regions\"}\n ],\n \"untestable\": [],\n \"concerns\": [\n   {\"cause\": \"test\", \"statements\": [\"compute_macros::Element.1\", \"compute_macros::Element.2\", \"compute_macros::Element.3\", \"compute_macros::Element.4\"], \"note\": \"All 19 tests already pass because the macro is already implemented (by a prior task) and element.rs is already implemented. The tests are written from the spec only and serve as a correct-implementation gate.\"}\n ],\n \"acceptance\": \"cargo test -p compute --test macro_element: 19 passed\\ncargo test -p compute --release --test macro_element: 19 passed\\ncargo fmt -p compute --check: no diffs\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 5 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/macro_element.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test macro_element --no-run",
+      "exit": 0,
+      "output": "\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 540 warnings (313 duplicates) (run `cargo fix --lib -p compute` to apply 103 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n  Executable tests/macro_element.rs (target/debug/build/compute/65dbac045d7ec810/out/macro_element-65dbac045d7ec810)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test macro_element --no-run",
+      "exit": 0,
+      "output": "l.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 312 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 103 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/macro_element.rs (target/release/build/compute/ef551186b4ce302c/out/macro_element-ef551186b4ce302c)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

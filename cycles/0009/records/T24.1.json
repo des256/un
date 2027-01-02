@@ -1,0 +1,81 @@
+{
+  "task": "T24",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/macro_region.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute_macros::region.1",
+        "test": "macro_region_creates_region_named_after_function"
+      },
+      {
+        "statement": "compute_macros::region.1",
+        "test": "macro_region_called_on_graph_of_first_parameter"
+      },
+      {
+        "statement": "compute_macros::region.1",
+        "test": "macro_region_body_runs_inside_the_region"
+      },
+      {
+        "statement": "compute_macros::region.1",
+        "test": "macro_region_body_return_value_is_propagated"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "no_licence_arg_gives_exact"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "exact_arg_gives_exact"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "reorderable_arg_gives_reorderable"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "quant_arg_gives_quant_with_calibration_string"
+      },
+      {
+        "statement": "compute_macros::region.3",
+        "test": "extra_parameters_are_passed_through_unchanged"
+      },
+      {
+        "statement": "compute_macros::region.3",
+        "test": "by_value_handle_signature_is_callable"
+      }
+    ],
+    "untestable": [],
+    "concerns": [],
+    "acceptance": "cargo test -p compute --test macro_region: FAILED. 0 passed; 10 failed (all todo!() panics at graph.rs:23)\ncargo test -p compute --release --test macro_region: FAILED. 0 passed; 10 failed (same)\ncargo fmt -p compute --check: FORMAT OK"
+  },
+  "stdout_tail": "All 10 tests compile in both profiles, fail with `todo!()` panics (expected), and format check passes.\n\n```json\n{\"status\": \"DONE\", \"files\": [\"crates/compute/tests/macro_region.rs\"],\n \"tests\": [\n   {\"statement\": \"compute_macros::region.1\", \"test\": \"macro_region_creates_region_named_after_function\"},\n   {\"statement\": \"compute_macros::region.1\", \"test\": \"macro_region_called_on_graph_of_first_parameter\"},\n   {\"statement\": \"compute_macros::region.1\", \"test\": \"macro_region_body_runs_inside_the_region\"},\n   {\"statement\": \"compute_macros::region.1\", \"test\": \"macro_region_body_return_value_is_propagated\"},\n   {\"statement\": \"compute_macros::region.2\", \"test\": \"no_licence_arg_gives_exact\"},\n   {\"statement\": \"compute_macros::region.2\", \"test\": \"exact_arg_gives_exact\"},\n   {\"statement\": \"compute_macros::region.2\", \"test\": \"reorderable_arg_gives_reorderable\"},\n   {\"statement\": \"compute_macros::region.2\", \"test\": \"quant_arg_gives_quant_with_calibration_string\"},\n   {\"statement\": \"compute_macros::region.3\", \"test\": \"extra_parameters_are_passed_through_unchanged\"},\n   {\"statement\": \"compute_macros::region.3\", \"test\": \"by_value_handle_signature_is_callable\"}\n ],\n \"untestable\": [],\n \"concerns\": [],\n \"acceptance\": \"cargo test -p compute --test macro_region: FAILED. 0 passed; 10 failed (all todo!() panics at graph.rs:23)\\ncargo test -p compute --release --test macro_region: FAILED. 0 passed; 10 failed (same)\\ncargo fmt -p compute --check: FORMAT OK\"}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 5 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/macro_region.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test macro_region --no-run",
+      "exit": 0,
+      "output": "15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 540 warnings (313 duplicates) (run `cargo fix --lib -p compute` to apply 103 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n  Executable tests/macro_region.rs (target/debug/build/compute/4e065f0edc1dba09/out/macro_region-4e065f0edc1dba09)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test macro_region --no-run",
+      "exit": 0,
+      "output": "val.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 312 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 103 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/macro_region.rs (target/release/build/compute/e6bf72c7e531c436/out/macro_region-e6bf72c7e531c436)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

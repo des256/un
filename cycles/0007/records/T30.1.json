@@ -1,0 +1,10 @@
+{
+  "task": "T30",
+  "kind": "impl",
+  "attempt": 1,
+  "verdict": "no-report",
+  "worker_exit": 0,
+  "report": null,
+  "stdout_tail": "All 3 acceptance commands pass:\n- `cargo test -p compute --test kernel` \u2014 40/40\n- `cargo test -p compute --release --test kernel` \u2014 40/40  \n- `cargo fmt -p compute --check` \u2014 clean\n\n**What was implemented:**\n\n`record.rs` \u2014 `Recorder` with a CAPTURE_OFFSET=0x1000_0000 scheme: during recording, regular params get ValueIds 0..n_regular, step outputs get n_regular+k, and captures get provisional ValueIds at CAPTURE_OFFSET+j. At `close()` time, all ValueIds in step inputs and results are remapped so captures slot into n_regular..n_regular+n_caps and step outputs shift up accordingly. `resolve()` walks the scope stack upward, adding captures to each intermediate scope as needed.\n\n`kernel.rs` \u2014 `Builder` wrapping `RefCell<Recorder>` for interior mutability. Key design points:\n- `branch()` records both closures, computes the union of their captured outer-scope places, remaps both inner functions to the unified ordering, then emits `Op::If` with condition + unified captures as inputs.\n- `repeat()` opens an inner scope with 2 regular params (iter: u32, carried: T), calls the body closure, adds a `Literal(Bool(true))` step as the loop-continue flag, closes with `[true, body_result]` as results, then emits `Op::Loop` with count + initial + captures as inputs.\n- `Operand::sym` for `Sym<T>` does a pointer equality check against the target builder, which is the runtime guard for the \"different builders\" panic.\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 5 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n"
+}

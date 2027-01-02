@@ -347,7 +347,7 @@ pub(crate) fn eval_step(
         }
 
         Op::If => {
-            let cond = bool::read(value_element_bytes(inputs[0]));
+            let cond = bool::read(value_scalar_bytes(inputs[0]));
             let func = if cond {
                 &step.functions[0]
             } else {
@@ -365,7 +365,7 @@ pub(crate) fn eval_step(
         }
 
         Op::Loop => {
-            let count = u32::read(value_element_bytes(inputs[0]));
+            let count = u32::read(value_scalar_bytes(inputs[0]));
             let func = &step.functions[0];
             let n_outputs = step.outputs.len();
 
@@ -376,11 +376,24 @@ pub(crate) fn eval_step(
 
             let wanted: Vec<ValueId> = func.results.clone();
 
+            // The inner function's first parameter is the iteration number (u32).
+            // In element context it's Type::Element; in tensor context it's Type::Tensor
+            // with an empty shape. Produce the matching Value variant.
+            let iter_is_tensor = matches!(func.params.first(), Some(Type::Tensor(_, _)));
+
             for iter_num in 0..count {
                 let mut args: Vec<Option<Value>> = Vec::new();
                 let mut iter_bytes = vec![0u8; 4];
                 iter_num.write(&mut iter_bytes);
-                args.push(Some(Value::Element(iter_bytes)));
+                let iter_val = if iter_is_tensor {
+                    Value::Tensor {
+                        data: iter_bytes,
+                        shape: vec![],
+                    }
+                } else {
+                    Value::Element(iter_bytes)
+                };
+                args.push(Some(iter_val));
                 for v in &carried {
                     args.push(Some(v.clone()));
                 }
@@ -392,7 +405,8 @@ pub(crate) fn eval_step(
 
                 let continue_flag = match &results[0] {
                     Value::Element(b) => bool::read(b),
-                    _ => panic!("Loop first result must be bool Element"),
+                    Value::Tensor { data, shape } if shape.is_empty() => bool::read(data),
+                    _ => panic!("Loop first result must be bool"),
                 };
 
                 carried = results[1..].to_vec();
@@ -447,6 +461,15 @@ fn value_element_bytes(value: &Value) -> &[u8] {
     match value {
         Value::Element(b) => b,
         Value::Tensor { .. } => panic!("expected Element value, got Tensor"),
+    }
+}
+
+/// Extract bytes from an Element or a rank-0 Tensor (both represent one scalar).
+fn value_scalar_bytes(value: &Value) -> &[u8] {
+    match value {
+        Value::Element(b) => b,
+        Value::Tensor { data, shape } if shape.is_empty() => data,
+        Value::Tensor { .. } => panic!("expected scalar value, got higher-rank Tensor"),
     }
 }
 

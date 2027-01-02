@@ -12,11 +12,552 @@ use {
     std::ops::{Add, BitAnd, BitOr, BitXor, Div, Mul, Neg, Not, Rem, Shl, Shr, Sub},
 };
 
+use crate::{
+    Element, Layout,
+    ir::{BinaryOp, Intrinsic, Literal, Op, UnaryOp},
+};
+
+// ─── helper: map method/constructor name → Intrinsic ─────────────────────────
+
+macro_rules! intr {
+    (abs) => {
+        Intrinsic::Abs
+    };
+    (abs_squared) => {
+        Intrinsic::AbsSquared
+    };
+    (acos) => {
+        Intrinsic::Acos
+    };
+    (acosh) => {
+        Intrinsic::Acosh
+    };
+    (angle_between) => {
+        Intrinsic::AngleBetween
+    };
+    (arg) => {
+        Intrinsic::Arg
+    };
+    (asin) => {
+        Intrinsic::Asin
+    };
+    (asinh) => {
+        Intrinsic::Asinh
+    };
+    (atan) => {
+        Intrinsic::Atan
+    };
+    (atan2) => {
+        Intrinsic::Atan2
+    };
+    (atanh) => {
+        Intrinsic::Atanh
+    };
+    (cbrt) => {
+        Intrinsic::Cbrt
+    };
+    (ceil) => {
+        Intrinsic::Ceil
+    };
+    (clamp) => {
+        Intrinsic::Clamp
+    };
+    (clamp_gl) => {
+        Intrinsic::ClampGl
+    };
+    (conj) => {
+        Intrinsic::Conj
+    };
+    (copysign) => {
+        Intrinsic::Copysign
+    };
+    (cos) => {
+        Intrinsic::Cos
+    };
+    (cosh) => {
+        Intrinsic::Cosh
+    };
+    (count_ones) => {
+        Intrinsic::CountOnes
+    };
+    (cross) => {
+        Intrinsic::Cross
+    };
+    (determinant) => {
+        Intrinsic::Determinant
+    };
+    (diagonal) => {
+        Intrinsic::Diagonal
+    };
+    (distance) => {
+        Intrinsic::Distance
+    };
+    (distance_squared) => {
+        Intrinsic::DistanceSquared
+    };
+    (div_euclid) => {
+        Intrinsic::DivEuclid
+    };
+    (dot) => {
+        Intrinsic::Dot
+    };
+    (element_product) => {
+        Intrinsic::ElementProduct
+    };
+    (element_sum) => {
+        Intrinsic::ElementSum
+    };
+    (eq_mask) => {
+        Intrinsic::EqMask
+    };
+    (exp) => {
+        Intrinsic::Exp
+    };
+    (exp2) => {
+        Intrinsic::Exp2
+    };
+    (exp_m1) => {
+        Intrinsic::ExpM1
+    };
+    (extend) => {
+        Intrinsic::Extend
+    };
+    (extract_bits) => {
+        Intrinsic::ExtractBits
+    };
+    (face_forward) => {
+        Intrinsic::FaceForward
+    };
+    (floor) => {
+        Intrinsic::Floor
+    };
+    (fract) => {
+        Intrinsic::Fract
+    };
+    (fract_gl) => {
+        Intrinsic::FractGl
+    };
+    (from_angle) => {
+        Intrinsic::FromAngle
+    };
+    (from_axis_angle) => {
+        Intrinsic::FromAxisAngle
+    };
+    (from_bits) => {
+        Intrinsic::FromBits
+    };
+    (from_diagonal) => {
+        Intrinsic::FromDiagonal
+    };
+    (from_mat2x2) => {
+        Intrinsic::FromMat2x2
+    };
+    (from_mat3x3) => {
+        Intrinsic::FromMat3x3
+    };
+    (from_polar) => {
+        Intrinsic::FromPolar
+    };
+    (from_quat) => {
+        Intrinsic::FromQuat
+    };
+    (from_rotation_x) => {
+        Intrinsic::FromRotationX
+    };
+    (from_rotation_y) => {
+        Intrinsic::FromRotationY
+    };
+    (from_rotation_z) => {
+        Intrinsic::FromRotationZ
+    };
+    (from_scale) => {
+        Intrinsic::FromScale
+    };
+    (from_translation) => {
+        Intrinsic::FromTranslation
+    };
+    (from_vec4) => {
+        Intrinsic::FromVec4
+    };
+    (ge_mask) => {
+        Intrinsic::GeMask
+    };
+    (gt_mask) => {
+        Intrinsic::GtMask
+    };
+    (hypot) => {
+        Intrinsic::Hypot
+    };
+    (ilog2) => {
+        Intrinsic::Ilog2
+    };
+    (insert_bits) => {
+        Intrinsic::InsertBits
+    };
+    (inverse) => {
+        Intrinsic::Inverse
+    };
+    (inverse_sqrt) => {
+        Intrinsic::InverseSqrt
+    };
+    (is_finite) => {
+        Intrinsic::IsFinite
+    };
+    (is_infinite) => {
+        Intrinsic::IsInfinite
+    };
+    (is_nan) => {
+        Intrinsic::IsNan
+    };
+    (is_negative) => {
+        Intrinsic::IsNegative
+    };
+    (isqrt) => {
+        Intrinsic::Isqrt
+    };
+    (le_mask) => {
+        Intrinsic::LeMask
+    };
+    (leading_zeros) => {
+        Intrinsic::LeadingZeros
+    };
+    (length) => {
+        Intrinsic::Length
+    };
+    (length_squared) => {
+        Intrinsic::LengthSquared
+    };
+    (lerp) => {
+        Intrinsic::Lerp
+    };
+    (ln) => {
+        Intrinsic::Ln
+    };
+    (ln_1p) => {
+        Intrinsic::Ln1p
+    };
+    (log10) => {
+        Intrinsic::Log10
+    };
+    (log2) => {
+        Intrinsic::Log2
+    };
+    (look_at) => {
+        Intrinsic::LookAt
+    };
+    (lt_mask) => {
+        Intrinsic::LtMask
+    };
+    (max) => {
+        Intrinsic::Max
+    };
+    (max_element) => {
+        Intrinsic::MaxElement
+    };
+    (min) => {
+        Intrinsic::Min
+    };
+    (min_element) => {
+        Intrinsic::MinElement
+    };
+    (mix) => {
+        Intrinsic::Mix
+    };
+    (modulo) => {
+        Intrinsic::Modulo
+    };
+    (mul_add) => {
+        Intrinsic::MulAdd
+    };
+    (mul_elements) => {
+        Intrinsic::MulElements
+    };
+    (ne_mask) => {
+        Intrinsic::NeMask
+    };
+    (normalize) => {
+        Intrinsic::Normalize
+    };
+    (orthographic) => {
+        Intrinsic::Orthographic
+    };
+    (outer) => {
+        Intrinsic::Outer
+    };
+    (overflowing_add) => {
+        Intrinsic::OverflowingAdd
+    };
+    (overflowing_mul) => {
+        Intrinsic::OverflowingMul
+    };
+    (overflowing_sub) => {
+        Intrinsic::OverflowingSub
+    };
+    (perspective) => {
+        Intrinsic::Perspective
+    };
+    (pow) => {
+        Intrinsic::Pow
+    };
+    (powf) => {
+        Intrinsic::Powf
+    };
+    (powi) => {
+        Intrinsic::Powi
+    };
+    (project_onto) => {
+        Intrinsic::ProjectOnto
+    };
+    (recip) => {
+        Intrinsic::Recip
+    };
+    (reflect) => {
+        Intrinsic::Reflect
+    };
+    (refract) => {
+        Intrinsic::Refract
+    };
+    (reject_from) => {
+        Intrinsic::RejectFrom
+    };
+    (rem_euclid) => {
+        Intrinsic::RemEuclid
+    };
+    (reverse_bits) => {
+        Intrinsic::ReverseBits
+    };
+    (rotate_left) => {
+        Intrinsic::RotateLeft
+    };
+    (rotate_right) => {
+        Intrinsic::RotateRight
+    };
+    (round) => {
+        Intrinsic::Round
+    };
+    (round_even) => {
+        Intrinsic::RoundEven
+    };
+    (saturate) => {
+        Intrinsic::Saturate
+    };
+    (saturating_add) => {
+        Intrinsic::SaturatingAdd
+    };
+    (saturating_mul) => {
+        Intrinsic::SaturatingMul
+    };
+    (saturating_sub) => {
+        Intrinsic::SaturatingSub
+    };
+    (select) => {
+        Intrinsic::Select
+    };
+    (sign) => {
+        Intrinsic::Sign
+    };
+    (sin) => {
+        Intrinsic::Sin
+    };
+    (sin_cos) => {
+        Intrinsic::SinCos
+    };
+    (sinh) => {
+        Intrinsic::Sinh
+    };
+    (slerp) => {
+        Intrinsic::Slerp
+    };
+    (smoothstep) => {
+        Intrinsic::Smoothstep
+    };
+    (splat) => {
+        Intrinsic::Splat
+    };
+    (sqrt) => {
+        Intrinsic::Sqrt
+    };
+    (step) => {
+        Intrinsic::Step
+    };
+    (swap_bytes) => {
+        Intrinsic::SwapBytes
+    };
+    (tan) => {
+        Intrinsic::Tan
+    };
+    (tanh) => {
+        Intrinsic::Tanh
+    };
+    (to_axis_angle) => {
+        Intrinsic::ToAxisAngle
+    };
+    (to_bits) => {
+        Intrinsic::ToBits
+    };
+    (to_degrees) => {
+        Intrinsic::ToDegrees
+    };
+    (to_mat2x2) => {
+        Intrinsic::ToMat2x2
+    };
+    (to_mat3x3) => {
+        Intrinsic::ToMat3x3
+    };
+    (to_mat4x4) => {
+        Intrinsic::ToMat4x4
+    };
+    (to_polar) => {
+        Intrinsic::ToPolar
+    };
+    (to_quat) => {
+        Intrinsic::ToQuat
+    };
+    (to_radians) => {
+        Intrinsic::ToRadians
+    };
+    (to_vec4) => {
+        Intrinsic::ToVec4
+    };
+    (trace) => {
+        Intrinsic::Trace
+    };
+    (trailing_zeros) => {
+        Intrinsic::TrailingZeros
+    };
+    (transpose) => {
+        Intrinsic::Transpose
+    };
+    (truncate) => {
+        Intrinsic::Truncate
+    };
+    (trunc) => {
+        Intrinsic::Trunc
+    };
+    (try_normalize) => {
+        Intrinsic::TryNormalize
+    };
+    (checked_add) => {
+        Intrinsic::CheckedAdd
+    };
+    (checked_sub) => {
+        Intrinsic::CheckedSub
+    };
+    (checked_mul) => {
+        Intrinsic::CheckedMul
+    };
+    (checked_div) => {
+        Intrinsic::CheckedDiv
+    };
+    (checked_rem) => {
+        Intrinsic::CheckedRem
+    };
+    (wrapping_add) => {
+        Intrinsic::WrappingAdd
+    };
+    (wrapping_mul) => {
+        Intrinsic::WrappingMul
+    };
+    (wrapping_sub) => {
+        Intrinsic::WrappingSub
+    };
+}
+
+// ─── helper: map arithmetic/bit trait name → BinaryOp ────────────────────────
+
+macro_rules! binary_trait_op {
+    (Add) => {
+        BinaryOp::Add
+    };
+    (Sub) => {
+        BinaryOp::Sub
+    };
+    (Mul) => {
+        BinaryOp::Mul
+    };
+    (Div) => {
+        BinaryOp::Div
+    };
+    (Rem) => {
+        BinaryOp::Rem
+    };
+    (BitAnd) => {
+        BinaryOp::BitAnd
+    };
+    (BitOr) => {
+        BinaryOp::BitOr
+    };
+    (BitXor) => {
+        BinaryOp::BitXor
+    };
+}
+
+// ─── helper: map comparison/bool method name → Op ────────────────────────────
+
+macro_rules! method_op {
+    (equals) => {
+        Op::Binary(BinaryOp::Eq)
+    };
+    (differs) => {
+        Op::Binary(BinaryOp::Ne)
+    };
+    (less) => {
+        Op::Binary(BinaryOp::Lt)
+    };
+    (less_or_equal) => {
+        Op::Binary(BinaryOp::Le)
+    };
+    (greater) => {
+        Op::Binary(BinaryOp::Gt)
+    };
+    (greater_or_equal) => {
+        Op::Binary(BinaryOp::Ge)
+    };
+    (and) => {
+        Op::Binary(BinaryOp::And)
+    };
+    (or) => {
+        Op::Binary(BinaryOp::Or)
+    };
+    ($name:ident) => {
+        Op::Intrinsic(intr!($name))
+    };
+}
+
+// ─── helper: map field name → index ──────────────────────────────────────────
+
+macro_rules! field_index {
+    (x) => {
+        0
+    };
+    (y) => {
+        1
+    };
+    (z) => {
+        2
+    };
+    (w) => {
+        3
+    };
+    (re) => {
+        0
+    };
+    (im) => {
+        1
+    };
+}
+
+// ─── main macros ──────────────────────────────────────────────────────────────
+
 // `name(argument: Type, ...) -> Type;` is a method that takes `self` and the arguments,
 // each as a symbolic value or as a host value, and returns a symbolic value.
 macro_rules! methods {
     ($($name:ident($($arg:ident: $at:ty),*) -> $ret:ty;)*) => {$(
-        pub fn $name(self $(, $arg: impl Operand<'k, $at>)*) -> Sym<'k, $ret> { todo!() }
+        pub fn $name(self $(, $arg: impl Operand<'k, $at>)*) -> Sym<'k, $ret> {
+            let builder = self.builder();
+            $(let $arg = $arg.sym(builder);)*
+            builder.step(method_op!($name), &[self.place(), $($arg.place()),*])
+        }
     )*};
 }
 
@@ -24,7 +565,9 @@ macro_rules! methods {
 macro_rules! pairs {
     ($($name:ident($($arg:ident: $at:ty),*) -> ($a:ty, $b:ty);)*) => {$(
         pub fn $name(self $(, $arg: impl Operand<'k, $at>)*) -> (Sym<'k, $a>, Sym<'k, $b>) {
-            todo!()
+            let builder = self.builder();
+            $(let $arg = $arg.sym(builder);)*
+            builder.step_pair(Op::Intrinsic(intr!($name)), &[self.place(), $($arg.place()),*])
         }
     )*};
 }
@@ -32,7 +575,15 @@ macro_rules! pairs {
 // As `methods!`, for a method of `num` that returns an `Option`.
 macro_rules! checks {
     ($($name:ident($($arg:ident: $at:ty),*) -> $ret:ty;)*) => {$(
-        pub fn $name(self $(, $arg: impl Operand<'k, $at>)*) -> SymOption<'k, $ret> { todo!() }
+        pub fn $name(self $(, $arg: impl Operand<'k, $at>)*) -> SymOption<'k, $ret> {
+            let builder = self.builder();
+            $(let $arg = $arg.sym(builder);)*
+            let (some, value) = builder.step_pair(
+                Op::Intrinsic(intr!($name)),
+                &[self.place(), $($arg.place()),*],
+            );
+            SymOption::new(some, value)
+        }
     )*};
 }
 
@@ -40,14 +591,20 @@ macro_rules! checks {
 // Its first argument is a symbolic value; the others are symbolic or host values.
 macro_rules! constructors {
     ($($name:ident($first:ident: $ft:ty $(, $arg:ident: $at:ty)*);)*) => {$(
-        pub fn $name($first: Sym<'k, $ft> $(, $arg: impl Operand<'k, $at>)*) -> Self { todo!() }
+        pub fn $name($first: Sym<'k, $ft> $(, $arg: impl Operand<'k, $at>)*) -> Self {
+            let builder = $first.builder();
+            $(let $arg = $arg.sym(builder);)*
+            builder.step(Op::Intrinsic(intr!($name)), &[$first.place(), $($arg.place()),*])
+        }
     )*};
 }
 
 // `name => Type;` is a method that returns the field, component or column of that name.
 macro_rules! fields {
     ($($name:ident => $ret:ty;)*) => {$(
-        pub fn $name(self) -> Sym<'k, $ret> { todo!() }
+        pub fn $name(self) -> Sym<'k, $ret> {
+            self.field::<$ret>(field_index!($name))
+        }
     )*};
 }
 
@@ -58,13 +615,21 @@ macro_rules! operators {
         impl<'k, T: $bound + ScalarElement> $op<Sym<'k, $rhs>> for Sym<'k, $lhs> {
             type Output = Sym<'k, $out>;
 
-            fn $f(self, other: Sym<'k, $rhs>) -> Sym<'k, $out> { todo!() }
+            fn $f(self, other: Sym<'k, $rhs>) -> Sym<'k, $out> {
+                let builder = self.builder();
+                let other = other.sym(builder);
+                builder.step(Op::Binary(binary_trait_op!($op)), &[self.place(), other.place()])
+            }
         }
 
         impl<'k, T: $bound + ScalarElement> $op<$rhs> for Sym<'k, $lhs> {
             type Output = Sym<'k, $out>;
 
-            fn $f(self, other: $rhs) -> Sym<'k, $out> { todo!() }
+            fn $f(self, other: $rhs) -> Sym<'k, $out> {
+                let builder = self.builder();
+                let other = other.sym(builder);
+                builder.step(Op::Binary(binary_trait_op!($op)), &[self.place(), other.place()])
+            }
         }
     )*};
 }
@@ -74,7 +639,9 @@ macro_rules! negation {
         impl<'k, T: $bound + ScalarElement> Neg for Sym<'k, $t> {
             type Output = Self;
 
-            fn neg(self) -> Self { todo!() }
+            fn neg(self) -> Self {
+                self.builder().step(Op::Unary(UnaryOp::Neg), &[self.place()])
+            }
         }
     )*};
 }
@@ -237,7 +804,11 @@ macro_rules! bit_operators {
         impl<'k, T: Bits, R: Operand<'k, T>> $op<R> for Sym<'k, T> {
             type Output = Self;
 
-            fn $f(self, other: R) -> Self { todo!() }
+            fn $f(self, other: R) -> Self {
+                let builder = self.builder();
+                let other = other.sym(builder);
+                builder.step(Op::Binary(binary_trait_op!($op)), &[self.place(), other.place()])
+            }
         }
     )*};
 }
@@ -248,7 +819,8 @@ impl<T: Bits> Not for Sym<'_, T> {
     type Output = Self;
 
     fn not(self) -> Self {
-        todo!()
+        self.builder()
+            .step(Op::Unary(UnaryOp::Not), &[self.place()])
     }
 }
 
@@ -256,7 +828,9 @@ impl<'k, T: Integer + ScalarElement, R: Operand<'k, u32>> Shl<R> for Sym<'k, T> 
     type Output = Self;
 
     fn shl(self, other: R) -> Self {
-        todo!()
+        let builder = self.builder();
+        let other = other.sym(builder);
+        builder.step(Op::Binary(BinaryOp::Shl), &[self.place(), other.place()])
     }
 }
 
@@ -264,7 +838,9 @@ impl<'k, T: Integer + ScalarElement, R: Operand<'k, u32>> Shr<R> for Sym<'k, T> 
     type Output = Self;
 
     fn shr(self, other: R) -> Self {
-        todo!()
+        let builder = self.builder();
+        let other = other.sym(builder);
+        builder.step(Op::Binary(BinaryOp::Shr), &[self.place(), other.place()])
     }
 }
 
@@ -277,7 +853,11 @@ macro_rules! host_left {
         impl<'k> $op<Sym<'k, $t>> for $t {
             type Output = Sym<'k, $t>;
 
-            fn $f(self, other: Sym<'k, $t>) -> Sym<'k, $t> { todo!() }
+            fn $f(self, other: Sym<'k, $t>) -> Sym<'k, $t> {
+                let builder = other.builder();
+                let lhs = self.sym(builder);
+                builder.step(Op::Binary(binary_trait_op!($op)), &[lhs.place(), other.place()])
+            }
         }
     )*};
 }
@@ -456,11 +1036,24 @@ macro_rules! matrix {
             }
 
             pub fn column(self, n: usize) -> Sym<'k, $v<T>> {
-                todo!()
+                let dim = match <$m<T> as Element>::LAYOUT {
+                    Layout::Matrix(_, d) => d,
+                    _ => unreachable!(),
+                };
+                assert!(n < dim, "column index {n} out of bounds for dimension {dim}");
+                self.builder().step(Op::Field(n), &[self.place()])
             }
 
             pub fn row(self, n: usize) -> Sym<'k, $v<T>> {
-                todo!()
+                let dim = match <$m<T> as Element>::LAYOUT {
+                    Layout::Matrix(_, d) => d,
+                    _ => unreachable!(),
+                };
+                assert!(n < dim, "row index {n} out of bounds for dimension {dim}");
+                let builder = self.builder();
+                let lit: Sym<'k, u32> =
+                    builder.step(Op::Literal(Literal::Uint(n as u64)), &[]);
+                builder.step(Op::Intrinsic(Intrinsic::Row), &[self.place(), lit.place()])
             }
         }
 

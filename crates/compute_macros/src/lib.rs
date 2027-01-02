@@ -239,9 +239,7 @@ fn parse_struct_fields(stream: TokenStream) -> Result<Vec<(String, TokenStream)>
 fn gen_element_impl(struct_name: &str, fields: &[(String, TokenStream)]) -> TokenStream {
     let n = fields.len();
 
-    // Helpers: const fns for layout size (mirrors Layout::size and ScalarKind::size).
-    // These are const fn because Layout::size is not const fn, but we need const context
-    // for static initializers (Field offsets, struct size).
+    // Const fn helpers for layout size used in const contexts.
     let helpers: TokenStream = r#"
         const fn __scalar_kind_size(k: &::compute::ScalarKind) -> usize {
             match k {
@@ -359,28 +357,22 @@ fn gen_element_impl(struct_name: &str, fields: &[(String, TokenStream)]) -> Toke
             let init: TokenStream = "let mut __offset = 0usize;".parse().unwrap();
             write_body.extend(init);
 
-            for (fname, ftype) in fields.iter() {
-                // { let __size = <FType as ::compute::Element>::LAYOUT.size();
-                //   <FType as ::compute::Element>::write(self.fname,
-                //       &mut bytes[__offset..__offset + __size]);
-                //   __offset += __size; }
-                let head: TokenStream = "{ let __size = <".parse().unwrap();
-                let mid1: TokenStream =
-                    " as ::compute::Element>::LAYOUT.size(); <".parse().unwrap();
-                let mid2: TokenStream = format!(
+            for (i, (fname, ftype)) in fields.iter().enumerate() {
+                // <FType as ::compute::Element>::write(self.fname, &mut bytes[__offset..__offset+__L{i}.size()]);
+                // __offset += __L{i}.size();
+                // Built by splitting around ftype to avoid embedding it in a parsed string.
+                let p1: TokenStream = "<".parse().unwrap();
+                let p2: TokenStream = format!(
                     " as ::compute::Element>::write(self.{fname}, \
-                     &mut bytes[__offset..__offset + __size]); \
-                     __offset += __size; }}"
+                     &mut bytes[__offset .. __offset + __L{i}.size()]);"
                 )
                 .parse()
                 .unwrap();
-
-                let mut stmt = head;
-                stmt.extend(ftype.clone());
-                stmt.extend(mid1);
-                stmt.extend(ftype.clone());
-                stmt.extend(mid2);
-                write_body.extend(stmt);
+                let p3: TokenStream = format!("__offset += __L{i}.size();").parse().unwrap();
+                write_body.extend(p1);
+                write_body.extend(ftype.clone());
+                write_body.extend(p2);
+                write_body.extend(p3);
             }
 
             let fin: TokenStream = "let _ = __offset;".parse().unwrap();
@@ -398,40 +390,39 @@ fn gen_element_impl(struct_name: &str, fields: &[(String, TokenStream)]) -> Toke
             let init: TokenStream = "let mut __offset = 0usize;".parse().unwrap();
             read_body.extend(init);
 
-            for (fname, ftype) in fields.iter() {
-                // let fname = { let __size = <FType as ...>::LAYOUT.size();
-                //   let __v = <FType as ...>::read(&bytes[__offset..__offset + __size]);
-                //   __offset += __size; __v };
-                let head: TokenStream = format!("let {fname} = {{ let __size = <").parse().unwrap();
-                let mid1: TokenStream = " as ::compute::Element>::LAYOUT.size(); let __v = <"
-                    .parse()
-                    .unwrap();
-                let mid2: TokenStream = " as ::compute::Element>::read(\
-                     &bytes[__offset..__offset + __size]); \
-                     __offset += __size; __v };"
-                    .parse()
-                    .unwrap();
-
-                let mut stmt = head;
-                stmt.extend(ftype.clone());
-                stmt.extend(mid1);
-                stmt.extend(ftype.clone());
-                stmt.extend(mid2);
-                read_body.extend(stmt);
+            for (i, (fname, ftype)) in fields.iter().enumerate() {
+                // let fname = <FType as ::compute::Element>::read(&bytes[__offset..__offset+__L{i}.size()]);
+                // __offset += __L{i}.size();
+                let p1: TokenStream = format!("let {fname} = <").parse().unwrap();
+                let p2: TokenStream = format!(
+                    " as ::compute::Element>::read(\
+                     &bytes[__offset .. __offset + __L{i}.size()]);"
+                )
+                .parse()
+                .unwrap();
+                let p3: TokenStream = format!("__offset += __L{i}.size();").parse().unwrap();
+                read_body.extend(p1);
+                read_body.extend(ftype.clone());
+                read_body.extend(p2);
+                read_body.extend(p3);
             }
 
             let fin: TokenStream = "let _ = __offset;".parse().unwrap();
             read_body.extend(fin);
 
             // Self { field0, field1, ... }
-            let self_head: TokenStream = "Self {".parse().unwrap();
+            // Build brace group programmatically to avoid parsing "Self {" with unbalanced brace.
+            let self_head: TokenStream = "Self".parse().unwrap();
             read_body.extend(self_head);
+            let mut self_fields = TokenStream::new();
             for (fname, _) in fields.iter() {
                 let fi: TokenStream = format!("{fname},").parse().unwrap();
-                read_body.extend(fi);
+                self_fields.extend(fi);
             }
-            let self_close: TokenStream = "}".parse().unwrap();
-            read_body.extend(self_close);
+            read_body.extend(std::iter::once(TokenTree::Group(Group::new(
+                Delimiter::Brace,
+                self_fields,
+            ))));
 
             let rbg = TokenTree::Group(Group::new(Delimiter::Brace, read_body));
             impl_inner.extend(std::iter::once(rbg));
@@ -500,20 +491,29 @@ fn region_impl(attr: TokenStream, item: TokenStream) -> Result<TokenStream, Stri
     };
 
     // New body: { first_param.graph().region("fn_name", licence, || { original }) }
-    let call_head: TokenStream = format!(
-        "{first_param}.graph().region({fn_name_lit}, {licence_expr}, ||",
-        fn_name_lit = format!("{fn_name:?}"),
-    )
-    .parse()
-    .unwrap();
+    // Build the argument list as a Group to avoid parsing an expression with unbalanced `(`.
+    let fn_name_lit = format!("{fn_name:?}");
+    let mut args_inner = TokenStream::new();
+    let fn_name_arg: TokenStream = format!("{fn_name_lit},").parse().unwrap();
+    args_inner.extend(fn_name_arg);
+    let licence_arg: TokenStream = format!("{licence_expr},").parse().unwrap();
+    args_inner.extend(licence_arg);
+    let closure_head: TokenStream = "||".parse().unwrap();
+    args_inner.extend(closure_head);
+    args_inner.extend(std::iter::once(TokenTree::Group(body)));
+    let args_group = TokenTree::Group(Group::new(Delimiter::Parenthesis, args_inner));
 
-    let mut call_inner = TokenStream::new();
-    call_inner.extend(call_head);
-    call_inner.extend(std::iter::once(TokenTree::Group(body)));
-    let call_close: TokenStream = ")".parse().unwrap();
-    call_inner.extend(call_close);
+    // Build: { use ::compute::Handle as _; first_param.graph().region(args) }
+    // The `use` brings Handle's methods into scope without requiring the user to import it.
+    let mut call_expr = TokenStream::new();
+    let use_handle: TokenStream = "use ::compute::Handle as _;".parse().unwrap();
+    call_expr.extend(use_handle);
+    let prefix: TokenStream = format!("{first_param}.graph().region").parse().unwrap();
+    call_expr.extend(prefix);
+    call_expr.extend(std::iter::once(args_group));
 
-    let new_body = TokenTree::Group(Group::new(Delimiter::Brace, call_inner));
+    // Wrap in braces to form the function body
+    let new_body = TokenTree::Group(Group::new(Delimiter::Brace, call_expr));
 
     let mut output: TokenStream = tokens[..body_pos].iter().cloned().collect();
     output.extend(std::iter::once(new_body));

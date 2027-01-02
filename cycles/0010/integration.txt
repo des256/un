@@ -1,0 +1,1267 @@
+== debug: cargo test --workspace --no-fail-fast
+exit: 101
+   Compiling compute v0.0.0 (/home/desmond/un/crates/compute)
+warning: a method with this name may be added to the standard library in the future
+ --> crates/num/tests/integer_bits.rs:7:29
+  |
+7 |     assert_eq!(0b10110100u8.extract_bits(2, 4), 13u8);
+  |                             ^^^^^^^^^^^^
+  |
+  = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+  = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+  = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+  = note: `#[warn(unstable_name_collisions)]` (part of `#[warn(future_incompatible)]`) on by default
+
+warning: a method with this name may be added to the standard library in the future
+ --> crates/num/tests/integer_bits.rs:9:29
+  |
+9 |     assert_eq!(0b10110100u8.extract_bits(0, 4), 4u8);
+  |                             ^^^^^^^^^^^^
+  |
+  = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+  = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+  = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:11:29
+   |
+11 |     assert_eq!(0b10110100u8.extract_bits(4, 4), 11u8);
+   |                             ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:13:31
+   |
+13 |     assert_eq!(0x0000_FF00u32.extract_bits(8, 8), 0xFFu32);
+   |                               ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:19:30
+   |
+19 |     assert_eq!(0b00001000u32.extract_bits(3, 1), 1u32);
+   |                              ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:20:30
+   |
+20 |     assert_eq!(0b00000100u32.extract_bits(3, 1), 0u32);
+   |                              ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:45:29
+   |
+45 |     assert_eq!(0b10111100u8.extract_bits(2, 4), 15u8);
+   |                             ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:47:31
+   |
+47 |     assert_eq!(0xFFFF_FFFFu32.extract_bits(0, 8), 0xFFu32);
+   |                               ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:48:31
+   |
+48 |     assert_eq!(0xFFFF_FFFFu32.extract_bits(16, 8), 0xFFu32);
+   |                               ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:58:22
+   |
+58 |     assert_eq!(124u8.extract_bits(2, 4), 15u8);
+   |                      ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:65:29
+   |
+65 |     assert_eq!(0b10101010u8.extract_bits(0, 0), 0u8);
+   |                             ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:66:29
+   |
+66 |     assert_eq!(0b10101010u8.extract_bits(7, 0), 0u8);
+   |                             ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:67:31
+   |
+67 |     assert_eq!(0xFFFF_FFFFu32.extract_bits(0, 0), 0u32);
+   |                               ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:71:23
+   |
+71 |     assert_eq!(0xFFu8.extract_bits(8, 0), 0u8);
+   |                       ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:79:17
+   |
+79 |     let _ = 0u8.extract_bits(1, 8);
+   |                 ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:95:18
+   |
+95 |     let _ = 0u32.extract_bits(1, 32);
+   |                  ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+   --> crates/num/tests/integer_bits.rs:102:17
+    |
+102 |     let _ = 0u8.extract_bits(0, 8);
+    |                 ^^^^^^^^^^^^
+    |
+    = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+    = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+    = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+   --> crates/num/tests/integer_bits.rs:103:17
+    |
+103 |     let _ = 0u8.extract_bits(4, 4);
+    |                 ^^^^^^^^^^^^
+    |
+    = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+    = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+    = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: `num` (test "integer_bits") generated 18 warnings
+warning: unused variable: `op`
+ --> crates/compute/src/eval_complex.rs:6:21
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                     ^^ help: if this is intentional, prefix it with an underscore: `_op`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `input`
+ --> crates/compute/src/eval_complex.rs:6:34
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_input`
+
+warning: unused variable: `layout`
+ --> crates/compute/src/eval_complex.rs:6:48
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                                ^^^^^^ help: if this is intentional, prefix it with an underscore: `_layout`
+
+warning: unused variable: `op`
+  --> crates/compute/src/eval_complex.rs:10:22
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                      ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_complex.rs:10:36
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                    ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `layouts`
+  --> crates/compute/src/eval_complex.rs:10:56
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                                        ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_layouts`
+
+warning: unused variable: `intrinsic`
+  --> crates/compute/src/eval_complex.rs:15:5
+   |
+15 |     intrinsic: Intrinsic,
+   |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_intrinsic`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_complex.rs:16:5
+   |
+16 |     inputs: &[&[u8]],
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `input_layouts`
+  --> crates/compute/src/eval_complex.rs:17:5
+   |
+17 |     input_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_input_layouts`
+
+warning: unused variable: `output_layouts`
+  --> crates/compute/src/eval_complex.rs:18:5
+   |
+18 |     output_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_output_layouts`
+
+warning: unused variable: `op`
+ --> crates/compute/src/eval_matrix.rs:6:21
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                     ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `input`
+ --> crates/compute/src/eval_matrix.rs:6:34
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_input`
+
+warning: unused variable: `layout`
+ --> crates/compute/src/eval_matrix.rs:6:48
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                                ^^^^^^ help: if this is intentional, prefix it with an underscore: `_layout`
+
+warning: unused variable: `op`
+  --> crates/compute/src/eval_matrix.rs:10:22
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                      ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_matrix.rs:10:36
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                    ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `layouts`
+  --> crates/compute/src/eval_matrix.rs:10:56
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                                        ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_layouts`
+
+warning: unused variable: `intrinsic`
+  --> crates/compute/src/eval_matrix.rs:15:5
+   |
+15 |     intrinsic: Intrinsic,
+   |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_intrinsic`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_matrix.rs:16:5
+   |
+16 |     inputs: &[&[u8]],
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `input_layouts`
+  --> crates/compute/src/eval_matrix.rs:17:5
+   |
+17 |     input_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_input_layouts`
+
+warning: unused variable: `output_layouts`
+  --> crates/compute/src/eval_matrix.rs:18:5
+   |
+18 |     output_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_output_layouts`
+
+warning: unused variable: `op`
+ --> crates/compute/src/eval_quat.rs:6:21
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                     ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `input`
+ --> crates/compute/src/eval_quat.rs:6:34
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_input`
+
+warning: unused variable: `layout`
+ --> crates/compute/src/eval_quat.rs:6:48
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                                ^^^^^^ help: if this is intentional, prefix it with an underscore: `_layout`
+
+warning: unused variable: `op`
+  --> crates/compute/src/eval_quat.rs:10:22
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                      ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_quat.rs:10:36
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                    ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `layouts`
+  --> crates/compute/src/eval_quat.rs:10:56
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                                        ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_layouts`
+
+warning: unused variable: `intrinsic`
+  --> crates/compute/src/eval_quat.rs:15:5
+   |
+15 |     intrinsic: Intrinsic,
+   |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_intrinsic`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_quat.rs:16:5
+   |
+16 |     inputs: &[&[u8]],
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `input_layouts`
+  --> crates/compute/src/eval_quat.rs:17:5
+   |
+17 |     input_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_input_layouts`
+
+warning: unused variable: `output_layouts`
+  --> crates/compute/src/eval_quat.rs:18:5
+   |
+18 |     output_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_output_layouts`
+
+warning: unused variable: `op`
+ --> crates/compute/src/eval_scalar.rs:6:21
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                     ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `input`
+ --> crates/compute/src/eval_scalar.rs:6:34
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_input`
+
+warning: unused variable: `layout`
+ --> crates/compute/src/eval_scalar.rs:6:48
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                                ^^^^^^ help: if this is intentional, prefix it with an underscore: `_layout`
+
+warning: unused variable: `op`
+  --> crates/compute/src/eval_scalar.rs:10:22
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                      ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_scalar.rs:10:36
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                    ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `layouts`
+  --> crates/compute/src/eval_scalar.rs:10:56
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                                        ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_layouts`
+
+warning: unused variable: `intrinsic`
+  --> crates/compute/src/eval_scalar.rs:15:5
+   |
+15 |     intrinsic: Intrinsic,
+   |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_intrinsic`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_scalar.rs:16:5
+   |
+16 |     inputs: &[&[u8]],
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `input_layouts`
+  --> crates/compute/src/eval_scalar.rs:17:5
+   |
+17 |     input_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_input_layouts`
+
+warning: unused variable: `output_layouts`
+  --> crates/compute/src/eval_scalar.rs:18:5
+   |
+18 |     output_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_output_layouts`
+
+warning: unused variable: `op`
+ --> crates/compute/src/eval_vector.rs:6:21
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                     ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `input`
+ --> crates/compute/src/eval_vector.rs:6:34
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_input`
+
+warning: unused variable: `layout`
+ --> crates/compute/src/eval_vector.rs:6:48
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                                ^^^^^^ help: if this is intentional, prefix it with an underscore: `_layout`
+
+warning: unused variable: `op`
+  --> crates/compute/src/eval_vector.rs:10:22
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                      ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_vector.rs:10:36
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                    ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `layouts`
+  --> crates/compute/src/eval_vector.rs:10:56
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                                        ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_layouts`
+
+warning: unused variable: `intrinsic`
+  --> crates/compute/src/eval_vector.rs:15:5
+   |
+15 |     intrinsic: Intrinsic,
+   |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_intrinsic`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_vector.rs:16:5
+   |
+16 |     inputs: &[&[u8]],
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `input_layouts`
+  --> crates/compute/src/eval_vector.rs:17:5
+   |
+17 |     input_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_input_layouts`
+
+warning: unused variable: `output_layouts`
+  --> crates/compute/src/eval_vector.rs:18:5
+   |
+18 |     output_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_output_layouts`
+
+warning: associated items `new` and `place` are never used
+  --> crates/compute/src/buffer.rs:35:19
+   |
+34 | impl<T> Buffer<T> {
+   | ----------------- associated items in this implementation
+35 |     pub(crate) fn new(graph: Graph, place: Place) -> Self {
+   |                   ^^^
+...
+43 |     pub(crate) fn place(&self) -> Place {
+   |                   ^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `compute` (lib) generated 51 warnings (run `cargo fix --lib -p compute` to apply 50 suggestions)
+warning: unused import: `Dim`
+ --> crates/compute/tests/graph_ops.rs:4:13
+  |
+4 |     Buffer, Dim, Element, Error, Graph, Shape,
+  |             ^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `b`
+   --> crates/compute/tests/mirror_scalar.rs:423:18
+    |
+423 |     fn check<'k>(b: &'k Builder, x: compute::kernel::Sym<'k, u8>) {
+    |                  ^ help: if this is intentional, prefix it with an underscore: `_b`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `b`
+   --> crates/compute/tests/mirror_scalar.rs:430:22
+    |
+430 |     fn check_i16<'k>(b: &'k Builder, x: compute::kernel::Sym<'k, i16>) {
+    |                      ^ help: if this is intentional, prefix it with an underscore: `_b`
+
+error[E0599]: the method `map` exists for struct `Buffer<In>`, but its trait bounds were not satisfied
+  --> crates/compute/tests/ref_control.rs:18:19
+   |
+18 |     let out = buf.map(kernel);
+   |                   ^^^ method cannot be called on `Buffer<In>` due to unsatisfied trait bounds
+   |
+  ::: crates/compute/src/buffer.rs:12:1
+   |
+12 | pub struct Buffer<T> {
+   | -------------------- doesn't satisfy `Buffer<In>: Iterator`
+   |
+   = note: the following trait bounds were not satisfied:
+           `In: num::scalar::Scalar`
+           `Buffer<In>: Iterator`
+           which is required by `&mut Buffer<In>: Iterator`
+help: consider restricting the type parameter to satisfy the trait bound
+   |
+14 |     K: Kernel<In = In, Out = Out>, In: num::scalar::Scalar
+   |                                    +++++++++++++++++++++++
+
+error[E0599]: the method `map` exists for struct `Buffer<In>`, but its trait bounds were not satisfied
+  --> crates/compute/tests/ref_quat_complex.rs:16:19
+   |
+16 |     let out = buf.map(kernel);
+   |                   ^^^ method cannot be called on `Buffer<In>` due to unsatisfied trait bounds
+   |
+  ::: crates/compute/src/buffer.rs:12:1
+   |
+12 | pub struct Buffer<T> {
+   | -------------------- doesn't satisfy `Buffer<In>: Iterator`
+   |
+   = note: the following trait bounds were not satisfied:
+           `In: num::Scalar`
+           `Buffer<In>: Iterator`
+           which is required by `&mut Buffer<In>: Iterator`
+help: consider restricting the type parameter to satisfy the trait bound
+   |
+12 |     K: Kernel<In = In, Out = Out>, In: num::Scalar
+   |                                    +++++++++++++++
+
+error[E0599]: the method `map` exists for struct `Buffer<In>`, but its trait bounds were not satisfied
+  --> crates/compute/tests/ref_vector.rs:16:19
+   |
+16 |     let out = buf.map(kernel);
+   |                   ^^^ method cannot be called on `Buffer<In>` due to unsatisfied trait bounds
+   |
+  ::: crates/compute/src/buffer.rs:12:1
+   |
+12 | pub struct Buffer<T> {
+   | -------------------- doesn't satisfy `Buffer<In>: Iterator`
+   |
+   = note: the following trait bounds were not satisfied:
+           `In: num::Scalar`
+           `Buffer<In>: Iterator`
+           which is required by `&mut Buffer<In>: Iterator`
+help: consider restricting the type parameter to satisfy the trait bound
+   |
+12 |     K: Kernel<In = In, Out = Out>, In: num::Scalar
+   |                                    +++++++++++++++
+
+error[E0599]: the method `map` exists for struct `Buffer<In>`, but its trait bounds were not satisfied
+  --> crates/compute/tests/ref_scalar.rs:17:19
+   |
+17 |     let out = buf.map(kernel);
+   |                   ^^^ method cannot be called on `Buffer<In>` due to unsatisfied trait bounds
+   |
+  ::: crates/compute/src/buffer.rs:12:1
+   |
+12 | pub struct Buffer<T> {
+   | -------------------- doesn't satisfy `Buffer<In>: Iterator`
+   |
+   = note: the following trait bounds were not satisfied:
+           `In: num::scalar::Scalar`
+           `Buffer<In>: Iterator`
+           which is required by `&mut Buffer<In>: Iterator`
+help: consider restricting the type parameter to satisfy the trait bound
+   |
+13 |     K: Kernel<In = In, Out = Out>, In: num::scalar::Scalar
+   |                                    +++++++++++++++++++++++
+
+error[E0599]: the method `map` exists for struct `Buffer<In>`, but its trait bounds were not satisfied
+  --> crates/compute/tests/ref_matrix.rs:16:19
+   |
+16 |     let out = buf.map(kernel);
+   |                   ^^^ method cannot be called on `Buffer<In>` due to unsatisfied trait bounds
+   |
+  ::: crates/compute/src/buffer.rs:12:1
+   |
+12 | pub struct Buffer<T> {
+   | -------------------- doesn't satisfy `Buffer<In>: Iterator`
+   |
+   = note: the following trait bounds were not satisfied:
+           `In: num::Scalar`
+           `Buffer<In>: Iterator`
+           which is required by `&mut Buffer<In>: Iterator`
+help: consider restricting the type parameter to satisfy the trait bound
+   |
+12 |     K: Kernel<In = In, Out = Out>, In: num::Scalar
+   |                                    +++++++++++++++
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `compute` (test "ref_scalar") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `compute` (test "ref_control") due to 1 previous error
+error: could not compile `compute` (test "ref_vector") due to 1 previous error
+error: could not compile `compute` (test "ref_matrix") due to 1 previous error
+error: could not compile `compute` (test "ref_quat_complex") due to 1 previous error
+warning: `compute` (test "mirror_scalar") generated 2 warnings (run `cargo fix --test "mirror_scalar" -p compute` to apply 2 suggestions)
+warning: `compute` (lib test) generated 51 warnings (51 duplicates)
+warning: `compute` (test "graph_ops") generated 1 warning (run `cargo fix --test "graph_ops" -p compute` to apply 1 suggestion)
+
+== release: cargo test --workspace --release --no-fail-fast
+exit: 101
+   Compiling compute v0.0.0 (/home/desmond/un/crates/compute)
+warning: a method with this name may be added to the standard library in the future
+ --> crates/num/tests/integer_bits.rs:7:29
+  |
+7 |     assert_eq!(0b10110100u8.extract_bits(2, 4), 13u8);
+  |                             ^^^^^^^^^^^^
+  |
+  = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+  = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+  = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+  = note: `#[warn(unstable_name_collisions)]` (part of `#[warn(future_incompatible)]`) on by default
+
+warning: a method with this name may be added to the standard library in the future
+ --> crates/num/tests/integer_bits.rs:9:29
+  |
+9 |     assert_eq!(0b10110100u8.extract_bits(0, 4), 4u8);
+  |                             ^^^^^^^^^^^^
+  |
+  = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+  = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+  = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:11:29
+   |
+11 |     assert_eq!(0b10110100u8.extract_bits(4, 4), 11u8);
+   |                             ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:13:31
+   |
+13 |     assert_eq!(0x0000_FF00u32.extract_bits(8, 8), 0xFFu32);
+   |                               ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:19:30
+   |
+19 |     assert_eq!(0b00001000u32.extract_bits(3, 1), 1u32);
+   |                              ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:20:30
+   |
+20 |     assert_eq!(0b00000100u32.extract_bits(3, 1), 0u32);
+   |                              ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:45:29
+   |
+45 |     assert_eq!(0b10111100u8.extract_bits(2, 4), 15u8);
+   |                             ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:47:31
+   |
+47 |     assert_eq!(0xFFFF_FFFFu32.extract_bits(0, 8), 0xFFu32);
+   |                               ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:48:31
+   |
+48 |     assert_eq!(0xFFFF_FFFFu32.extract_bits(16, 8), 0xFFu32);
+   |                               ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:58:22
+   |
+58 |     assert_eq!(124u8.extract_bits(2, 4), 15u8);
+   |                      ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:65:29
+   |
+65 |     assert_eq!(0b10101010u8.extract_bits(0, 0), 0u8);
+   |                             ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:66:29
+   |
+66 |     assert_eq!(0b10101010u8.extract_bits(7, 0), 0u8);
+   |                             ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:67:31
+   |
+67 |     assert_eq!(0xFFFF_FFFFu32.extract_bits(0, 0), 0u32);
+   |                               ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:71:23
+   |
+71 |     assert_eq!(0xFFu8.extract_bits(8, 0), 0u8);
+   |                       ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:79:17
+   |
+79 |     let _ = 0u8.extract_bits(1, 8);
+   |                 ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+  --> crates/num/tests/integer_bits.rs:95:18
+   |
+95 |     let _ = 0u32.extract_bits(1, 32);
+   |                  ^^^^^^^^^^^^
+   |
+   = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+   = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+   = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+   --> crates/num/tests/integer_bits.rs:102:17
+    |
+102 |     let _ = 0u8.extract_bits(0, 8);
+    |                 ^^^^^^^^^^^^
+    |
+    = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+    = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+    = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: a method with this name may be added to the standard library in the future
+   --> crates/num/tests/integer_bits.rs:103:17
+    |
+103 |     let _ = 0u8.extract_bits(4, 4);
+    |                 ^^^^^^^^^^^^
+    |
+    = help: call with fully qualified syntax `extract_bits(...)` to keep using the current method
+    = warning: once this associated item is added to the standard library, the ambiguity may cause an error or change in behavior!
+    = note: for more information, see issue #48919 <https://github.com/rust-lang/rust/issues/48919>
+
+warning: `num` (test "integer_bits") generated 18 warnings
+warning: unused variable: `op`
+ --> crates/compute/src/eval_complex.rs:6:21
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                     ^^ help: if this is intentional, prefix it with an underscore: `_op`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `input`
+ --> crates/compute/src/eval_complex.rs:6:34
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_input`
+
+warning: unused variable: `layout`
+ --> crates/compute/src/eval_complex.rs:6:48
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                                ^^^^^^ help: if this is intentional, prefix it with an underscore: `_layout`
+
+warning: unused variable: `op`
+  --> crates/compute/src/eval_complex.rs:10:22
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                      ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_complex.rs:10:36
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                    ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `layouts`
+  --> crates/compute/src/eval_complex.rs:10:56
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                                        ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_layouts`
+
+warning: unused variable: `intrinsic`
+  --> crates/compute/src/eval_complex.rs:15:5
+   |
+15 |     intrinsic: Intrinsic,
+   |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_intrinsic`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_complex.rs:16:5
+   |
+16 |     inputs: &[&[u8]],
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `input_layouts`
+  --> crates/compute/src/eval_complex.rs:17:5
+   |
+17 |     input_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_input_layouts`
+
+warning: unused variable: `output_layouts`
+  --> crates/compute/src/eval_complex.rs:18:5
+   |
+18 |     output_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_output_layouts`
+
+warning: unused variable: `op`
+ --> crates/compute/src/eval_matrix.rs:6:21
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                     ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `input`
+ --> crates/compute/src/eval_matrix.rs:6:34
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_input`
+
+warning: unused variable: `layout`
+ --> crates/compute/src/eval_matrix.rs:6:48
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                                ^^^^^^ help: if this is intentional, prefix it with an underscore: `_layout`
+
+warning: unused variable: `op`
+  --> crates/compute/src/eval_matrix.rs:10:22
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                      ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_matrix.rs:10:36
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                    ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `layouts`
+  --> crates/compute/src/eval_matrix.rs:10:56
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                                        ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_layouts`
+
+warning: unused variable: `intrinsic`
+  --> crates/compute/src/eval_matrix.rs:15:5
+   |
+15 |     intrinsic: Intrinsic,
+   |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_intrinsic`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_matrix.rs:16:5
+   |
+16 |     inputs: &[&[u8]],
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `input_layouts`
+  --> crates/compute/src/eval_matrix.rs:17:5
+   |
+17 |     input_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_input_layouts`
+
+warning: unused variable: `output_layouts`
+  --> crates/compute/src/eval_matrix.rs:18:5
+   |
+18 |     output_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_output_layouts`
+
+warning: unused variable: `op`
+ --> crates/compute/src/eval_quat.rs:6:21
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                     ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `input`
+ --> crates/compute/src/eval_quat.rs:6:34
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_input`
+
+warning: unused variable: `layout`
+ --> crates/compute/src/eval_quat.rs:6:48
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                                ^^^^^^ help: if this is intentional, prefix it with an underscore: `_layout`
+
+warning: unused variable: `op`
+  --> crates/compute/src/eval_quat.rs:10:22
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                      ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_quat.rs:10:36
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                    ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `layouts`
+  --> crates/compute/src/eval_quat.rs:10:56
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                                        ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_layouts`
+
+warning: unused variable: `intrinsic`
+  --> crates/compute/src/eval_quat.rs:15:5
+   |
+15 |     intrinsic: Intrinsic,
+   |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_intrinsic`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_quat.rs:16:5
+   |
+16 |     inputs: &[&[u8]],
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `input_layouts`
+  --> crates/compute/src/eval_quat.rs:17:5
+   |
+17 |     input_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_input_layouts`
+
+warning: unused variable: `output_layouts`
+  --> crates/compute/src/eval_quat.rs:18:5
+   |
+18 |     output_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_output_layouts`
+
+warning: unused variable: `op`
+ --> crates/compute/src/eval_scalar.rs:6:21
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                     ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `input`
+ --> crates/compute/src/eval_scalar.rs:6:34
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_input`
+
+warning: unused variable: `layout`
+ --> crates/compute/src/eval_scalar.rs:6:48
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                                ^^^^^^ help: if this is intentional, prefix it with an underscore: `_layout`
+
+warning: unused variable: `op`
+  --> crates/compute/src/eval_scalar.rs:10:22
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                      ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_scalar.rs:10:36
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                    ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `layouts`
+  --> crates/compute/src/eval_scalar.rs:10:56
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                                        ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_layouts`
+
+warning: unused variable: `intrinsic`
+  --> crates/compute/src/eval_scalar.rs:15:5
+   |
+15 |     intrinsic: Intrinsic,
+   |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_intrinsic`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_scalar.rs:16:5
+   |
+16 |     inputs: &[&[u8]],
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `input_layouts`
+  --> crates/compute/src/eval_scalar.rs:17:5
+   |
+17 |     input_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_input_layouts`
+
+warning: unused variable: `output_layouts`
+  --> crates/compute/src/eval_scalar.rs:18:5
+   |
+18 |     output_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_output_layouts`
+
+warning: unused variable: `op`
+ --> crates/compute/src/eval_vector.rs:6:21
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                     ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `input`
+ --> crates/compute/src/eval_vector.rs:6:34
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_input`
+
+warning: unused variable: `layout`
+ --> crates/compute/src/eval_vector.rs:6:48
+  |
+6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {
+  |                                                ^^^^^^ help: if this is intentional, prefix it with an underscore: `_layout`
+
+warning: unused variable: `op`
+  --> crates/compute/src/eval_vector.rs:10:22
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                      ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_vector.rs:10:36
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                    ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `layouts`
+  --> crates/compute/src/eval_vector.rs:10:56
+   |
+10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {
+   |                                                        ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_layouts`
+
+warning: unused variable: `intrinsic`
+  --> crates/compute/src/eval_vector.rs:15:5
+   |
+15 |     intrinsic: Intrinsic,
+   |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_intrinsic`
+
+warning: unused variable: `inputs`
+  --> crates/compute/src/eval_vector.rs:16:5
+   |
+16 |     inputs: &[&[u8]],
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_inputs`
+
+warning: unused variable: `input_layouts`
+  --> crates/compute/src/eval_vector.rs:17:5
+   |
+17 |     input_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_input_layouts`
+
+warning: unused variable: `output_layouts`
+  --> crates/compute/src/eval_vector.rs:18:5
+   |
+18 |     output_layouts: &[Layout],
+   |     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_output_layouts`
+
+warning: associated items `new` and `place` are never used
+  --> crates/compute/src/buffer.rs:35:19
+   |
+34 | impl<T> Buffer<T> {
+   | ----------------- associated items in this implementation
+35 |     pub(crate) fn new(graph: Graph, place: Place) -> Self {
+   |                   ^^^
+...
+43 |     pub(crate) fn place(&self) -> Place {
+   |                   ^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `compute` (lib test) generated 51 warnings (run `cargo fix --lib -p compute --tests` to apply 50 suggestions)
+warning: `compute` (lib) generated 51 warnings (51 duplicates)
+warning: unused import: `Dim`
+ --> crates/compute/tests/graph_ops.rs:4:13
+  |
+4 |     Buffer, Dim, Element, Error, Graph, Shape,
+  |             ^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0599]: the method `map` exists for struct `Buffer<In>`, but its trait bounds were not satisfied
+  --> crates/compute/tests/ref_scalar.rs:17:19
+   |
+17 |     let out = buf.map(kernel);
+   |                   ^^^ method cannot be called on `Buffer<In>` due to unsatisfied trait bounds
+   |
+  ::: crates/compute/src/buffer.rs:12:1
+   |
+12 | pub struct Buffer<T> {
+   | -------------------- doesn't satisfy `Buffer<In>: Iterator`
+   |
+   = note: the following trait bounds were not satisfied:
+           `In: num::scalar::Scalar`
+           `Buffer<In>: Iterator`
+           which is required by `&mut Buffer<In>: Iterator`
+help: consider restricting the type parameter to satisfy the trait bound
+   |
+13 |     K: Kernel<In = In, Out = Out>, In: num::scalar::Scalar
+   |                                    +++++++++++++++++++++++
+
+error[E0599]: the method `map` exists for struct `Buffer<In>`, but its trait bounds were not satisfied
+  --> crates/compute/tests/ref_control.rs:18:19
+   |
+18 |     let out = buf.map(kernel);
+   |                   ^^^ method cannot be called on `Buffer<In>` due to unsatisfied trait bounds
+   |
+  ::: crates/compute/src/buffer.rs:12:1
+   |
+12 | pub struct Buffer<T> {
+   | -------------------- doesn't satisfy `Buffer<In>: Iterator`
+   |
+   = note: the following trait bounds were not satisfied:
+           `In: num::scalar::Scalar`
+           `Buffer<In>: Iterator`
+           which is required by `&mut Buffer<In>: Iterator`
+help: consider restricting the type parameter to satisfy the trait bound
+   |
+14 |     K: Kernel<In = In, Out = Out>, In: num::scalar::Scalar
+   |                                    +++++++++++++++++++++++
+
+error[E0599]: the method `map` exists for struct `Buffer<In>`, but its trait bounds were not satisfied
+  --> crates/compute/tests/ref_matrix.rs:16:19
+   |
+16 |     let out = buf.map(kernel);
+   |                   ^^^ method cannot be called on `Buffer<In>` due to unsatisfied trait bounds
+   |
+  ::: crates/compute/src/buffer.rs:12:1
+   |
+12 | pub struct Buffer<T> {
+   | -------------------- doesn't satisfy `Buffer<In>: Iterator`
+   |
+   = note: the following trait bounds were not satisfied:
+           `In: num::Scalar`
+           `Buffer<In>: Iterator`
+           which is required by `&mut Buffer<In>: Iterator`
+help: consider restricting the type parameter to satisfy the trait bound
+   |
+12 |     K: Kernel<In = In, Out = Out>, In: num::Scalar
+   |                                    +++++++++++++++
+
+error[E0599]: the method `map` exists for struct `Buffer<In>`, but its trait bounds were not satisfied
+  --> crates/compute/tests/ref_vector.rs:16:19
+   |
+16 |     let out = buf.map(kernel);
+   |                   ^^^ method cannot be called on `Buffer<In>` due to unsatisfied trait bounds
+   |
+  ::: crates/compute/src/buffer.rs:12:1
+   |
+12 | pub struct Buffer<T> {
+   | -------------------- doesn't satisfy `Buffer<In>: Iterator`
+   |
+   = note: the following trait bounds were not satisfied:
+           `In: num::Scalar`
+           `Buffer<In>: Iterator`
+           which is required by `&mut Buffer<In>: Iterator`
+help: consider restricting the type parameter to satisfy the trait bound
+   |
+12 |     K: Kernel<In = In, Out = Out>, In: num::Scalar
+   |                                    +++++++++++++++
+
+error[E0599]: the method `map` exists for struct `Buffer<In>`, but its trait bounds were not satisfied
+  --> crates/compute/tests/ref_quat_complex.rs:16:19
+   |
+16 |     let out = buf.map(kernel);
+   |                   ^^^ method cannot be called on `Buffer<In>` due to unsatisfied trait bounds
+   |
+  ::: crates/compute/src/buffer.rs:12:1
+   |
+12 | pub struct Buffer<T> {
+   | -------------------- doesn't satisfy `Buffer<In>: Iterator`
+   |
+   = note: the following trait bounds were not satisfied:
+           `In: num::Scalar`
+           `Buffer<In>: Iterator`
+           which is required by `&mut Buffer<In>: Iterator`
+help: consider restricting the type parameter to satisfy the trait bound
+   |
+12 |     K: Kernel<In = In, Out = Out>, In: num::Scalar
+   |                                    +++++++++++++++
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `compute` (test "ref_scalar") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+warning: unused variable: `b`
+   --> crates/compute/tests/mirror_scalar.rs:423:18
+    |
+423 |     fn check<'k>(b: &'k Builder, x: compute::kernel::Sym<'k, u8>) {
+    |                  ^ help: if this is intentional, prefix it with an underscore: `_b`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `b`
+   --> crates/compute/tests/mirror_scalar.rs:430:22
+    |
+430 |     fn check_i16<'k>(b: &'k Builder, x: compute::kernel::Sym<'k, i16>) {
+    |                      ^ help: if this is intentional, prefix it with an underscore: `_b`
+
+error: could not compile `compute` (test "ref_control") due to 1 previous error
+error: could not compile `compute` (test "ref_vector") due to 1 previous error
+error: could not compile `compute` (test "ref_matrix") due to 1 previous error
+error: could not compile `compute` (test "ref_quat_complex") due to 1 previous error
+warning: `compute` (test "mirror_scalar") generated 2 warnings (run `cargo fix --test "mirror_scalar" -p compute` to apply 2 suggestions)
+warning: `compute` (test "graph_ops") generated 1 warning (run `cargo fix --test "graph_ops" -p compute` to apply 1 suggestion)

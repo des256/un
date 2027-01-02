@@ -1,0 +1,107 @@
+{
+  "task": "T24",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "acceptance-failed",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/macro_region.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute_macros::region.1",
+        "test": "region_body_runs_as_build_closure"
+      },
+      {
+        "statement": "compute_macros::region.1",
+        "test": "region_body_runs_exactly_once"
+      },
+      {
+        "statement": "compute_macros::region.1",
+        "test": "region_macro_uses_function_name_as_region_name"
+      },
+      {
+        "statement": "compute_macros::region.1",
+        "test": "region_macro_calls_region_on_graph_of_handle"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "region_no_arg_licence_is_exact"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "region_exact_arg_licence_is_exact"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "region_no_arg_and_explicit_exact_give_same_licence"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "region_reorderable_arg_licence_is_reorderable"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "region_quant_arg_licence_is_quant_with_calibration_string"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "region_quant_calibration_string_is_preserved_exactly"
+      },
+      {
+        "statement": "compute_macros::region.3",
+        "test": "region_signature_preserves_return_type"
+      },
+      {
+        "statement": "compute_macros::region.3",
+        "test": "region_signature_preserves_extra_parameters"
+      },
+      {
+        "statement": "compute_macros::region.3",
+        "test": "region_signature_preserves_unit_return_and_single_param"
+      },
+      {
+        "statement": "compute_macros::region.3",
+        "test": "region_signature_same_with_all_licence_variants"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "other",
+        "statements": [
+          "compute_macros::region.1",
+          "compute_macros::region.2",
+          "compute_macros::region.3"
+        ],
+        "note": "T40's region_impl has a bug: at line 503-508 of crates/compute_macros/src/lib.rs it calls `format!(\"{first_param}.graph().region({fn_name_lit}, {licence_expr}, ||\").parse().unwrap()`. The formatted string contains the opening `(` of `region(` but no matching `)`, so `TokenStream::from_str` returns `LexError(\"this file contains an unclosed delimiter\")` and `.unwrap()` panics. Every `#[region]` attribute application fails at compile time with \"custom attribute panicked\" (36 errors). The tests in this file are correct for a correct implementation of the macro; the fix required is in crates/compute_macros/src/lib.rs: the call_head string must not include the unmatched `region(` \u2014 e.g., parse only `first_param.graph().region` and wrap the arguments in a separately-constructed group. `cargo fmt -p compute --check` passes (exit 0); both `cargo test` invocations fail to compile due to this macro bug."
+      }
+    ],
+    "acceptance": "cargo fmt -p compute --check: exit 0 (passes). cargo test -p compute --test macro_region: error: could not compile `compute` (test \"macro_region\") due to 36 previous errors \u2014 all caused by `error: custom attribute panicked` with `LexError(\"this file contains an unclosed delimiter\")` on every `#[region]` attribute in the test file. This is a bug in T40's macro implementation, not in the test file. cargo test -p compute --release --test macro_region: same 36 compile errors."
+  },
+  "stdout_tail": "The format check passes (exit 0). My tests are correct for a correct `#[region]` implementation but fail to compile because T40's `region_impl` panics on every `#[region]` attribute due to parsing a TokenStream from a string with an unmatched `(` (`region_impl` line 503\u2013508 in `crates/compute_macros/src/lib.rs`).\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/compute/tests/macro_region.rs\"],\n  \"tests\": [\n    {\"statement\": \"compute_macros::region.1\", \"test\": \"region_body_runs_as_build_closure\"},\n    {\"statement\": \"compute_macros::region.1\", \"test\": \"region_body_runs_exactly_once\"},\n    {\"statement\": \"compute_macros::region.1\", \"test\": \"region_macro_uses_function_name_as_region_name\"},\n    {\"statement\": \"compute_macros::region.1\", \"test\": \"region_macro_calls_region_on_graph_of_handle\"},\n    {\"statement\": \"compute_macros::region.2\", \"test\": \"region_no_arg_licence_is_exact\"},\n    {\"statement\": \"compute_macros::region.2\", \"test\": \"region_exact_arg_licence_is_exact\"},\n    {\"statement\": \"compute_macros::region.2\", \"test\": \"region_no_arg_and_explicit_exact_give_same_licence\"},\n    {\"statement\": \"compute_macros::region.2\", \"test\": \"region_reorderable_arg_licence_is_reorderable\"},\n    {\"statement\": \"compute_macros::region.2\", \"test\": \"region_quant_arg_licence_is_quant_with_calibration_string\"},\n    {\"statement\": \"compute_macros::region.2\", \"test\": \"region_quant_calibration_string_is_preserved_exactly\"},\n    {\"statement\": \"compute_macros::region.3\", \"test\": \"region_signature_preserves_return_type\"},\n    {\"statement\": \"compute_macros::region.3\", \"test\": \"region_signature_preserves_extra_parameters\"},\n    {\"statement\": \"compute_macros::region.3\", \"test\": \"region_signature_preserves_unit_return_and_single_param\"},\n    {\"statement\": \"compute_macros::region.3\", \"test\": \"region_signature_same_with_all_licence_variants\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"other\",\n      \"statements\": [\"compute_macros::region.1\", \"compute_macros::region.2\", \"compute_macros::region.3\"],\n      \"note\": \"T40's region_impl has a bug: at line 503-508 of crates/compute_macros/src/lib.rs it calls `format!(\\\"{first_param}.graph().region({fn_name_lit}, {licence_expr}, ||\\\").parse().unwrap()`. The formatted string contains the opening `(` of `region(` but no matching `)`, so `TokenStream::from_str` returns `LexError(\\\"this file contains an unclosed delimiter\\\")` and `.unwrap()` panics. Every `#[region]` attribute application fails at compile time with \\\"custom attribute panicked\\\" (36 errors). The tests in this file are correct for a correct implementation of the macro; the fix required is in crates/compute_macros/src/lib.rs: the call_head string must not include the unmatched `region(` \u2014 e.g., parse only `first_param.graph().region` and wrap the arguments in a separately-constructed group. `cargo fmt -p compute --check` passes (exit 0); both `cargo test` invocations fail to compile due to this macro bug.\"\n    }\n  ],\n  \"acceptance\": \"cargo fmt -p compute --check: exit 0 (passes). cargo test -p compute --test macro_region: error: could not compile `compute` (test \\\"macro_region\\\") due to 36 previous errors \u2014 all caused by `error: custom attribute panicked` with `LexError(\\\"this file contains an unclosed delimiter\\\")` on every `#[region]` attribute in the test file. This is a bug in T40's macro implementation, not in the test file. cargo test -p compute --release --test macro_region: same 36 compile errors.\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 5 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/macro_region.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test macro_region --no-run",
+      "exit": 101,
+      "output": "2, bool) -> u64 = extra_params;\n    |                                                 ^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `unit_fn` in this scope\n   --> crates/compute/tests/macro_region.rs:253:31\n    |\n253 |     let _: fn(&Buffer<f32>) = unit_fn;\n    |                               ^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `sig_default` in this scope\n   --> crates/compute/tests/macro_region.rs:260:44\n    |\n260 |     let _: [fn(&Buffer<f32>) -> i32; 4] = [sig_default, sig_exact, sig_reorderable, sig_quant];\n    |                                            ^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `sig_exact` in this scope\n   --> crates/compute/tests/macro_region.rs:260:57\n    |\n260 |     let _: [fn(&Buffer<f32>) -> i32; 4] = [sig_default, sig_exact, sig_reorderable, sig_quant];\n    |                                                         ^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `sig_reorderable` in this scope\n   --> crates/compute/tests/macro_region.rs:260:68\n    |\n260 |     let _: [fn(&Buffer<f32>) -> i32; 4] = [sig_default, sig_exact, sig_reorderable, sig_quant];\n    |                                                                    ^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `sig_quant` in this scope\n   --> crates/compute/tests/macro_region.rs:260:85\n    |\n260 |     let _: [fn(&Buffer<f32>) -> i32; 4] = [sig_default, sig_exact, sig_reorderable, sig_quant];\n    |                                                                                     ^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `body_check` in this scope\n   --> crates/compute/tests/macro_region.rs:135:5\n    |\n135 |     body_check(&buf, &ran);\n    |     ^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `count_check` in this scope\n   --> crates/compute/tests/macro_region.rs:144:5\n    |\n144 |     count_check(&buf, &count);\n    |     ^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `my_named_region` in this scope\n   --> crates/compute/tests/macro_region.rs:152:5\n    |\n152 |     my_named_region(&buf);\n    |     ^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `any_region` in this scope\n   --> crates/compute/tests/macro_region.rs:163:5\n    |\n163 |     any_region(&buf);\n    |     ^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `fn_no_arg` in this scope\n   --> crates/compute/tests/macro_region.rs:174:5\n    |\n174 |     fn_no_arg(&buf);\n    |     ^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `fn_exact` in this scope\n   --> crates/compute/tests/macro_region.rs:183:5\n    |\n183 |     fn_exact(&buf);\n    |     ^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `no_arg_version` in this scope\n   --> crates/compute/tests/macro_region.rs:193:5\n    |\n193 |     no_arg_version(&buf1);\n    |     ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `explicit_exact_version` in this scope\n   --> crates/compute/tests/macro_region.rs:194:5\n    |\n194 |     explicit_exact_version(&buf2);\n    |     ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `fn_reorderable` in this scope\n   --> crates/compute/tests/macro_region.rs:204:5\n    |\n204 |     fn_reorderable(&buf);\n    |     ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `fn_quant` in this scope\n   --> crates/compute/tests/macro_region.rs:213:5\n    |\n213 |     fn_quant(&buf);\n    |     ^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `fn_quant_path` in this scope\n   --> crates/compute/tests/macro_region.rs:227:5\n    |\n227 |     fn_quant_path(&buf);\n    |     ^^^^^^^^^^^^^ not found in this scope\n\nFor more information about this error, try `rustc --explain E0425`.\nerror: could not compile `compute` (test \"macro_region\") due to 36 previous errors\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test macro_region --no-run",
+      "exit": 101,
+      "output": "2, bool) -> u64 = extra_params;\n    |                                                 ^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `unit_fn` in this scope\n   --> crates/compute/tests/macro_region.rs:253:31\n    |\n253 |     let _: fn(&Buffer<f32>) = unit_fn;\n    |                               ^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `sig_default` in this scope\n   --> crates/compute/tests/macro_region.rs:260:44\n    |\n260 |     let _: [fn(&Buffer<f32>) -> i32; 4] = [sig_default, sig_exact, sig_reorderable, sig_quant];\n    |                                            ^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `sig_exact` in this scope\n   --> crates/compute/tests/macro_region.rs:260:57\n    |\n260 |     let _: [fn(&Buffer<f32>) -> i32; 4] = [sig_default, sig_exact, sig_reorderable, sig_quant];\n    |                                                         ^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `sig_reorderable` in this scope\n   --> crates/compute/tests/macro_region.rs:260:68\n    |\n260 |     let _: [fn(&Buffer<f32>) -> i32; 4] = [sig_default, sig_exact, sig_reorderable, sig_quant];\n    |                                                                    ^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find value `sig_quant` in this scope\n   --> crates/compute/tests/macro_region.rs:260:85\n    |\n260 |     let _: [fn(&Buffer<f32>) -> i32; 4] = [sig_default, sig_exact, sig_reorderable, sig_quant];\n    |                                                                                     ^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `body_check` in this scope\n   --> crates/compute/tests/macro_region.rs:135:5\n    |\n135 |     body_check(&buf, &ran);\n    |     ^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `count_check` in this scope\n   --> crates/compute/tests/macro_region.rs:144:5\n    |\n144 |     count_check(&buf, &count);\n    |     ^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `my_named_region` in this scope\n   --> crates/compute/tests/macro_region.rs:152:5\n    |\n152 |     my_named_region(&buf);\n    |     ^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `any_region` in this scope\n   --> crates/compute/tests/macro_region.rs:163:5\n    |\n163 |     any_region(&buf);\n    |     ^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `fn_no_arg` in this scope\n   --> crates/compute/tests/macro_region.rs:174:5\n    |\n174 |     fn_no_arg(&buf);\n    |     ^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `fn_exact` in this scope\n   --> crates/compute/tests/macro_region.rs:183:5\n    |\n183 |     fn_exact(&buf);\n    |     ^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `no_arg_version` in this scope\n   --> crates/compute/tests/macro_region.rs:193:5\n    |\n193 |     no_arg_version(&buf1);\n    |     ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `explicit_exact_version` in this scope\n   --> crates/compute/tests/macro_region.rs:194:5\n    |\n194 |     explicit_exact_version(&buf2);\n    |     ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `fn_reorderable` in this scope\n   --> crates/compute/tests/macro_region.rs:204:5\n    |\n204 |     fn_reorderable(&buf);\n    |     ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `fn_quant` in this scope\n   --> crates/compute/tests/macro_region.rs:213:5\n    |\n213 |     fn_quant(&buf);\n    |     ^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `fn_quant_path` in this scope\n   --> crates/compute/tests/macro_region.rs:227:5\n    |\n227 |     fn_quant_path(&buf);\n    |     ^^^^^^^^^^^^^ not found in this scope\n\nFor more information about this error, try `rustc --explain E0425`.\nerror: could not compile `compute` (test \"macro_region\") due to 36 previous errors\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

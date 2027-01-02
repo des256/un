@@ -1,0 +1,160 @@
+{
+  "task": "T23",
+  "kind": "test",
+  "attempt": 2,
+  "verdict": "acceptance-failed",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/macro_element.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute_macros::Element.1",
+        "test": "derive_element_single_field_implements_element"
+      },
+      {
+        "statement": "compute_macros::Element.1",
+        "test": "derive_element_two_scalars_implements_element"
+      },
+      {
+        "statement": "compute_macros::Element.1",
+        "test": "derive_element_three_scalars_implements_element"
+      },
+      {
+        "statement": "compute_macros::Element.1",
+        "test": "derive_element_with_vec_field_implements_element"
+      },
+      {
+        "statement": "compute_macros::Element.1",
+        "test": "derive_element_nested_struct_implements_element"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "derive_element_layout_is_struct_variant"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "derive_element_struct_name_matches_type_name"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "derive_element_one_field_entry_per_struct_field"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "derive_element_fields_in_declaration_order"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "derive_element_field_layouts_match_field_types"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "derive_element_field_layout_for_non_scalar_field"
+      },
+      {
+        "statement": "compute_macros::Element.2",
+        "test": "derive_element_field_layout_for_nested_derived_struct"
+      },
+      {
+        "statement": "compute_macros::Element.3",
+        "test": "derive_element_first_field_offset_is_zero"
+      },
+      {
+        "statement": "compute_macros::Element.3",
+        "test": "derive_element_field_offsets_are_cumulative_predecessor_sizes"
+      },
+      {
+        "statement": "compute_macros::Element.3",
+        "test": "derive_element_struct_size_is_sum_of_field_sizes"
+      },
+      {
+        "statement": "compute_macros::Element.3",
+        "test": "derive_element_struct_size_with_non_scalar_field"
+      },
+      {
+        "statement": "compute_macros::Element.3",
+        "test": "derive_element_struct_size_with_nested_struct_field"
+      },
+      {
+        "statement": "compute_macros::Element.3",
+        "test": "derive_element_layout_size_equals_sum_of_field_sizes"
+      },
+      {
+        "statement": "compute_macros::Element.3",
+        "test": "derive_element_single_field_struct_size_equals_field_size"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "derive_element_write_fields_at_offsets"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "derive_element_write_three_fields_at_correct_offsets"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "derive_element_read_each_field_from_its_offset"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "derive_element_write_read_roundtrip_scalars"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "derive_element_write_non_scalar_field_at_offset"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "derive_element_read_non_scalar_field_from_offset"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "derive_element_write_read_roundtrip_nested_struct"
+      },
+      {
+        "statement": "compute_macros::Element.4",
+        "test": "derive_element_read_nested_struct_from_offsets"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "other",
+        "statements": [
+          "compute_macros::Element.1",
+          "compute_macros::Element.2",
+          "compute_macros::Element.3",
+          "compute_macros::Element.4"
+        ],
+        "note": "T40's implementation of gen_element_impl in crates/compute_macros/src/lib.rs panics when #[derive(Element)] is applied to any struct with at least one field. The bug: lines like `let head: TokenStream = \"{ let __size = <\".parse().unwrap();` and `let head: TokenStream = format!(\"let {fname} = {{ let __size = <\").parse().unwrap();` attempt to parse partial token streams with an unbalanced `{` delimiter. In Rust's proc_macro, `{` must be balanced within a single parse call; the LexError `\"this file contains an unclosed delimiter\"` is the result. The same bug affects the read-body generation. The acceptance commands fail with 58 compile errors, all downstream of this panic. The tests themselves are correct and will compile and pass once the proc macro no longer panics."
+      }
+    ],
+    "acceptance": "cargo test -p compute --test macro_element: 58 errors (all `error: proc-macro derive panicked` with `LexError(\"this file contains an unclosed delimiter\")` for each struct that has fields, plus downstream E0277/E0599 errors). cargo test -p compute --release --test macro_element: same 58 errors. cargo fmt -p compute --check: passes (no output)."
+  },
+  "stdout_tail": "_scalars_implements_element\"},\n    {\"statement\": \"compute_macros::Element.1\", \"test\": \"derive_element_with_vec_field_implements_element\"},\n    {\"statement\": \"compute_macros::Element.1\", \"test\": \"derive_element_nested_struct_implements_element\"},\n    {\"statement\": \"compute_macros::Element.2\", \"test\": \"derive_element_layout_is_struct_variant\"},\n    {\"statement\": \"compute_macros::Element.2\", \"test\": \"derive_element_struct_name_matches_type_name\"},\n    {\"statement\": \"compute_macros::Element.2\", \"test\": \"derive_element_one_field_entry_per_struct_field\"},\n    {\"statement\": \"compute_macros::Element.2\", \"test\": \"derive_element_fields_in_declaration_order\"},\n    {\"statement\": \"compute_macros::Element.2\", \"test\": \"derive_element_field_layouts_match_field_types\"},\n    {\"statement\": \"compute_macros::Element.2\", \"test\": \"derive_element_field_layout_for_non_scalar_field\"},\n    {\"statement\": \"compute_macros::Element.2\", \"test\": \"derive_element_field_layout_for_nested_derived_struct\"},\n    {\"statement\": \"compute_macros::Element.3\", \"test\": \"derive_element_first_field_offset_is_zero\"},\n    {\"statement\": \"compute_macros::Element.3\", \"test\": \"derive_element_field_offsets_are_cumulative_predecessor_sizes\"},\n    {\"statement\": \"compute_macros::Element.3\", \"test\": \"derive_element_struct_size_is_sum_of_field_sizes\"},\n    {\"statement\": \"compute_macros::Element.3\", \"test\": \"derive_element_struct_size_with_non_scalar_field\"},\n    {\"statement\": \"compute_macros::Element.3\", \"test\": \"derive_element_struct_size_with_nested_struct_field\"},\n    {\"statement\": \"compute_macros::Element.3\", \"test\": \"derive_element_layout_size_equals_sum_of_field_sizes\"},\n    {\"statement\": \"compute_macros::Element.3\", \"test\": \"derive_element_single_field_struct_size_equals_field_size\"},\n    {\"statement\": \"compute_macros::Element.4\", \"test\": \"derive_element_write_fields_at_offsets\"},\n    {\"statement\": \"compute_macros::Element.4\", \"test\": \"derive_element_write_three_fields_at_correct_offsets\"},\n    {\"statement\": \"compute_macros::Element.4\", \"test\": \"derive_element_read_each_field_from_its_offset\"},\n    {\"statement\": \"compute_macros::Element.4\", \"test\": \"derive_element_write_read_roundtrip_scalars\"},\n    {\"statement\": \"compute_macros::Element.4\", \"test\": \"derive_element_write_non_scalar_field_at_offset\"},\n    {\"statement\": \"compute_macros::Element.4\", \"test\": \"derive_element_read_non_scalar_field_from_offset\"},\n    {\"statement\": \"compute_macros::Element.4\", \"test\": \"derive_element_write_read_roundtrip_nested_struct\"},\n    {\"statement\": \"compute_macros::Element.4\", \"test\": \"derive_element_read_nested_struct_from_offsets\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"other\",\n      \"statements\": [\"compute_macros::Element.1\", \"compute_macros::Element.2\", \"compute_macros::Element.3\", \"compute_macros::Element.4\"],\n      \"note\": \"T40's implementation of gen_element_impl in crates/compute_macros/src/lib.rs panics when #[derive(Element)] is applied to any struct with at least one field. The bug: lines like `let head: TokenStream = \\\"{ let __size = <\\\".parse().unwrap();` and `let head: TokenStream = format!(\\\"let {fname} = {{ let __size = <\\\").parse().unwrap();` attempt to parse partial token streams with an unbalanced `{` delimiter. In Rust's proc_macro, `{` must be balanced within a single parse call; the LexError `\\\"this file contains an unclosed delimiter\\\"` is the result. The same bug affects the read-body generation. The acceptance commands fail with 58 compile errors, all downstream of this panic. The tests themselves are correct and will compile and pass once the proc macro no longer panics.\"\n    }\n  ],\n  \"acceptance\": \"cargo test -p compute --test macro_element: 58 errors (all `error: proc-macro derive panicked` with `LexError(\\\"this file contains an unclosed delimiter\\\")` for each struct that has fields, plus downstream E0277/E0599 errors). cargo test -p compute --release --test macro_element: same 58 errors. cargo fmt -p compute --check: passes (no output).\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 5 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/macro_element.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test macro_element --no-run",
+      "exit": 101,
+      "output": "ate #2: `std::io::Read`\n\nerror[E0599]: no associated function or constant named `LAYOUT` found for struct `Nested` in the current scope\n   --> crates/compute/tests/macro_element.rs:394:24\n    |\n 38 | struct Nested {\n    | ------------- associated function or constant `LAYOUT` not found for this struct\n...\n394 |     let size = Nested::LAYOUT.size();\n    |                        ^^^^^^ associated function or constant not found in `Nested`\n    |\n    = note: `Nested` implements similarly named trait `hashbrown::raw::SizedTypeProperties`, but not `std::mem::SizedTypeProperties`\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following trait defines an item `LAYOUT`, perhaps you need to implement it:\n            candidate #1: `compute::Element`\n\nerror[E0599]: no method named `write` found for struct `Nested` in the current scope\n   --> crates/compute/tests/macro_element.rs:396:10\n    |\n 38 | struct Nested {\n    | ------------- method `write` not found for this struct\n...\n396 |     orig.write(&mut buf);\n    |          ^^^^^ method not found in `Nested`\n    |\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following traits define an item `write`, perhaps you need to implement one of them:\n            candidate #1: `Hasher`\n            candidate #2: `compute::Element`\n            candidate #3: `std::io::Write`\nhelp: some of the expressions' fields have a method of the same name\n    |\n396 |     orig.inner.a.write(&mut buf);\n    |          ++++++++\n396 |     orig.tag.write(&mut buf);\n    |          ++++\n\nerror[E0599]: no associated function or constant named `read` found for struct `Nested` in the current scope\n   --> crates/compute/tests/macro_element.rs:397:24\n    |\n 38 | struct Nested {\n    | ------------- associated function or constant `read` not found for this struct\n...\n397 |     let back = Nested::read(&buf);\n    |                        ^^^^ associated function or constant not found in `Nested`\n    |\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following traits define an item `read`, perhaps you need to implement one of them:\n            candidate #1: `compute::Element`\n            candidate #2: `std::io::Read`\n\nerror[E0599]: no associated function or constant named `LAYOUT` found for struct `Nested` in the current scope\n   --> crates/compute/tests/macro_element.rs:408:31\n    |\n 38 | struct Nested {\n    | ------------- associated function or constant `LAYOUT` not found for this struct\n...\n408 |     let nested_size = Nested::LAYOUT.size();\n    |                               ^^^^^^ associated function or constant not found in `Nested`\n    |\n    = note: `Nested` implements similarly named trait `hashbrown::raw::SizedTypeProperties`, but not `std::mem::SizedTypeProperties`\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following trait defines an item `LAYOUT`, perhaps you need to implement it:\n            candidate #1: `compute::Element`\n\nerror[E0599]: no associated function or constant named `read` found for struct `Nested` in the current scope\n   --> crates/compute/tests/macro_element.rs:414:21\n    |\n 38 | struct Nested {\n    | ------------- associated function or constant `read` not found for this struct\n...\n414 |     let v = Nested::read(&buf);\n    |                     ^^^^ associated function or constant not found in `Nested`\n    |\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following traits define an item `read`, perhaps you need to implement one of them:\n            candidate #1: `compute::Element`\n            candidate #2: `std::io::Read`\n\nSome errors have detailed explanations: E0277, E0599.\nFor more information about an error, try `rustc --explain E0277`.\nerror: could not compile `compute` (test \"macro_element\") due to 58 previous errors\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test macro_element --no-run",
+      "exit": 101,
+      "output": "ate #2: `std::io::Read`\n\nerror[E0599]: no associated function or constant named `LAYOUT` found for struct `Nested` in the current scope\n   --> crates/compute/tests/macro_element.rs:394:24\n    |\n 38 | struct Nested {\n    | ------------- associated function or constant `LAYOUT` not found for this struct\n...\n394 |     let size = Nested::LAYOUT.size();\n    |                        ^^^^^^ associated function or constant not found in `Nested`\n    |\n    = note: `Nested` implements similarly named trait `hashbrown::raw::SizedTypeProperties`, but not `std::mem::SizedTypeProperties`\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following trait defines an item `LAYOUT`, perhaps you need to implement it:\n            candidate #1: `compute::Element`\n\nerror[E0599]: no method named `write` found for struct `Nested` in the current scope\n   --> crates/compute/tests/macro_element.rs:396:10\n    |\n 38 | struct Nested {\n    | ------------- method `write` not found for this struct\n...\n396 |     orig.write(&mut buf);\n    |          ^^^^^ method not found in `Nested`\n    |\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following traits define an item `write`, perhaps you need to implement one of them:\n            candidate #1: `Hasher`\n            candidate #2: `compute::Element`\n            candidate #3: `std::io::Write`\nhelp: some of the expressions' fields have a method of the same name\n    |\n396 |     orig.inner.a.write(&mut buf);\n    |          ++++++++\n396 |     orig.tag.write(&mut buf);\n    |          ++++\n\nerror[E0599]: no associated function or constant named `read` found for struct `Nested` in the current scope\n   --> crates/compute/tests/macro_element.rs:397:24\n    |\n 38 | struct Nested {\n    | ------------- associated function or constant `read` not found for this struct\n...\n397 |     let back = Nested::read(&buf);\n    |                        ^^^^ associated function or constant not found in `Nested`\n    |\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following traits define an item `read`, perhaps you need to implement one of them:\n            candidate #1: `compute::Element`\n            candidate #2: `std::io::Read`\n\nerror[E0599]: no associated function or constant named `LAYOUT` found for struct `Nested` in the current scope\n   --> crates/compute/tests/macro_element.rs:408:31\n    |\n 38 | struct Nested {\n    | ------------- associated function or constant `LAYOUT` not found for this struct\n...\n408 |     let nested_size = Nested::LAYOUT.size();\n    |                               ^^^^^^ associated function or constant not found in `Nested`\n    |\n    = note: `Nested` implements similarly named trait `hashbrown::raw::SizedTypeProperties`, but not `std::mem::SizedTypeProperties`\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following trait defines an item `LAYOUT`, perhaps you need to implement it:\n            candidate #1: `compute::Element`\n\nerror[E0599]: no associated function or constant named `read` found for struct `Nested` in the current scope\n   --> crates/compute/tests/macro_element.rs:414:21\n    |\n 38 | struct Nested {\n    | ------------- associated function or constant `read` not found for this struct\n...\n414 |     let v = Nested::read(&buf);\n    |                     ^^^^ associated function or constant not found in `Nested`\n    |\n    = help: items from traits can only be used if the trait is implemented and in scope\n    = note: the following traits define an item `read`, perhaps you need to implement one of them:\n            candidate #1: `compute::Element`\n            candidate #2: `std::io::Read`\n\nSome errors have detailed explanations: E0277, E0599.\nFor more information about an error, try `rustc --explain E0277`.\nerror: could not compile `compute` (test \"macro_element\") due to 58 previous errors\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

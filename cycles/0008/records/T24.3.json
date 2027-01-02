@@ -1,0 +1,95 @@
+{
+  "task": "T24",
+  "kind": "test",
+  "attempt": 3,
+  "verdict": "acceptance-failed",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/macro_region.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute_macros::region.1",
+        "test": "macro_body_return_value_is_returned"
+      },
+      {
+        "statement": "compute_macros::region.1",
+        "test": "macro_uses_function_name_as_region_name"
+      },
+      {
+        "statement": "compute_macros::region.1",
+        "test": "macro_calls_region_on_graph_of_first_param"
+      },
+      {
+        "statement": "compute_macros::region.1",
+        "test": "macro_body_runs_inside_the_region"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "no_licence_arg_gives_exact_licence"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "explicit_exact_arg_gives_exact_licence"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "reorderable_arg_gives_reorderable_licence"
+      },
+      {
+        "statement": "compute_macros::region.2",
+        "test": "quant_arg_gives_quant_licence_with_calibration_string"
+      },
+      {
+        "statement": "compute_macros::region.3",
+        "test": "signature_extra_params_preserved_and_accessible"
+      },
+      {
+        "statement": "compute_macros::region.3",
+        "test": "signature_return_type_is_unchanged"
+      },
+      {
+        "statement": "compute_macros::region.3",
+        "test": "signature_first_param_type_is_unchanged"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "other",
+        "statements": [
+          "compute_macros::region.1",
+          "compute_macros::region.2",
+          "compute_macros::region.3"
+        ],
+        "note": "T40's `#[region]` implementation panics at compile time for every invocation. In `crates/compute_macros/src/lib.rs` line 503\u2013508, `region_impl` formats the string `\"{first_param}.graph().region({fn_name_lit}, {licence_expr}, ||\"` and calls `.parse().unwrap()` on it. The `region(` in that string is an unclosed parenthesis, so `proc_macro::TokenStream::from_str` always returns `LexError(\"this file contains an unclosed delimiter\")`, causing `unwrap()` to panic. Every `#[region]`-decorated function in the test file fails with `error: custom attribute panicked`, making the decorated functions invisible to test code and causing 17 compile errors total. The fix is to avoid putting `region(` inside a parsed string \u2014 e.g. parse only `\"handle.graph()\"` and build the `.region(args)` call by assembling `TokenTree`s. The tests themselves are correct per the specification and will compile and pass once the proc macro is fixed."
+      }
+    ],
+    "acceptance": "cargo fmt -p compute --check: passes (no output). cargo test -p compute --test macro_region: fails with 17 compile errors \u2014 6x 'error: custom attribute panicked' (one per #[region]-decorated function, LexError unclosed delimiter) and 11x 'error[E0425]: cannot find function' (the decorated functions are not emitted). Root cause is a bug in T40's proc macro implementation, not in the test file. cargo test --release gives the same compile failures."
+  },
+  "stdout_tail": "I have all the information I need. Here is the final report:\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/compute/tests/macro_region.rs\"],\n  \"tests\": [\n    {\"statement\": \"compute_macros::region.1\", \"test\": \"macro_body_return_value_is_returned\"},\n    {\"statement\": \"compute_macros::region.1\", \"test\": \"macro_uses_function_name_as_region_name\"},\n    {\"statement\": \"compute_macros::region.1\", \"test\": \"macro_calls_region_on_graph_of_first_param\"},\n    {\"statement\": \"compute_macros::region.1\", \"test\": \"macro_body_runs_inside_the_region\"},\n    {\"statement\": \"compute_macros::region.2\", \"test\": \"no_licence_arg_gives_exact_licence\"},\n    {\"statement\": \"compute_macros::region.2\", \"test\": \"explicit_exact_arg_gives_exact_licence\"},\n    {\"statement\": \"compute_macros::region.2\", \"test\": \"reorderable_arg_gives_reorderable_licence\"},\n    {\"statement\": \"compute_macros::region.2\", \"test\": \"quant_arg_gives_quant_licence_with_calibration_string\"},\n    {\"statement\": \"compute_macros::region.3\", \"test\": \"signature_extra_params_preserved_and_accessible\"},\n    {\"statement\": \"compute_macros::region.3\", \"test\": \"signature_return_type_is_unchanged\"},\n    {\"statement\": \"compute_macros::region.3\", \"test\": \"signature_first_param_type_is_unchanged\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"other\",\n      \"statements\": [\"compute_macros::region.1\", \"compute_macros::region.2\", \"compute_macros::region.3\"],\n      \"note\": \"T40's `#[region]` implementation panics at compile time for every invocation. In `crates/compute_macros/src/lib.rs` line 503\u2013508, `region_impl` formats the string `\\\"{first_param}.graph().region({fn_name_lit}, {licence_expr}, ||\\\"` and calls `.parse().unwrap()` on it. The `region(` in that string is an unclosed parenthesis, so `proc_macro::TokenStream::from_str` always returns `LexError(\\\"this file contains an unclosed delimiter\\\")`, causing `unwrap()` to panic. Every `#[region]`-decorated function in the test file fails with `error: custom attribute panicked`, making the decorated functions invisible to test code and causing 17 compile errors total. The fix is to avoid putting `region(` inside a parsed string \u2014 e.g. parse only `\\\"handle.graph()\\\"` and build the `.region(args)` call by assembling `TokenTree`s. The tests themselves are correct per the specification and will compile and pass once the proc macro is fixed.\"\n    }\n  ],\n  \"acceptance\": \"cargo fmt -p compute --check: passes (no output). cargo test -p compute --test macro_region: fails with 17 compile errors \u2014 6x 'error: custom attribute panicked' (one per #[region]-decorated function, LexError unclosed delimiter) and 11x 'error[E0425]: cannot find function' (the decorated functions are not emitted). Root cause is a bug in T40's proc macro implementation, not in the test file. cargo test --release gives the same compile failures.\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 5 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/macro_region.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test macro_region --no-run",
+      "exit": 101,
+      "output": " #[region(reorderable)]\n   | ^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: message: called `Result::unwrap()` on an `Err` value: LexError(\"this file contains an unclosed delimiter\")\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:31:1\n   |\n31 | #[region(quant(calib = \"calibration-data.bin\"))]\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: message: called `Result::unwrap()` on an `Err` value: LexError(\"this file contains an unclosed delimiter\")\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:37:1\n   |\n37 | #[region]\n   | ^^^^^^^^^\n   |\n   = help: message: called `Result::unwrap()` on an `Err` value: LexError(\"this file contains an unclosed delimiter\")\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:44:1\n   |\n44 | #[region]\n   | ^^^^^^^^^\n   |\n   = help: message: called `Result::unwrap()` on an `Err` value: LexError(\"this file contains an unclosed delimiter\")\n\nwarning: unused import: `ValueId`\n --> crates/compute/tests/macro_region.rs:3:51\n  |\n3 |     ir::{Function, Licence, Op, Region, RegionId, ValueId},\n  |                                                   ^^^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nerror[E0425]: cannot find function `no_licence_arg` in this scope\n  --> crates/compute/tests/macro_region.rs:74:16\n   |\n74 |     assert_eq!(no_licence_arg(&buf), 55);\n   |                ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `no_licence_arg` in this scope\n  --> crates/compute/tests/macro_region.rs:82:13\n   |\n82 |     let _ = no_licence_arg(&buf);\n   |             ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `no_licence_arg` in this scope\n  --> crates/compute/tests/macro_region.rs:95:13\n   |\n95 |     let _ = no_licence_arg(&buf1);\n   |             ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `body_adds_step` in this scope\n   --> crates/compute/tests/macro_region.rs:115:13\n    |\n115 |     let v = body_adds_step(&buf);\n    |             ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `no_licence_arg` in this scope\n   --> crates/compute/tests/macro_region.rs:143:13\n    |\n143 |     let _ = no_licence_arg(&buf);\n    |             ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `explicit_exact_licence` in this scope\n   --> crates/compute/tests/macro_region.rs:153:13\n    |\n153 |     let _ = explicit_exact_licence(&buf);\n    |             ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `reorderable_licence` in this scope\n   --> crates/compute/tests/macro_region.rs:163:13\n    |\n163 |     let _ = reorderable_licence(&buf);\n    |             ^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `quant_licence` in this scope\n   --> crates/compute/tests/macro_region.rs:173:13\n    |\n173 |     let _ = quant_licence(&buf);\n    |             ^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `has_extra_params` in this scope\n   --> crates/compute/tests/macro_region.rs:192:16\n    |\n192 |     assert_eq!(has_extra_params(&buf, 3, 7), (3, 7));\n    |                ^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `no_licence_arg` in this scope\n   --> crates/compute/tests/macro_region.rs:202:18\n    |\n202 |     let v: u32 = no_licence_arg(&buf);\n    |                  ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `no_licence_arg` in this scope\n   --> crates/compute/tests/macro_region.rs:214:13\n    |\n214 |     let _ = no_licence_arg(&buf);\n    |             ^^^^^^^^^^^^^^ not found in this scope\n\nFor more information about this error, try `rustc --explain E0425`.\nwarning: `compute` (test \"macro_region\") generated 1 warning\nerror: could not compile `compute` (test \"macro_region\") due to 17 previous errors; 1 warning emitted\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test macro_region --no-run",
+      "exit": 101,
+      "output": " #[region(reorderable)]\n   | ^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: message: called `Result::unwrap()` on an `Err` value: LexError(\"this file contains an unclosed delimiter\")\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:31:1\n   |\n31 | #[region(quant(calib = \"calibration-data.bin\"))]\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: message: called `Result::unwrap()` on an `Err` value: LexError(\"this file contains an unclosed delimiter\")\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:37:1\n   |\n37 | #[region]\n   | ^^^^^^^^^\n   |\n   = help: message: called `Result::unwrap()` on an `Err` value: LexError(\"this file contains an unclosed delimiter\")\n\nerror: custom attribute panicked\n  --> crates/compute/tests/macro_region.rs:44:1\n   |\n44 | #[region]\n   | ^^^^^^^^^\n   |\n   = help: message: called `Result::unwrap()` on an `Err` value: LexError(\"this file contains an unclosed delimiter\")\n\nwarning: unused import: `ValueId`\n --> crates/compute/tests/macro_region.rs:3:51\n  |\n3 |     ir::{Function, Licence, Op, Region, RegionId, ValueId},\n  |                                                   ^^^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nerror[E0425]: cannot find function `no_licence_arg` in this scope\n  --> crates/compute/tests/macro_region.rs:74:16\n   |\n74 |     assert_eq!(no_licence_arg(&buf), 55);\n   |                ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `no_licence_arg` in this scope\n  --> crates/compute/tests/macro_region.rs:82:13\n   |\n82 |     let _ = no_licence_arg(&buf);\n   |             ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `no_licence_arg` in this scope\n  --> crates/compute/tests/macro_region.rs:95:13\n   |\n95 |     let _ = no_licence_arg(&buf1);\n   |             ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `body_adds_step` in this scope\n   --> crates/compute/tests/macro_region.rs:115:13\n    |\n115 |     let v = body_adds_step(&buf);\n    |             ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `no_licence_arg` in this scope\n   --> crates/compute/tests/macro_region.rs:143:13\n    |\n143 |     let _ = no_licence_arg(&buf);\n    |             ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `explicit_exact_licence` in this scope\n   --> crates/compute/tests/macro_region.rs:153:13\n    |\n153 |     let _ = explicit_exact_licence(&buf);\n    |             ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `reorderable_licence` in this scope\n   --> crates/compute/tests/macro_region.rs:163:13\n    |\n163 |     let _ = reorderable_licence(&buf);\n    |             ^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `quant_licence` in this scope\n   --> crates/compute/tests/macro_region.rs:173:13\n    |\n173 |     let _ = quant_licence(&buf);\n    |             ^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `has_extra_params` in this scope\n   --> crates/compute/tests/macro_region.rs:192:16\n    |\n192 |     assert_eq!(has_extra_params(&buf, 3, 7), (3, 7));\n    |                ^^^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `no_licence_arg` in this scope\n   --> crates/compute/tests/macro_region.rs:202:18\n    |\n202 |     let v: u32 = no_licence_arg(&buf);\n    |                  ^^^^^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `no_licence_arg` in this scope\n   --> crates/compute/tests/macro_region.rs:214:13\n    |\n214 |     let _ = no_licence_arg(&buf);\n    |             ^^^^^^^^^^^^^^ not found in this scope\n\nFor more information about this error, try `rustc --explain E0425`.\nwarning: `compute` (test \"macro_region\") generated 1 warning\nerror: could not compile `compute` (test \"macro_region\") due to 17 previous errors; 1 warning emitted\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

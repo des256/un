@@ -1,0 +1,59 @@
+{
+  "task": "T40",
+  "kind": "impl",
+  "attempt": 2,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute_macros/src/lib.rs"
+    ],
+    "concerns": [
+      {
+        "cause": "missing",
+        "statements": [
+          "compute_macros::Element.1",
+          "compute_macros::Element.3"
+        ],
+        "note": "Layout::size() and ScalarKind::size() are not const fn, so offset and size computation for static Field/Layout items requires const fn helpers (__scalar_kind_size, __layout_size) generated inline in the derive output. These replicate the logic of the non-const methods. Any future change to Layout variants must be mirrored in the generated helper."
+      },
+      {
+        "cause": "other",
+        "statements": [
+          "compute_macros::Element.5"
+        ],
+        "note": "Generic structs (e.g. struct Foo<T: Element>) are not rejected at macro expansion time; the generated static __L{i} initialiser will fail to compile because statics cannot depend on type parameters. The spec says the error text is not specified (Element.6), so the compiler's own message satisfies the requirement."
+      }
+    ],
+    "acceptance": "cargo build -p compute_macros: Finished dev\ncargo build -p compute_macros --release: Finished release\ncargo build -p compute: 0 errors, 227 warnings (warnings are pre-existing todo!() bodies in other files)\ncargo fmt -p compute_macros --check: exit 0"
+  },
+  "stdout_tail": "{\"status\": \"DONE\", \"files\": [\"crates/compute_macros/src/lib.rs\"],\n \"concerns\": [\n   {\n     \"cause\": \"missing\",\n     \"statements\": [\"compute_macros::Element.1\", \"compute_macros::Element.3\"],\n     \"note\": \"Layout::size() and ScalarKind::size() are not const fn, so offset and size computation for static Field/Layout items requires const fn helpers (__scalar_kind_size, __layout_size) generated inline in the derive output. These replicate the logic of the non-const methods. Any future change to Layout variants must be mirrored in the generated helper.\"\n   },\n   {\n     \"cause\": \"other\",\n     \"statements\": [\"compute_macros::Element.5\"],\n     \"note\": \"Generic structs (e.g. struct Foo<T: Element>) are not rejected at macro expansion time; the generated static __L{i} initialiser will fail to compile because statics cannot depend on type parameters. The spec says the error text is not specified (Element.6), so the compiler's own message satisfies the requirement.\"\n   }\n ],\n \"acceptance\": \"cargo build -p compute_macros: Finished dev\\ncargo build -p compute_macros --release: Finished release\\ncargo build -p compute: 0 errors, 227 warnings (warnings are pre-existing todo!() bodies in other files)\\ncargo fmt -p compute_macros --check: exit 0\"}\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 5 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute_macros/src/lib.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo build -p compute_macros",
+      "exit": 0,
+      "output": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s\n"
+    },
+    {
+      "cmd": "cargo build -p compute_macros --release",
+      "exit": 0,
+      "output": "    Finished `release` profile [optimized] target(s) in 0.00s\n"
+    },
+    {
+      "cmd": "cargo build -p compute",
+      "exit": 0,
+      "output": "val_step(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n  --> crates/compute/src/eval.rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 540 warnings (313 duplicates) (run `cargo fix --lib -p compute` to apply 103 suggestions)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute_macros --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

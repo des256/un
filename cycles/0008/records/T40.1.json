@@ -1,0 +1,10 @@
+{
+  "task": "T40",
+  "kind": "impl",
+  "attempt": 1,
+  "verdict": "no-report",
+  "worker_exit": 0,
+  "report": null,
+  "stdout_tail": "All four acceptance commands pass:\n\n- `cargo build -p compute_macros` \u2014 0 errors\n- `cargo build -p compute_macros --release` \u2014 0 errors  \n- `cargo build -p compute` \u2014 0 errors (pre-existing warnings from `mirror.rs` only)\n- `cargo fmt -p compute_macros --check` \u2014 clean\n\nThe implementation generates `Layout::Struct` constants with compile-time field offsets computed via two `const fn` helpers (`__element_layout_size` / `__element_scalar_size`) that mirror `Layout::size()` without needing it to be `const fn`. The `#[region]` macro rewrites a function body to `first_param.graph().region(\"name\", licence, || { original_body })`, supporting empty/`exact`/`reorderable`/`quant(calib = \"...\")` licence forms.\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 5 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n"
+}

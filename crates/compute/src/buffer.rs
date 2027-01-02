@@ -43,7 +43,9 @@ impl<T> Buffer<T> {
     pub(crate) fn place(&self) -> Place {
         self.place
     }
+}
 
+impl<T: Element> Buffer<T> {
     pub fn value(&self) -> ValueId {
         self.graph.resolve_place(self.place)
     }
@@ -54,9 +56,7 @@ impl<T> Buffer<T> {
             _ => panic!("buffer does not hold a tensor type"),
         }
     }
-}
 
-impl<T: Element + Scalar> Buffer<T> {
     pub fn map<K: Kernel<In = T>>(&self, kernel: &K) -> Buffer<K::Out> {
         let builder = Builder::new();
         let input_sym = builder.param::<T>();
@@ -79,7 +79,9 @@ impl<T: Element + Scalar> Buffer<T> {
             marker: PhantomData,
         }
     }
+}
 
+impl<T: Element + Scalar> Buffer<T> {
     pub fn conv(&self, weights: &Buffer<T>, conv: Conv) -> Result<Buffer<T>, Error> {
         if !self.graph.same(weights.graph()) {
             return Err(Error::ForeignBuffer);

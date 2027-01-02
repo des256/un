@@ -1,7 +1,7 @@
 use {
     crate::{
         Element, ScalarElement,
-        ir::{Function, Intrinsic, ValueId},
+        ir::{Function, Intrinsic, Op, ValueId},
         record::{Place, Recorder},
     },
     std::{cell::RefCell, marker::PhantomData},
@@ -74,6 +74,18 @@ impl Builder {
     pub fn finish<T: Element>(&self, name: &str, result: Sym<'_, T>) -> Function {
         todo!()
     }
+
+    pub(crate) fn step<T: Element>(&self, op: Op, inputs: &[Place]) -> Sym<'_, T> {
+        todo!()
+    }
+
+    pub(crate) fn step_pair<A: Element, B: Element>(
+        &self,
+        op: Op,
+        inputs: &[Place],
+    ) -> (Sym<'_, A>, Sym<'_, B>) {
+        todo!()
+    }
 }
 
 impl Default for Builder {
@@ -102,6 +114,10 @@ impl<'k, T: Element> Sym<'k, T> {
     }
 
     pub fn builder(self) -> &'k Builder {
+        todo!()
+    }
+
+    pub(crate) fn place(self) -> Place {
         todo!()
     }
 

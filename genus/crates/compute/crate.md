@@ -131,6 +131,7 @@ The macros `#[region]` and `#[derive(Element)]` live in `compute_macros` and are
 - [compute::kernel::Builder::construct.1] `Builder::construct()` adds an `Op::Construct` step with `fields` as inputs and `T` as the type of its output.
 - [compute::kernel::Builder::intrinsic.1] `Builder::intrinsic()` adds an `Op::Intrinsic` step with `inputs` and `T` as the type of its output.
 - [compute::kernel::Builder::intrinsic_pair.1] `Builder::intrinsic_pair()` adds an `Op::Intrinsic` step with `inputs` and two outputs of the types `A` and `B`.
+- The values in `fields` of `Builder::construct()` and in `inputs` of `Builder::intrinsic()` and `Builder::intrinsic_pair()` are values of the innermost function that is being recorded.
 - [compute::kernel::Builder::constant.1] `Builder::constant()` adds steps whose value is the host value: an `Op::Literal` step for a scalar, and `Op::Construct` steps over literals for every other element.
 - [compute::kernel::Sym::field.1] `Sym::field()` adds an `Op::Field` step with `U` as the type of its output.
 - [compute::kernel::Builder.1] `Builder::construct()`, `Builder::intrinsic()`, `Builder::intrinsic_pair()` and `Sym::field()` panic when the layouts do not fit the operator.
@@ -138,6 +139,7 @@ The macros `#[region]` and `#[derive(Element)]` live in `compute_macros` and are
 - [compute::kernel::Builder::repeat.1] `Builder::repeat()` calls `body` once, with symbolic values for the iteration number and the carried value, and adds an `Op::Loop` step whose function holds the steps `body` added and returns `true`.
 - [compute::kernel::Builder.2] A value that `then`, `otherwise` or `body` uses but did not add becomes an input of the step and a parameter of its function.
 - [compute::kernel::Sym::value.1] `Sym::value()` returns the value the symbolic value stands for.
+- The value that `Sym::value()` returns is numbered in the function the symbolic value was added to, which is not the innermost function when the symbolic value comes from outside a call of `then`, `otherwise` or `body`.
 - [compute::kernel::Sym::builder.1] `Sym::builder()` returns the builder the symbolic value belongs to.
 - [compute::kernel::Builder.3] Every step a `Builder` adds has the region `Function::ROOT`.
 - [compute::kernel::Sym.1] A method or operator panics when its symbolic values belong to different builders.
@@ -255,6 +257,11 @@ These items are private. They are described so that the parts that share them ag
 - [compute::record::Recorder::set_region.1] `Recorder::set_region()` makes a region current and returns the one that was.
 - [compute::record::Recorder::regions.1] `Recorder::regions()` and `Recorder::sizes()` return the tables of the outermost function.
 - [compute::record::Recorder::value_type.1] `Recorder::value_type()` returns the type of the value of a place, and panics when the scope of the place is not on the stack.
+- `Builder::step()` adds a step with the given operator to the recorder of the builder, with `inputs` as the places of its inputs and one output of type `Type::Element(T::LAYOUT)`, and returns the symbolic value of that output.
+- `Builder::step_pair()` adds a step in the same way with two outputs, of the types `Type::Element(A::LAYOUT)` and `Type::Element(B::LAYOUT)`, and returns their symbolic values.
+- `Sym::place()` returns the place of the symbolic value.
+- Every method and operator of the mirror adds its step through `Builder::step()` or `Builder::step_pair()`, with the places of its operands, so that an operand from outside a call of `then`, `otherwise` or `body` is captured.
+- `mirror.rs` uses no private item of `kernel.rs` other than `Builder::step()`, `Builder::step_pair()` and `Sym::place()`.
 - [compute::eval::Value.1] `eval::Value` holds an element as the bytes `Element::write()` writes, and a tensor as those bytes for each element in row-major order with the value of each dimension.
 - [compute::eval::needed.1] `eval::needed()` returns, for each step of the function, whether a wanted value is an output of it or of a step that uses its outputs, directly or through other steps.
 - [compute::eval::eval.1] `eval::eval()` evaluates the needed steps in order and returns the wanted values.
@@ -279,6 +286,7 @@ These items are private. They are described so that the parts that share them ag
 - The methods of `num` that take a closure could exist on symbolic values by calling the closure once while the function is built. Integers have no `min()` and `max()` in `num`, so they have none in the mirror either.
 - The constants of `num` (`Vec3::X`, `Mat4x4::IDENTITY`, `Float::PI`) are host values. They work as operands, but not as the receiver of a method or the left operand of an operator, except for scalars on the left of an arithmetic operator.
 - A vector or matrix cannot be indexed by a symbolic value.
+- `Builder::construct()`, `Builder::intrinsic()` and `Builder::intrinsic_pair()` take a `ValueId`, which says nothing about the function it belongs to, so they cannot capture a value from outside a call of `then`, `otherwise` or `body`; only the methods that take symbolic values can. Whether these three should take symbolic values instead is undecided.
 - `Kernel` has one element as input and one as output, while the IR allows any number. Tuples as elements, coordinates, neighbourhoods (stencils) and tensors bound to a kernel as read-only resources through `&self` are not described.
 - `Graph::branch()` and `Graph::repeat()` return and carry one buffer, while `Op::If` and `Op::Loop` allow any number of values. They need a form for tuples of handles. `repeat()` also has no way to stop early, although `Op::Loop` has.
 - Sizes are only declared. A step whose output size depends on data (filtering, non-maximum suppression, values collected per iteration of a loop) needs to define a size with an upper bound; no operator does that yet.

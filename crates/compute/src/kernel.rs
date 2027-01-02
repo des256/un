@@ -546,6 +546,43 @@ impl Builder {
     pub fn finish<T: Element>(&self, name: &str, result: Sym<'_, T>) -> Function {
         self.recorder.borrow().finish(name, &[result.place])
     }
+
+    pub(crate) fn step<T: Element>(&self, op: Op, inputs: &[Place]) -> Sym<'_, T> {
+        let place =
+            self.recorder
+                .borrow_mut()
+                .step(op, inputs, vec![Type::Element(T::LAYOUT)], vec![])[0];
+        Sym {
+            builder: self,
+            place,
+            marker: PhantomData,
+        }
+    }
+
+    pub(crate) fn step_pair<A: Element, B: Element>(
+        &self,
+        op: Op,
+        inputs: &[Place],
+    ) -> (Sym<'_, A>, Sym<'_, B>) {
+        let outputs = self.recorder.borrow_mut().step(
+            op,
+            inputs,
+            vec![Type::Element(A::LAYOUT), Type::Element(B::LAYOUT)],
+            vec![],
+        );
+        (
+            Sym {
+                builder: self,
+                place: outputs[0],
+                marker: PhantomData,
+            },
+            Sym {
+                builder: self,
+                place: outputs[1],
+                marker: PhantomData,
+            },
+        )
+    }
 }
 
 impl Default for Builder {
@@ -577,6 +614,10 @@ impl<'k, T: Element> Sym<'k, T> {
 
     pub fn builder(self) -> &'k Builder {
         self.builder
+    }
+
+    pub(crate) fn place(self) -> Place {
+        self.place
     }
 
     pub fn field<U: Element>(self, index: usize) -> Sym<'k, U> {

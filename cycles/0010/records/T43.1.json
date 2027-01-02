@@ -1,0 +1,89 @@
+{
+  "task": "T43",
+  "kind": "test",
+  "attempt": 1,
+  "verdict": "done",
+  "worker_exit": 0,
+  "report": {
+    "status": "DONE",
+    "files": [
+      "crates/compute/tests/mirror_capture.rs"
+    ],
+    "tests": [
+      {
+        "statement": "compute::kernel::Sym.18",
+        "test": "capture_operator_scalar_in_branch_then"
+      },
+      {
+        "statement": "compute::kernel::Sym.18",
+        "test": "capture_comparison_scalar_in_branch_then"
+      },
+      {
+        "statement": "compute::kernel::Sym.18",
+        "test": "capture_method_one_output_scalar_in_branch_then"
+      },
+      {
+        "statement": "compute::kernel::Sym.18",
+        "test": "capture_checked_method_scalar_in_branch_then"
+      },
+      {
+        "statement": "compute::kernel::Sym.18",
+        "test": "capture_operator_vector_in_branch_then"
+      },
+      {
+        "statement": "compute::kernel::Sym.18",
+        "test": "capture_comparison_vector_in_branch_then"
+      },
+      {
+        "statement": "compute::kernel::Sym.18",
+        "test": "capture_method_one_output_vector_in_branch_then"
+      },
+      {
+        "statement": "compute::kernel::Sym.18",
+        "test": "capture_checked_method_vector_in_branch_then"
+      },
+      {
+        "statement": "compute::kernel::Sym.18",
+        "test": "capture_operator_scalar_in_branch_otherwise"
+      },
+      {
+        "statement": "compute::kernel::Sym.18",
+        "test": "capture_method_scalar_in_repeat_body"
+      }
+    ],
+    "untestable": [],
+    "concerns": [
+      {
+        "cause": "other",
+        "statements": [
+          "compute::kernel::Sym.18"
+        ],
+        "note": "The assert_ne!(inner_step.inputs[i], outer.value()) assertions rely on outer having ValueId >= 1 in the outer function (achieved by always adding cond first). If a correct implementation coincidentally assigns the same ValueId to the captured param in the inner function and outer's ID in the outer function, the assert_ne would spuriously fail. This is avoided by the construction, but is worth noting."
+      }
+    ],
+    "acceptance": "debug:  test result: FAILED. 0 passed; 10 failed; 0 ignored (all fail with mirror.rs todo!()); release: same; cargo fmt --check: clean"
+  },
+  "stdout_tail": "All 10 tests compile and fail with `todo!()` panics (mirror not implemented yet), and `cargo fmt --check` passes.\n\n```json\n{\n  \"status\": \"DONE\",\n  \"files\": [\"crates/compute/tests/mirror_capture.rs\"],\n  \"tests\": [\n    {\"statement\": \"compute::kernel::Sym.18\", \"test\": \"capture_operator_scalar_in_branch_then\"},\n    {\"statement\": \"compute::kernel::Sym.18\", \"test\": \"capture_comparison_scalar_in_branch_then\"},\n    {\"statement\": \"compute::kernel::Sym.18\", \"test\": \"capture_method_one_output_scalar_in_branch_then\"},\n    {\"statement\": \"compute::kernel::Sym.18\", \"test\": \"capture_checked_method_scalar_in_branch_then\"},\n    {\"statement\": \"compute::kernel::Sym.18\", \"test\": \"capture_operator_vector_in_branch_then\"},\n    {\"statement\": \"compute::kernel::Sym.18\", \"test\": \"capture_comparison_vector_in_branch_then\"},\n    {\"statement\": \"compute::kernel::Sym.18\", \"test\": \"capture_method_one_output_vector_in_branch_then\"},\n    {\"statement\": \"compute::kernel::Sym.18\", \"test\": \"capture_checked_method_vector_in_branch_then\"},\n    {\"statement\": \"compute::kernel::Sym.18\", \"test\": \"capture_operator_scalar_in_branch_otherwise\"},\n    {\"statement\": \"compute::kernel::Sym.18\", \"test\": \"capture_method_scalar_in_repeat_body\"}\n  ],\n  \"untestable\": [],\n  \"concerns\": [\n    {\n      \"cause\": \"other\",\n      \"statements\": [\"compute::kernel::Sym.18\"],\n      \"note\": \"The assert_ne!(inner_step.inputs[i], outer.value()) assertions rely on outer having ValueId >= 1 in the outer function (achieved by always adding cond first). If a correct implementation coincidentally assigns the same ValueId to the captured param in the inner function and outer's ID in the outer function, the assert_ne would spuriously fail. This is avoided by the construction, but is worth noting.\"\n    }\n  ],\n  \"acceptance\": \"debug:  test result: FAILED. 0 passed; 10 failed; 0 ignored (all fail with mirror.rs todo!()); release: same; cargo fmt --check: clean\"\n}\n```\n",
+  "stderr_tail": "Warning: this sign-in ends between 2027-01-07 and 2027-01-10 (in 5 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.\n",
+  "changed_files": [
+    "crates/compute/tests/mirror_capture.rs"
+  ],
+  "strays": [],
+  "acceptance": [
+    {
+      "cmd": "cargo test -p compute --test mirror_capture --no-run",
+      "exit": 0,
+      "output": "  |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 540 warnings (313 duplicates) (run `cargo fix --lib -p compute` to apply 103 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n  Executable tests/mirror_capture.rs (target/debug/build/compute/047cfeeed4214ae9/out/mirror_capture-047cfeeed4214ae9)\n"
+    },
+    {
+      "cmd": "cargo test -p compute --release --test mirror_capture --no-run",
+      "exit": 0,
+      "output": "rs:43:15\n   |\n43 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Vec<u8> {\n   |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval.rs:47:15\n   |\n47 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Vec<u8> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval.rs:51:15\n   |\n51 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_complex.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_complex.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_complex.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_matrix.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_matrix.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_matrix.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_quat.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_quat.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_quat.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_scalar.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_scalar.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_scalar.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: function `unary` is never used\n --> crates/compute/src/eval_vector.rs:6:15\n  |\n6 | pub(crate) fn unary(op: UnaryOp, input: &[u8], layout: &Layout) -> Option<Vec<u8>> {\n  |               ^^^^^\n\nwarning: function `binary` is never used\n  --> crates/compute/src/eval_vector.rs:10:15\n   |\n10 | pub(crate) fn binary(op: BinaryOp, inputs: [&[u8]; 2], layouts: [&Layout; 2]) -> Option<Vec<u8>> {\n   |               ^^^^^^\n\nwarning: function `intrinsic` is never used\n  --> crates/compute/src/eval_vector.rs:14:15\n   |\n14 | pub(crate) fn intrinsic(\n   |               ^^^^^^^^^\n\nwarning: fields `graph`, `sizes`, and `feeds` are never read\n --> crates/compute/src/cpu.rs:7:5\n  |\n6 | pub struct Reference {\n  |            --------- fields in this struct\n7 |     graph: Graph,\n  |     ^^^^^\n8 |     sizes: HashMap<SizeId, usize>,\n  |     ^^^^^\n9 |     feeds: HashMap<ValueId, Value>,\n  |     ^^^^^\n\nwarning: `compute` (lib) generated 312 warnings (85 duplicates) (run `cargo fix --lib -p compute` to apply 103 suggestions)\n    Finished `release` profile [optimized] target(s) in 0.01s\n  Executable tests/mirror_capture.rs (target/release/build/compute/91e1dc630f853d97/out/mirror_capture-91e1dc630f853d97)\n"
+    },
+    {
+      "cmd": "cargo fmt -p compute --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}
